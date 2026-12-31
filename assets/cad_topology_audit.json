@@ -1,0 +1,85 @@
+{
+  "version": "v3.0_CARBON_R7",
+  "passed": true,
+  "quad_ratio_pct": 100.0,
+  "p95_skewness": 0.3792,
+  "max_component_p95_aspect_ratio": 4.4625,
+  "max_bom_group_p95_aspect_ratio": 4.4625,
+  "max_component_p95_area_growth_ratio": 1.9919,
+  "min_local_wall_mm": 3.206,
+  "max_local_wall_mm": 4.18,
+  "min_armor_p05_wall_mm": 2.125,
+  "knife_edge_count": 0,
+  "max_adjacent_normal_bend_deg": 114.12,
+  "pairwise_edge_tri_intersections": 0,
+  "internal_axial_slit_rows": 0,
+  "per_component_wall_medians_mm": [
+    3.838,
+    3.441,
+    3.727,
+    4.18,
+    3.457,
+    3.583,
+    3.206,
+    4.148
+  ],
+  "components": [
+    {
+      "id": "G01_Front_Saddle_Collar",
+      "skew_p95": 0.16666741209772845,
+      "p95_aspect_ratio": 4.280988502003189,
+      "p95_area_growth_ratio": 1.7955296084868022,
+      "sliver_quad_count": 0
+    },
+    {
+      "id": "G02_Armored_Barrel_Frame",
+      "skew_p95": 0.06315851421329358,
+      "p95_aspect_ratio": 4.462470803890173,
+      "p95_area_growth_ratio": 1.306561198641122,
+      "sliver_quad_count": 0
+    },
+    {
+      "id": "G03_Transverse_Soft_Handle",
+      "skew_p95": 0.1250008232233417,
+      "p95_aspect_ratio": 4.439986279807091,
+      "p95_area_growth_ratio": 1.5352114241096662,
+      "sliver_quad_count": 0
+    },
+    {
+      "id": "G04_Top_Square_HUD",
+      "skew_p95": 0.05960728155502093,
+      "p95_aspect_ratio": 2.428682793174638,
+      "p95_area_growth_ratio": 1.3018763900072055,
+      "sliver_quad_count": 0
+    },
+    {
+      "id": "G05_Rotor_PI_Heater",
+      "skew_p95": 0.1250001074787431,
+      "p95_aspect_ratio": 3.6962004600176845,
+      "p95_area_growth_ratio": 1.5943795891969321,
+      "sliver_quad_count": 0
+    },
+    {
+      "id": "G06_Blind_Wave_Liner",
+      "skew_p95": 0.12341001978028032,
+      "p95_aspect_ratio": 3.6604789727702496,
+      "p95_area_growth_ratio": 1.4990848578538911,
+      "sliver_quad_count": 0
+    },
+    {
+      "id": "G07_Linear_Shuttle_Drive",
+      "skew_p95": 0.37922546703395826,
+      "p95_aspect_ratio": 3.537245705241426,
+      "p95_area_growth_ratio": 1.991946117266232,
+      "sliver_quad_count": 0
+    },
+    {
+      "id": "G08_Rear_Drive_Pod",
+      "skew_p95": 0.1428573365489053,
+      "p95_aspect_ratio": 2.807450408775821,
+      "p95_area_growth_ratio": 1.5142828475233874,
+      "sliver_quad_count": 0
+    }
+  ],
+  "failures": []
+}

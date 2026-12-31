@@ -1,0 +1,76 @@
+name: Cloud 3D CAD Gate & Live Workbench Pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      private_sha:
+        description: 'Optional private source commit SHA triggered from private repo'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-ci-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  verify-3d-workbench-and-cad-gates:
+    name: 6-Gate 3D Workbench, Binary GLB & Anti-Leakage CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Public CI & Workbench Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Optional Private Source Read-Only Gate (when Deploy Key Configured)
+        if: ${{ env.PRIVATE_KEY_PRESENT == 'true' }}
+        env:
+          PRIVATE_KEY_PRESENT: ${{ secrets.GATLING_PRIVATE_SOURCE_KEY != '' && 'true' || 'false' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.GATLING_PRIVATE_SOURCE_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p 443 ssh.github.com >> ~/.ssh/known_hosts 2>/dev/null
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes" \
+            git clone --depth 1 ssh://git@ssh.github.com:443/${{ github.repository_owner }}/gatling-coaxial-actuator.git /tmp/private_src
+          python3 -m unittest discover -s /tmp/private_src/tests -v
+          rm -rf /tmp/private_src ~/.ssh/id_deploy
+
+      - name: Run Public Workbench E2E, Binary GLB & Zero-Source-Leakage Suite
+        run: python3 -m unittest discover -s tests -v
+
+  deploy-workbench-pages:
+    name: Deploy Live 3D Workbench to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify-3d-workbench-and-cad-gates
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout Public CI & Workbench Repo
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Static 3D Workbench Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
