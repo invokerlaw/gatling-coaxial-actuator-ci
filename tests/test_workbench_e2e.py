@@ -11,7 +11,7 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         forbidden = list(ROOT.rglob("build_gatling_cad_blender.py")) + list(ROOT.rglob("*.cpp")) + list(ROOT.rglob("platformio.ini"))
         self.assertEqual(forbidden, [], f"Private source files leaked into public repo: {forbidden}")
 
-    def test_binary_glb_56_nodes_and_magic_header(self):
+    def test_binary_glb_58_nodes_and_magic_header(self):
         glb = (ROOT / "assets/gatling_unified_kinematic.glb").read_bytes()
         magic, version, length = struct.unpack("<4sII", glb[:12])
         self.assertEqual(magic, b"glTF")
@@ -21,10 +21,13 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertEqual(json_type, b"JSON")
         gltf = json.loads(glb[20 : 20 + json_len].decode("utf-8"))
         node_names = {n.get("name") for n in gltf.get("nodes", [])}
-        self.assertGreaterEqual(len(node_names), 56)
+        self.assertGreaterEqual(len(node_names), 58)
         for required in [
+            "G01D_Front_Magnetic_Cap_Full",
+            "G01D_Front_Magnetic_Cap_Cut",
             "G01R_Rotary_6Tube_Crown_Full",
             "G01R_Rotary_6Tube_Crown_Cut",
+            "G02W_Smoked_Windows_Full",
             "G08P_ESP32P4_Main_PCB",
             "G08M_BQ77915_BMS_PCB",
             "G06A_Blind_Wave_Liner_Cut",
@@ -52,10 +55,13 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
             'id="bionicEnvelopeCanvas"',
             'id="applyAllLightweightBtn"',
             'id="exportBionicHeaderBtn"',
+            'id="toggleFrontDustCapBtn"',
             'data-tab="bionic"',
             "LIGHTWEIGHT_MEASURES",
             "grpRotary6TubeCage.rotation.z = 0;",
-            "静态承力六联加特林外骨骼护笼",
+            "INTERACTIVE_Rear_Center_Power_Btn",
+            "360°密封PC防水内胆筒",
+            "AUDIT-08",
             "evalBionicLinearUnit",
             "Mat_Gatling_Titanium",
             'id="principle3DBtn"',

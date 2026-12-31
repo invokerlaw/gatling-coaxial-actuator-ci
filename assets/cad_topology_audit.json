@@ -7,35 +7,35 @@
   "max_bom_group_p95_aspect_ratio": 4.4625,
   "max_component_p95_area_growth_ratio": 2.668,
   "min_local_wall_mm": 2.584,
-  "max_local_wall_mm": 5.278,
+  "max_local_wall_mm": 4.557,
   "min_armor_p05_wall_mm": 2.125,
   "knife_edge_count": 0,
   "max_adjacent_normal_bend_deg": 114.12,
   "pairwise_edge_tri_intersections": 0,
   "internal_axial_slit_rows": 0,
   "per_component_wall_medians_mm": [
-    5.278,
-    3.091,
+    4.557,
+    2.597,
     4.236,
     2.584,
     3.457,
     3.583,
     3.206,
-    4.338
+    4.311
   ],
   "components": [
     {
       "id": "G01_Front_Saddle_Collar",
-      "skew_p95": 0.12500094896227426,
-      "p95_aspect_ratio": 3.2718175399340157,
-      "p95_area_growth_ratio": 1.4891790899999129,
+      "skew_p95": 0.1250006491232895,
+      "p95_aspect_ratio": 3.2718120343092223,
+      "p95_area_growth_ratio": 1.416833380226017,
       "sliver_quad_count": 0
     },
     {
       "id": "G02_Armored_Barrel_Frame",
-      "skew_p95": 0.13259708587991428,
-      "p95_aspect_ratio": 4.462470803890173,
-      "p95_area_growth_ratio": 1.5143347583566662,
+      "skew_p95": 0.06315928211668319,
+      "p95_aspect_ratio": 4.462469146247638,
+      "p95_area_growth_ratio": 1.3304126920315635,
       "sliver_quad_count": 0
     },
     {
@@ -75,9 +75,9 @@
     },
     {
       "id": "G08_Rear_Drive_Pod",
-      "skew_p95": 0.14285724897589805,
-      "p95_aspect_ratio": 3.047848621553691,
-      "p95_area_growth_ratio": 1.6837732201678528,
+      "skew_p95": 0.14285720032422833,
+      "p95_aspect_ratio": 2.9692419157727237,
+      "p95_area_growth_ratio": 1.7479756630710455,
       "sliver_quad_count": 0
     }
   ],
