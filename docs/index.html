@@ -96,6 +96,7 @@
       <button id="emergencyVentBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/50 transition">N.O. 急停破真空</button>
       <button id="slowMoBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition mono">1.0x 实时物理</button>
       <button id="toggleScopeBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition mono">波形示波器: 开</button>
+      <button id="speakerSfxBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/50 transition">🔊 喇叭音效: 科幻反馈</button>
       <button id="nvhAudioBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">静音: &lt;37dBA 声学监听</button>
       <button id="exportCsvBtn" class="px-2 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition mono" title="导出 1000Hz 多物理场实测时序 CSV">导出CSV</button>
       <button id="downloadGlbBtn" class="px-2 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/40 transition mono" title="下载真实 Blender 3.4.1 50节点纯四边面 .glb 模型">下载.GLB</button>
@@ -281,14 +282,14 @@
           </div>
         </div>
 
-        <!-- Interactive Clickable 2.64" (480x480) PocketJS Top Square Screen Mirror (Compact + Zoomable on Mobile) -->
-        <div id="pipCardWrap" class="shrink-0 bg-slate-900/92 backdrop-blur-md p-1 sm:p-1.5 rounded-xl border border-orange-500/40 shadow-2xl pointer-events-auto flex flex-col items-center">
+        <!-- Interactive Clickable 2.64" (720x720 Retina OCA AMOLED + I2S Audio Spectrum) Top Screen Mirror -->
+        <div id="pipCardWrap" class="shrink-0 bg-slate-950/95 backdrop-blur-md p-1 sm:p-1.5 rounded-xl border border-cyan-400/50 shadow-2xl shadow-cyan-500/15 pointer-events-auto flex flex-col items-center">
           <div class="w-full flex items-center justify-between gap-1 px-0.5 sm:px-1 mb-0.5 sm:mb-1">
-            <span class="text-[9px] sm:text-[10px] font-semibold text-orange-300 mono truncate">顶屏 2.64"</span>
+            <span class="text-[9px] sm:text-[10px] font-bold text-cyan-300 mono truncate">AMOLED 720²+喇叭</span>
             <button id="togglePipSizeBtn" class="sm:hidden text-[9px] px-1 rounded bg-slate-800 text-sky-300 border border-slate-700">放大</button>
-            <span id="hudLockBadge" class="hidden sm:inline text-[9px] px-1.5 py-0.2 rounded bg-slate-800 text-emerald-300 mono">TOUCH READY</span>
+            <span id="hudLockBadge" class="hidden sm:inline text-[9px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 mono">1000nit OCA</span>
           </div>
-          <canvas id="pipHudCanvas" width="480" height="480" class="w-[74px] h-[74px] sm:w-36 sm:h-36 rounded-lg border border-slate-700 cursor-pointer transition-all duration-200" title="点击顶屏切换 6 档预设 / 湿手锁 / 一键泄压"></canvas>
+          <canvas id="pipHudCanvas" width="720" height="720" class="w-[78px] h-[78px] sm:w-40 sm:h-40 rounded-lg border border-cyan-500/40 cursor-pointer transition-all duration-200" title="点击720×720 AMOLED触控屏：切换预设 / 试听I2S腔体喇叭 / 湿手锁 / 急停泄压"></canvas>
         </div>
       </div>
     </section>
@@ -394,7 +395,7 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-bold text-emerald-300">3D 线下桌面最小开发实验台 (防静电垫 1:1 实物连线)</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">9 大现货模块 + 10 组杜邦线/气管 · 总计 <span class="mono text-emerald-300 font-bold">¥735 (~$105)</span></div>
+                <div class="text-[11px] text-slate-300 mt-0.5">10 大现货模块(含全贴合高清屏+I2S腔体喇叭) + 11 组飞线 · <span class="mono text-emerald-300 font-bold">¥815 (~$116)</span></div>
               </div>
               <button id="mvpFlatLayCompareBtn" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-300/60 shrink-0 transition">平铺对比MVP件</button>
             </div>
@@ -599,7 +600,7 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-bold text-white">全机 BOM 三维透视定位清单 (点选即飞跃+X光定位)</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">18 大总成 / <span class="mono text-cyan-300 font-semibold">42 项细分零件</span> · 成本 <span class="mono text-emerald-300 font-semibold">$326.00</span> · 整机 <span class="mono text-sky-300 font-semibold">1,030 g</span></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">18 大总成 / <span class="mono text-cyan-300 font-semibold">44 项细分零件(含OCA AMOLED+IP67喇叭)</span> · <span class="mono text-emerald-300 font-semibold">$341.00</span> · <span class="mono text-sky-300 font-semibold">1,048 g</span></div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button id="clearBomFocusBtn" class="hidden px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition">退出定位</button>
@@ -925,18 +926,19 @@
     // =========================================================================
     const BOM_18_ITEMS = [
       {
-        id: 'B01', code: 'G04', cat: 'elec', qty: '1套',
-        name: '2.64" 480×480 MIPI-DSI 方屏控制台总成',
-        spec: 'ST7102 IPS 方屏 · CST3530 电容触控 · 模压防水胶圈',
-        loc: '机身顶脊中后段 (Z = +22..+84mm, Y = +58mm · 固定于中框顶座)',
-        mount: '四角沉头 M2.5 紧固 + FPC 硅胶过孔模压灌封防水',
-        mass: 52, cost: 59.00,
-        cam: { yaw: -1.65, pitch: 0.92, dist: 250, target: [0, 48, 52], cut: false },
+        id: 'B01', code: 'G04', cat: 'elec', qty: '1套(屏+喇叭)',
+        name: '2.64" 720×720 OCA全贴合炫彩 AMOLED + 3020 IP67 防水腔体喇叭总成',
+        spec: '1000nit CO5300/MIPI AMOLED(100000:1, 2.5D康宁6H疏水玻璃) + 3020(4Ω 3.5W)钕铁硼密封音腔喇叭 + ePTFE防水透声膜 + MAX98357A I2S功放',
+        loc: '机身顶脊多媒体声光座 (屏幕 Z=+24..+78mm, Y=+61mm; 后倾防水音腔喇叭 Z=+80..+100mm, Y=+53mm)',
+        mount: 'OCA 光学全贴合零气隙防起雾 + 喇叭后腔 3.5cm³ 密封硅胶圈压紧 + IP67 ePTFE 透声不透水膜隔绝水洗水雾',
+        mass: 70, cost: 74.00,
+        cam: { yaw: -1.45, pitch: 0.78, dist: 235, target: [0, 52, 66], cut: false },
         nodes: ['G04A_HUD_Console_Bezel', 'G04B_HUD_Orange_Bumpers', 'G04C_OLED_Screen_Surface'],
-        procKeys: [],
+        procKeys: ['amoled25DGlassLens', 'prodSpeakerPodGroup', 'max98357PcbChip'],
         subparts: [
-          { sid: 'B01.1', label: '2.64" ST7102 触控方屏面板', nodes: ['G04C_OLED_Screen_Surface'], procKeys: [], loc: '顶置仰角控制台表面 (Z=+55mm, Y=+63mm)' },
-          { sid: 'B01.2', label: 'CNC 铝合金护框与防撞橙角', nodes: ['G04A_HUD_Console_Bezel', 'G04B_HUD_Orange_Bumpers'], procKeys: [], loc: '屏幕四周抗跌落包角框架 (X=±28mm, Y=+60mm)' }
+          { sid: 'B01.1', label: '2.64" 720×720 1000nit OCA全贴合炫彩 AMOLED + 2.5D钢化玻璃', nodes: ['G04C_OLED_Screen_Surface'], procKeys: ['amoled25DGlassLens'], loc: '顶置控制台正上方 (Z=+55mm, Y=+63.5mm)' },
+          { sid: 'B01.2', label: '3020 (4Ω 3.5W) N52钕铁硼密封音腔喇叭 + IP67 ePTFE防水透声膜', nodes: [], procKeys: ['prodSpeakerPodGroup'], loc: '顶屏座后倾导音格栅舱 (Z=+85.5mm, Y=+53.5mm, 朝向操作者直达声场)' },
+          { sid: 'B01.3', label: '板载 MAX98357A 3.2W I2S 免电感数字功放 + CNC护框', nodes: ['G04A_HUD_Console_Bezel', 'G04B_HUD_Orange_Bumpers'], procKeys: ['max98357PcbChip'], loc: 'PCB-1 I2S音频区(G14/15/16/17) 与 顶置铝合金抗跌落包角框' }
         ]
       },
       {
@@ -1313,6 +1315,8 @@
       mvpBench3DMode: false,
       selectedMvpModuleId: null,
       mvpStageFilter: 0, // 0: off, 1: MCU+FOC ($56), 2: +Pneumatic ($82), 3: Full 7-Core MVP ($105)
+      speakerMode: 1, // 1: Sci-Fi Harmonic Feedback + Alarms, 2: Turbine Sync Synth, 0: Speaker Muted
+      speakerWaveAmp: 0.0,
       audioMode: 0 // 0: muted, 1: <37dBA damped FOC, 2: 63dBA un-damped gear comparison
     };
 
@@ -1545,7 +1549,7 @@
       const cellW = (c.width - padX * 2) / KNOLL_COLS;
       const cellH = (c.height - padY * 2) / KNOLL_ROWS;
       const shortTitles = [
-        '2.64"方屏总成', '7肋横向提手', '霍尔扳机+拨轮', '六联管簇+卡盘', '8波盲端硅胶腔', '零扭波纹泛塞封',
+        '720²AMOLED+喇叭', '7肋横向提手', '霍尔扳机+拨轮', '六联管簇+卡盘', '8波盲端硅胶腔', '零扭波纹泛塞封',
         '15W PI铜箔电热', '6061旋筒+双61810', 'SenRing中空滑环', '滑台+KSH04气路', '4×导杆+igus轴套', '双边花键+双16T',
         '20N磁脱扣+2GT带', 'CNC中框+观察窗', '2808+2804双无刷', 'Stamp-P4主板+泵阀', '3S 21700+BMS板', 'Type-C尾舱+溢流阀'
       ];
@@ -1630,12 +1634,20 @@
         cam: { yaw: 0.25, pitch: 0.42, dist: 270, target: [-250, -24, -120] }
       },
       {
-        mid: 'M02', stage: 1, bomId: 'B01', priceRmb: 165, priceUsd: 24,
-        name: 'Waveshare ESP32-P4-NANO + 400孔面包板 + 1.54" SPI 方屏',
-        posLabel: '防静电垫前中主控区 (X=-25, Z=+108mm)',
-        pins: 'USB-C 直连电脑 JTAG/串口 ｜ G2..5→FOC#1 ｜ G9..12→FOC#2 ｜ G7/8→I2C0 ｜ G28/29→I2C1 ｜ G22→霍尔 ｜ G20/21→双NTC(10kΩ上拉3.3V) ｜ G30..33→4路MOS',
-        tip: '引脚与量产 firmware/esp32_p4_foc/include/pin_map_p4.h 100% 一致，桌面调通后零改代码直刷量产四层板！',
-        cam: { yaw: -0.08, pitch: 0.58, dist: 235, target: [-25, -46, 108] }
+        mid: 'M02', stage: 1, bomId: 'B01', priceRmb: 245, priceUsd: 35,
+        name: 'Waveshare ESP32-P4 全贴合高清触控屏套件 (800×800 OCA钢化屏 / 466² AMOLED + 面包板)',
+        posLabel: '防静电垫前中主控与高清显示区 (X=-38, Z=+108mm)',
+        pins: '2-Lane MIPI-DSI / QSPI 全贴合电容屏 + ESP32-C6 Wi-Fi6 ｜ 40Pin排针引出 G2..5/G9..12(双FOC) · G7/8(I2C0) · G28/29(I2C1) · G14..17(I2S数字音频)',
+        tip: '告别廉价模糊的 1.54" 小 TFT！选用 Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C (800×800 6H光学全贴合屏) 或 QSPI 高亮 AMOLED，阳光下纯黑通透且无需手焊 2.5V D-PHY 供电。',
+        cam: { yaw: -0.06, pitch: 0.52, dist: 235, target: [-32, -38, 108] }
+      },
+      {
+        mid: 'M10', stage: 1, bomId: 'B01', priceRmb: 35, priceUsd: 5,
+        name: 'MAX98357A I2S 3.2W 数字功放小板 + 3020 (4Ω 3.5W) 密封音腔喇叭 BOX',
+        posLabel: '防静电垫前右声学反馈区 (X=+46, Z=+126mm)',
+        pins: 'I2S0直驱(零I2C配置): BCLK←G14 · LRC←G15 · DIN←G16 · SD←G17 · VIN←5V ｜ 输出双绞线 → 30×20×11mm 4Ω 3.5W N52密封音腔喇叭',
+        tip: '点击顶栏「🔊 喇叭音效」或直接点击高清屏幕底部音效键，即可听到多复音科幻和弦/涡轮音效并看到 3D 喇叭振膜与声波环实时律动！',
+        cam: { yaw: -0.14, pitch: 0.54, dist: 185, target: [46, -50, 126] }
       },
       {
         mid: 'M03', stage: 1, bomId: 'B16', priceRmb: 85, priceUsd: 12,
@@ -1744,7 +1756,7 @@
       // Stage 1 Left & Front-Center Zones
       drawZone(22, 22, 330, 250, '#fbbf24', 'rgba(245, 158, 11, 0.06)', 'M01 · 12V 5A 限流稳压源 (CC 2.0A)', '严禁首轮直插裸锂电 · 防炸管保护');
       drawZone(22, 286, 330, 304, '#22d3ee', 'rgba(6, 182, 212, 0.06)', 'M03/M04/M05 · Stage 1 双FOC与扳机', '2×DRV8313 + 2808滑台 + 2804分度盘 + SS49E');
-      drawZone(366, 326, 306, 264, '#34d399', 'rgba(16, 185, 129, 0.08)', 'M02 · ESP32-P4-NANO + 面包板主控', '1.54" SPI方屏 · 双硬件I2C0/1 · 引脚1:1对齐');
+      drawZone(366, 326, 306, 264, '#34d399', 'rgba(16, 185, 129, 0.08)', 'M02+M10 · 全贴合高清屏 + I2S腔体喇叭', '800² OCA触控屏 · MAX98357A(3.2W) · 3020音腔');
 
       // Stage 3 Back-Center Thermal Zone
       drawZone(366, 22, 306, 290, '#fb923c', 'rgba(249, 115, 22, 0.07)', 'M09 · Stage 3 铝管15W恒温防烫台', 'Ø55铝管 + PI加热膜 + KSD9700(45°C硬串联)');
@@ -1843,21 +1855,90 @@
       espC6Shield.position.set(-34, BENCH_Y + 17.0, 108);
       const usbPort = new THREE.Mesh(new THREE.BoxGeometry(9, 3.4, 7.5), silverMat);
       usbPort.position.set(-81, BENCH_Y + 16.5, 108);
-      // Tilted 1.54" SPI Square Display mirroring live PocketJS HUD!
-      const spiCarrier = new THREE.Mesh(new THREE.BoxGeometry(44, 46, 2.6), bluePcbMat);
-      spiCarrier.position.set(18, BENCH_Y + 30, 102);
-      spiCarrier.rotation.x = -0.52;
-      const spiLcd = new THREE.Mesh(new THREE.PlaneGeometry(38, 38), pbrMaterials.Mat_Square_OLED_HUD);
-      spiLcd.position.set(0, 1, 1.5);
-      spiCarrier.add(spiLcd);
-      // 2x 10kOhm NTC voltage-divider resistors on breadboard
+      // Upgraded 3.4" OCA Optical-Bonded 2.5D Gorilla Glass AMOLED/IPS Touch Display on Anodized Tilt Stand!
+      bbMesh.position.set(-42, BENCH_Y + 4.8, 108);
+      railR.position.set(-42, BENCH_Y + 9.7, 71);
+      railB.position.set(-42, BENCH_Y + 9.7, 145);
+      espPcb.position.set(-68, BENCH_Y + 14.5, 108);
+      espP4Chip.position.set(-74, BENCH_Y + 16.8, 108);
+      espC6Shield.position.set(-54, BENCH_Y + 17.0, 108);
+      usbPort.position.set(-101, BENCH_Y + 16.5, 108);
+
+      const hmiStandFoot = new THREE.Mesh(new THREE.BoxGeometry(46, 4, 34), darkMetal);
+      hmiStandFoot.position.set(-4, BENCH_Y + 11.5, 98);
+      const spiCarrier = new THREE.Group();
+      spiCarrier.position.set(-4, BENCH_Y + 39, 98);
+      spiCarrier.rotation.x = -0.46;
+      const amoledCncFrame = new THREE.Mesh(
+        new THREE.BoxGeometry(66, 66, 3.6),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.18 })
+      );
+      const amoledAccentRim = new THREE.Mesh(
+        new THREE.BoxGeometry(67.6, 67.6, 2.0),
+        new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.7, roughness: 0.2 })
+      );
+      amoledAccentRim.position.z = -0.6;
+      const spiLcd = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), pbrMaterials.Mat_Square_OLED_HUD);
+      spiLcd.position.set(0, 0, 1.95);
+      const glassCover = new THREE.Mesh(
+        new THREE.BoxGeometry(64, 64, 0.8),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xe0f2fe, transparent: true, opacity: 0.16,
+          roughness: 0.04, metalness: 0.1, depthWrite: false
+        })
+      );
+      glassCover.position.set(0, 0, 2.45);
+      spiCarrier.add(amoledAccentRim, amoledCncFrame, spiLcd, glassCover);
+
       for (const rz of [86, 94]) {
         const res = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 10, 10), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
         res.rotation.z = Math.PI / 2;
-        res.position.set(-2, BENCH_Y + 11.5, rz);
+        res.position.set(-26, BENCH_Y + 11.5, rz);
         gM02.add(res);
       }
-      gM02.add(bbMesh, railR, railB, espPcb, espP4Chip, espC6Shield, usbPort, spiCarrier);
+      gM02.add(bbMesh, railR, railB, espPcb, espP4Chip, espC6Shield, usbPort, hmiStandFoot, spiCarrier);
+
+      // --- [M10] MAX98357A I2S 3.2W Class-D Breakout + 3020 (4Ω 3.5W) Sealed Cavity Speaker Box (+48, BENCH_Y, +124) ---
+      const gM10 = makeModGroup('M10');
+      const purpleAmpMat = new THREE.MeshStandardMaterial({ color: 0x581c87, metalness: 0.35, roughness: 0.38 });
+      const ampPcb = new THREE.Mesh(new THREE.BoxGeometry(24, 2.6, 28), purpleAmpMat);
+      ampPcb.position.set(36, BENCH_Y + 4.5, 118);
+      const maxIc = new THREE.Mesh(new THREE.BoxGeometry(6.5, 1.8, 6.5), blackChipMat);
+      maxIc.position.set(36, BENCH_Y + 6.5, 118);
+      const ampTerm = new THREE.Mesh(new THREE.BoxGeometry(10, 6.5, 7), greenPcbMat);
+      ampTerm.position.set(43, BENCH_Y + 8.0, 126);
+
+      // 3020 (36x24x15mm visual scale) Sealed Acoustic Cavity Speaker Box + Vibrating Neodymium Cone + Grille!
+      const spkBox = new THREE.Mesh(new THREE.BoxGeometry(36, 15, 25), blackChipMat);
+      spkBox.position.set(66, BENCH_Y + 7.8, 134);
+      const spkRim = new THREE.Mesh(new THREE.TorusGeometry(9.2, 1.2, 10, 28), orangePetg);
+      spkRim.rotation.x = Math.PI / 2;
+      spkRim.position.set(66, BENCH_Y + 15.6, 134);
+      const benchSpkCone = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.2, 3.2, 3.2, 24),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.45, roughness: 0.35 })
+      );
+      benchSpkCone.position.set(66, BENCH_Y + 14.8, 134);
+      const benchSpkDustCap = new THREE.Mesh(new THREE.SphereGeometry(3.4, 14, 10), silverMat);
+      benchSpkDustCap.scale.y = 0.5;
+      benchSpkDustCap.position.y = 1.0;
+      benchSpkCone.add(benchSpkDustCap);
+      benchRefs.benchSpkCone = benchSpkCone;
+
+      // 3D Pulsing Acoustic Soundwave Rings rising above Bench Speaker!
+      const benchSpkWaves = [];
+      for (let w = 0; w < 3; w++) {
+        const wr = new THREE.Mesh(
+          new THREE.TorusGeometry(9.0, 0.55, 8, 32),
+          new THREE.MeshBasicMaterial({ color: w % 2 === 0 ? 0x22d3ee : 0x34d399, transparent: true, opacity: 0.0, depthWrite: false })
+        );
+        wr.rotation.x = Math.PI / 2;
+        wr.position.set(66, BENCH_Y + 18, 134);
+        mvpBench3DGroup.add(wr);
+        benchSpkWaves.push(wr);
+      }
+      benchRefs.benchSpkWaves = benchSpkWaves;
+      gM10.add(ampPcb, maxIc, ampTerm, spkBox, spkRim, benchSpkCone);
 
       // --- [M03] 2 x SimpleFOCMini v1.1 (DRV8313) Breakout Boards (-156 & -102, BENCH_Y, +6) ---
       const gM03 = makeModGroup('M03');
@@ -2126,7 +2207,8 @@
         { id: 'BW07', stage: 2, mids: ['M02', 'M06', 'M07'], col: 0x06b6d4, r: 1.10, pts: [[-10, -52, 96], [42, -34, 56], [96, -58, 30], [168, -32, -48], [228, -50, -114]] },
         { id: 'BW08', stage: 2, mids: ['M08', 'M07', 'M06'], col: 0x22d3ee, r: 2.05, pts: [[236, -16, 24], [226, -24, -18], [214, -50, -58], [182, -34, -22], [154, -52, 18], [212, -48, -94], [270, -44, -86]] },
         { id: 'BW09', stage: 3, mids: ['M01', 'M09', 'M06'], col: 0xf59e0b, r: 1.35, pts: [[-250, -48, -52], [-145, -18, -88], [-56, -28, -122], [8, 2, -122], [44, -18, -64], [73, -56, -5]] },
-        { id: 'BW10', stage: 3, mids: ['M09', 'M02'], col: 0xfde047, r: 0.95, pts: [[12, -1, -112], [2, -22, -20], [-2, -56, 90]] }
+        { id: 'BW10', stage: 3, mids: ['M09', 'M02'], col: 0xfde047, r: 0.95, pts: [[12, -1, -112], [2, -22, -20], [-26, -56, 90]] },
+        { id: 'BW11', stage: 1, mids: ['M02', 'M10'], col: 0x34d399, r: 1.10, pts: [[-38, -52, 120], [4, -36, 122], [36, -61, 118], [52, -55, 130], [66, -56, 134]] }
       ];
 
       for (const wd of BENCH_WIRE_DEFS) {
@@ -2163,7 +2245,7 @@
         const ghostIt = !isTarget && (!selMid ? true : state.bomXrayGhost);
         for (const mesh of (benchModuleMeshes[m.mid] || [])) {
           // Keep clear acrylic outer cylinder translucent even when highlighted!
-          if (mesh === benchRefs.acrylicTube) {
+          if (mesh === benchRefs.acrylicTube || (mesh.material && mesh.material.opacity < 0.25 && mesh.material.transparent && mesh !== ghostXrayMaterial)) {
             mesh.material.opacity = ghostIt ? 0.07 : 0.28;
             continue;
           }
@@ -2271,7 +2353,27 @@
         posAttr.needsUpdate = true;
       }
 
-      // 5) Animate glowing signal & vacuum airflow beads along the 10 3D DuPont & PU bench harnesses!
+      // 4B) Animate Bench 3020 Cavity Speaker Cone Excursion & 3D Soundwave Rings!
+      const spkEnv = getLiveSpeakerEnvelope(nowSec);
+      if (benchRefs.benchSpkCone) {
+        benchRefs.benchSpkCone.position.y = BENCH_Y + 14.8 + Math.sin(nowSec * 95.0) * 0.95 * spkEnv;
+      }
+      if (benchRefs.benchSpkWaves) {
+        benchRefs.benchSpkWaves.forEach((wr, idx) => {
+          if (spkEnv < 0.04) {
+            wr.visible = false;
+            return;
+          }
+          wr.visible = true;
+          const ph = ((nowSec * 1.85) + idx * 0.33) % 1.0;
+          const sc = 0.8 + ph * 2.3;
+          wr.scale.set(sc, sc, 1);
+          wr.position.y = BENCH_Y + 17.5 + ph * 34.0;
+          wr.material.opacity = (1.0 - ph) * 0.78 * Math.min(1.0, spkEnv * 1.4);
+        });
+      }
+
+      // 5) Animate glowing signal & vacuum airflow beads along the 11 3D DuPont & PU bench harnesses!
       for (let i = 0; i < benchWires.length; i++) {
         const bw = benchWires[i];
         if (!bw.bead.visible) continue;
@@ -3331,6 +3433,91 @@
         addBox(grpExpMainPcb, 1.6, 0.8, 0.9, smdTanMat, drvX + 1.5, 36.8, 97.6);
       }
       grpExpMainPcb.add(leadInst);
+
+      // --- Upgraded Production 2.64" OCA 2.5D Tempered Glass Cover + 3020 IP67 Waterproof Cavity Speaker Pod (G04S) + PCB-1 MAX98357A I2S Amp ---
+      // (1) MAX98357AETE+T I2S 3.2W Class-D IC + Ferrite Filter Beads + J11 JST-GH-2P Speaker Connector on PCB-1
+      const max98357Chip = addBox(grpExpMainPcb, 5.4, 1.6, 5.4, icDarkMat, -18.2, 37.1, 96.0);
+      const j11SpkHdr = addBox(grpExpMainPcb, 5.2, 3.2, 3.8, jstCyanMat, -19.5, 37.9, 90.0);
+      window._max98357PcbParts = [max98357Chip, j11SpkHdr];
+
+      // (2) 2.5D Optical-Bonded Gorilla Glass Lens + Cyan Ambient Edge-Light Rim on Top AMOLED Console (grpG04TopHud)
+      const amoled25DGlassGroup = new THREE.Group();
+      const glassLens = new THREE.Mesh(
+        new THREE.BoxGeometry(43.5, 1.4, 43.5),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xe0f2fe, transparent: true, opacity: 0.17,
+          roughness: 0.04, metalness: 0.12, depthWrite: false
+        })
+      );
+      glassLens.position.set(0, 62.6, 54.0);
+      glassLens.rotation.x = 0.19;
+      const amoledEdgeHalo = new THREE.Mesh(
+        new THREE.BoxGeometry(45.6, 0.9, 45.6),
+        new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.55 })
+      );
+      amoledEdgeHalo.position.set(0, 61.6, 54.0);
+      amoledEdgeHalo.rotation.x = 0.19;
+      amoled25DGlassGroup.add(glassLens, amoledEdgeHalo);
+      grpG04TopHud.add(amoled25DGlassGroup);
+      window._amoled25DGlassGroup = amoled25DGlassGroup;
+
+      // (3) 3020 (4Ω 3.5W) N52 Neodymium Sealed Acoustic Cavity Speaker Box + IP67 ePTFE Breathable Waterproof Membrane + CNC Grille Louvers!
+      const prodSpeakerPodGroup = new THREE.Group();
+      prodSpeakerPodGroup.position.set(0, 52.8, 86.2);
+      prodSpeakerPodGroup.rotation.x = 0.36; // Angled rearward/upward directly toward operator ears!
+      const spkCncShell = new THREE.Mesh(new THREE.BoxGeometry(34.0, 10.5, 22.0), pbrMaterials.Mat_Gunmetal_Armor);
+      const spkOrangeTrim = new THREE.Mesh(new THREE.BoxGeometry(35.4, 2.2, 23.4), pbrMaterials.Mat_Tactical_Orange);
+      spkOrangeTrim.position.y = 3.8;
+      // Internal N52 Neodymium Magnet Cup & Vibrating Speaker Diaphragm (visible through translucent IP67 ePTFE membrane & grille slots!)
+      const neoCup = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.2, 5.5, 20), rfShieldMat);
+      neoCup.position.y = -1.2;
+      const prodSpkCone = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.6, 3.4, 3.0, 24),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.5, roughness: 0.3 })
+      );
+      prodSpkCone.position.y = 2.8;
+      const prodDustCap = new THREE.Mesh(new THREE.SphereGeometry(3.5, 14, 10), goldPadMat);
+      prodDustCap.scale.y = 0.48;
+      prodDustCap.position.y = 0.9;
+      prodSpkCone.add(prodDustCap);
+      window._prodSpkCone = prodSpkCone;
+
+      // Translucent White IP67 ePTFE (Gore-Tex) Hydrophobic Breathable Acoustic Membrane
+      const eptfeMembrane = new THREE.Mesh(
+        new THREE.PlaneGeometry(29.0, 17.5),
+        new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.30, roughness: 0.4, side: THREE.DoubleSide, depthWrite: false })
+      );
+      eptfeMembrane.rotation.x = -Math.PI / 2;
+      eptfeMembrane.position.y = 5.15;
+
+      // 6 CNC Machined Acoustic Grille Bars above ePTFE membrane
+      for (let g = -2.5; g <= 2.5; g += 1.0) {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(30.5, 1.1, 1.35), pbrMaterials.Mat_Gunmetal_Armor);
+        bar.position.set(0, 5.65, g * 3.1);
+        prodSpeakerPodGroup.add(bar);
+      }
+      prodSpeakerPodGroup.add(spkCncShell, spkOrangeTrim, neoCup, prodSpkCone, eptfeMembrane);
+      grpG04TopHud.add(prodSpeakerPodGroup);
+      window._prodSpeakerPodGroup = prodSpeakerPodGroup;
+
+      // 3 Concentric 3D Acoustic Soundwave Rings radiating from the Production Top Speaker Grille!
+      const prodSpeakerWavesGroup = new THREE.Group();
+      prodSpeakerWavesGroup.position.set(0, 57.5, 88.0);
+      prodSpeakerWavesGroup.rotation.x = 0.36;
+      const prodSpkWaveList = [];
+      for (let w = 0; w < 3; w++) {
+        const wr = new THREE.Mesh(
+          new THREE.TorusGeometry(8.5, 0.52, 8, 32),
+          new THREE.MeshBasicMaterial({ color: w % 2 === 0 ? 0x22d3ee : 0x34d399, transparent: true, opacity: 0.0, depthWrite: false })
+        );
+        wr.rotation.x = Math.PI / 2;
+        prodSpeakerWavesGroup.add(wr);
+        prodSpkWaveList.push(wr);
+      }
+      grpG04TopHud.add(prodSpeakerWavesGroup);
+      window._prodSpeakerWavesGroup = prodSpeakerWavesGroup;
+      window._prodSpkWaveList = prodSpkWaveList;
+
       // XGZP6847D Top Pneumatic Barb Nozzle + Translucent Ø2mm Silicone Sense Hose to Vacuum Manifold!
       const barbNozzle = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 3.8, 10), jstWhiteMat);
       barbNozzle.position.set(11.5, 40.2, 83.5);
@@ -3535,6 +3722,18 @@
           localToMachine(grpExpPumpValves, 23.0, 22.0, 74.0),
           localToMachine(grpExpPumpValves, 26.0, 8.0, 82.0)
         ]
+      },
+      {
+        id: 'H12', name: 'MAX98357A I2S 数字功放 → 3020 IP67 防水腔体喇叭双绞线 (JST-GH-2P)',
+        conn: 'PCB-1 U7 MAX98357A (OUTP/OUTN + 铁氧体磁珠) ↔ 顶屏后舱 3020 (4Ω 3.5W) 密封音腔喇叭',
+        pins: 'I2S0直驱(免I2C配置): G14→BCLK · G15→LRCLK · G16→DIN · G17→SD_MODE(100k下拉静音) · TPS54302 5V/3A供电 → 双绞线直推 4Ω 3.5W 钕铁硼喇叭',
+        trap: 'Class-D 免电感输出线必须紧绞合(<40mm)并在 PCB 出口串 2 颗 BLM18PG 铁氧体磁珠抑制开关高频辐射干扰双 AS5600；喇叭口贴 IP67 ePTFE 透声防水膜防冲水破音。',
+        colorHex: 0x34d399, radius: 1.05,
+        getEnds: () => [
+          localToMachine(grpExpMainPcb, -19.5, 38.2, 90.0),
+          localToMachine(grpG04TopHud, -12.0, 48.0, 88.0),
+          localToMachine(grpG04TopHud, 0.0, 52.5, 86.2)
+        ]
       }
     ];
 
@@ -3670,13 +3869,16 @@
         pcb3UsbcComponents: pcb3ProcOnly,
         reliefPoppetGroup: [reliefPoppetGroup],
         manualVentPlunger: [manualVentPlungerMesh],
-        rearTurbineTrimGroup: [rearTurbineTrimGroup]
+        rearTurbineTrimGroup: [rearTurbineTrimGroup],
+        amoled25DGlassLens: window._amoled25DGlassGroup ? [window._amoled25DGlassGroup] : [],
+        prodSpeakerPodGroup: window._prodSpeakerPodGroup ? [window._prodSpeakerPodGroup] : [],
+        max98357PcbChip: window._max98357PcbParts || []
       };
     }
 
     function ensureProceduralMeshesIndexed() {
       if (_procMeshesIndexed) return;
-      const excludedRoots = new Set([thermalFxGroup, suctionFxGroup, fbdVectorsGroup, harnessContainer]);
+      const excludedRoots = new Set([thermalFxGroup, suctionFxGroup, fbdVectorsGroup, harnessContainer, window._prodSpeakerWavesGroup, window._amoled25DGlassGroup].filter(Boolean));
       const isInsideExcluded = (obj) => {
         let p = obj;
         while (p) {
@@ -4142,175 +4344,326 @@
     }
 
     // =========================================================================
-    // 6. Live 2.64" (480x480) PocketJS Tactical Square Display Renderer
+    // 6. Upgraded 2.64" (720x720 Retina OCA AMOLED · 1000 nits · 100,000:1)
+    //    Glass Cockpit UI + Live 16-Band MAX98357A I2S Speaker Spectrum Visualizer!
     // =========================================================================
-    function drawPocketJsSquareHud(nowSec) {
+    const _eqBars = new Float32Array(16).fill(0.12);
+    const _eqPeaks = new Float32Array(16).fill(0.18);
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    let _lastOledUploadSec = -1;
+    function drawPocketJsSquareHud(nowSec, forceRedraw = false) {
+      if (!forceRedraw && (nowSec - _lastOledUploadSec) < 0.045) return;
+      _lastOledUploadSec = nowSec;
       const ctx = pipCtx;
-      const W = 480, H = 480;
-      ctx.fillStyle = '#07111e';
+      const W = 720, H = 720;
+
+      // 1) True-Black 100,000:1 AMOLED Pitch-Dark Canvas + Deep Radial Cyber Vignette
+      ctx.fillStyle = '#02040a';
+      ctx.fillRect(0, 0, W, H);
+      const bgGrad = ctx.createRadialGradient(360, 276, 30, 360, 276, 340);
+      bgGrad.addColorStop(0.0, 'rgba(14, 165, 233, 0.14)');
+      bgGrad.addColorStop(0.55, 'rgba(15, 23, 42, 0.08)');
+      bgGrad.addColorStop(1.0, 'rgba(2, 4, 10, 0.0)');
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle tactical grid
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+      // Ultra-fine Retina sub-grid
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.055)';
       ctx.lineWidth = 1;
-      for (let g = 40; g < W; g += 40) {
-        ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, H); ctx.stroke();
+      for (let g = 60; g < W; g += 60) {
+        ctx.beginPath(); ctx.moveTo(g, 66); ctx.lineTo(g, 594); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(W, g); ctx.stroke();
       }
 
-      // Top Status Bar
-      ctx.fillStyle = '#0f1d30';
-      ctx.fillRect(0, 0, W, 52);
+      // 2) Top OCA Glass Header Bar
+      const hdrGrad = ctx.createLinearGradient(0, 0, W, 0);
+      hdrGrad.addColorStop(0, '#071526');
+      hdrGrad.addColorStop(0.5, '#0c223b');
+      hdrGrad.addColorStop(1, '#071526');
+      ctx.fillStyle = hdrGrad;
+      ctx.fillRect(0, 0, W, 64);
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 64); ctx.lineTo(W, 64); ctx.stroke();
+
       ctx.fillStyle = '#38bdf8';
-      ctx.font = 'bold 18px "JetBrains Mono", monospace';
-      ctx.fillText('POCKETJS · ESP32-P4', 16, 32);
+      ctx.font = 'bold 22px "JetBrains Mono", monospace';
+      ctx.fillText('AMOLED 720² · ESP32-P4', 20, 40);
+
+      // Speaker I2S Status Pill in Header
+      const spkLabels = ['静音 MUTE', '🔊 科幻和弦', '🔊 涡轮随动'];
+      drawRoundRect(ctx, 326, 14, 166, 36, 10);
+      ctx.fillStyle = state.speakerMode > 0 ? 'rgba(16, 185, 129, 0.22)' : 'rgba(30, 41, 59, 0.8)';
+      ctx.fill();
+      ctx.strokeStyle = state.speakerMode > 0 ? '#34d399' : '#475569';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.fillStyle = state.speakerMode > 0 ? '#6ee7b7' : '#94a3b8';
+      ctx.font = 'bold 18px "Inter", sans-serif';
+      ctx.fillText(spkLabels[state.speakerMode] || '🔊 I2S 3.2W', 344, 38);
 
       // Battery SoC + Power Pill
       const pwrW = computeActivePowerWatts();
-      ctx.fillStyle = state.faultUsbPlugged ? '#f59e0b' : '#10b981';
-      ctx.font = 'bold 17px "JetBrains Mono", monospace';
-      ctx.fillText(state.faultUsbPlugged ? 'PD 30W CHG' : `${pwrW.toFixed(1)}W · 94%`, 332, 32);
+      ctx.fillStyle = state.faultUsbPlugged ? '#fbbf24' : '#34d399';
+      ctx.font = 'bold 21px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(state.faultUsbPlugged ? 'PD 30W CHG' : `${pwrW.toFixed(1)}W · 94%`, W - 20, 40);
+      ctx.textAlign = 'left';
 
-      // USB-C Charge/JTAG Interlock Full-Screen Overlay when plugged without Bench DIP
+      // USB-C Charge/JTAG Interlock Full-Screen Overlay
       if (state.faultUsbPlugged && !state.benchDipOverride) {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-        ctx.fillRect(20, 68, 440, 330);
+        drawRoundRect(ctx, 36, 94, 648, 480, 22);
+        ctx.fillStyle = 'rgba(9, 15, 28, 0.94)';
+        ctx.fill();
         ctx.strokeStyle = '#f97316';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(20, 68, 440, 330);
+        ctx.lineWidth = 4;
+        ctx.stroke();
         ctx.fillStyle = '#fb923c';
-        ctx.font = 'bold 26px "Inter", sans-serif';
-        ctx.fillText('IPX8 USB-C 硬件充电互锁', 85, 155);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '19px "JetBrains Mono", monospace';
-        ctx.fillText('12V 动力母线已由硬件 PMOS 物理切断', 52, 205);
+        ctx.font = 'bold 38px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('IPX8 USB-C 硬件充电断动力互锁', 360, 215);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '26px "JetBrains Mono", monospace';
+        ctx.fillText('12V 动力母线已由硬件 PMOS 物理切断', 360, 290);
         ctx.fillStyle = '#38bdf8';
-        ctx.fillText('30W PD 快充中 · ESP32-P4 JTAG 就绪', 52, 248);
+        ctx.fillText('30W PD 快充中 · ESP32-P4 JTAG & I2S 就绪', 360, 350);
         ctx.fillStyle = '#94a3b8';
-        ctx.font = '16px "Inter", sans-serif';
-        ctx.fillText('拔下 Type-C 线缆或开启台架拨码恢复电机驱动', 70, 310);
+        ctx.font = '22px "Inter", sans-serif';
+        ctx.fillText('拔下 Type-C 线缆或开启台架调试拨码恢复驱动', 360, 445);
+        ctx.textAlign = 'left';
       } else {
-        // Center Coaxial Rotary Radar & Stroke Gauge
-        const cx = 240, cy = 212, rOut = 104;
-        ctx.strokeStyle = '#1e3a5f';
-        ctx.lineWidth = 12;
+        // 3) Precision Multi-Ring Vector Cockpit Dial (cx=360, cy=274)
+        const cx = 360, cy = 274, rTicks = 172, rOut = 152, rVac = 122, rHeat = 96;
+
+        // 36 Laser-Etched Precision Degree Ticks
+        for (let t = 0; t < 36; t++) {
+          const ang = (t / 36) * Math.PI * 2;
+          const major = (t % 3 === 0);
+          const r0 = major ? rTicks - 12 : rTicks - 6;
+          ctx.strokeStyle = major ? 'rgba(125, 211, 252, 0.65)' : 'rgba(71, 85, 105, 0.55)';
+          ctx.lineWidth = major ? 2.4 : 1.4;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+          ctx.lineTo(cx + Math.cos(ang) * rTicks, cy + Math.sin(ang) * rTicks);
+          ctx.stroke();
+        }
+
+        // Outer Track + High-Luminance Rotary Angle Arc
+        ctx.strokeStyle = 'rgba(30, 58, 95, 0.55)';
+        ctx.lineWidth = 15;
         ctx.beginPath(); ctx.arc(cx, cy, rOut, 0, Math.PI * 2); ctx.stroke();
 
-        // Rotary Angle Sweeping Arc
         ctx.strokeStyle = state.faultTorque ? '#f43f5e' : '#f97316';
-        ctx.lineWidth = 12;
+        ctx.lineWidth = 15;
+        ctx.lineCap = 'round';
         const a0 = (state.rotorAngleRad % (Math.PI * 2));
-        ctx.beginPath(); ctx.arc(cx, cy, rOut, a0 - 0.9, a0 + 0.3); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, rOut, a0 - 1.05, a0 + 0.32); ctx.stroke();
+        // Glowing Leading Tip Beacon
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(a0 + 0.32) * rOut, cy + Math.sin(a0 + 0.32) * rOut, 7.5, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Inner Vacuum Breathing Ring
+        // Middle Electric-Cyan Peristaltic Vacuum Breathing Ring
         const vacRatio = Math.min(1, Math.abs(state.vacActualKpa) / 28.0);
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 8;
-        ctx.beginPath(); ctx.arc(cx, cy, 76 - vacRatio * 12, 0, Math.PI * 2 * Math.max(0.08, vacRatio)); ctx.stroke();
+        ctx.strokeStyle = 'rgba(14, 165, 233, 0.2)';
+        ctx.lineWidth = 11;
+        ctx.beginPath(); ctx.arc(cx, cy, rVac, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 11;
+        ctx.beginPath(); ctx.arc(cx, cy, rVac - vacRatio * 10, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.08, vacRatio)); ctx.stroke();
 
-        // Center Telemetry Readouts
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 30px "JetBrains Mono", monospace';
+        // Inner Coral-Amber PI Heater Thermal Ring
+        const heatNorm = Math.max(0.06, Math.min(1.0, (state.tempActualC - 24.0) / 17.0));
+        ctx.strokeStyle = state._ksdTripped ? '#f43f5e' : '#fb923c';
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(cx, cy, rHeat, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * heatNorm); ctx.stroke();
+        ctx.lineCap = 'butt';
+
+        // Crisp Retina Center Readouts
         ctx.textAlign = 'center';
-        ctx.fillText(`${state.shuttlePosMm.toFixed(0)}mm`, cx, cy - 8);
-        ctx.fillStyle = '#fb923c';
-        ctx.font = 'bold 20px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 46px "JetBrains Mono", monospace';
+        ctx.fillText(`${state.shuttlePosMm.toFixed(1)}mm`, cx, cy - 10);
+        ctx.fillStyle = '#fdba74';
+        ctx.font = 'bold 27px "JetBrains Mono", monospace';
         const effRpm = state.riflingSync ? Math.round(state.strokeHz * 120) : state.rotRpm;
-        ctx.fillText(`${effRpm >= 0 ? '+' : ''}${effRpm} RPM`, cx, cy + 22);
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '17px "JetBrains Mono", monospace';
-        ctx.fillText(`${state.vacActualKpa.toFixed(1)}kPa · ${state.tempActualC.toFixed(1)}°C`, cx, cy + 48);
+        ctx.fillText(`${effRpm >= 0 ? '+' : ''}${effRpm} RPM`, cx, cy + 28);
+        ctx.fillStyle = '#67e8f9';
+        ctx.font = 'bold 22px "JetBrains Mono", monospace';
+        ctx.fillText(`${state.vacActualKpa.toFixed(1)}kPa · ${state.tempActualC.toFixed(1)}°C`, cx, cy + 62);
         ctx.textAlign = 'left';
 
-        // Left Bar: CoG 2-Axis Spirit Level
-        ctx.fillStyle = '#0f1d30';
-        ctx.fillRect(18, 92, 76, 236);
-        ctx.strokeStyle = '#1e3a5f';
+        // Left Glass Widget: 2-Axis CoG Spirit Level & Torque
+        drawRoundRect(ctx, 22, 92, 122, 356, 16);
+        ctx.fillStyle = 'rgba(12, 24, 42, 0.85)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
         ctx.lineWidth = 2;
-        ctx.strokeRect(18, 92, 76, 236);
+        ctx.stroke();
         ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 14px "JetBrains Mono", monospace';
-        ctx.fillText('CoG配平', 26, 114);
-        const bubbleY = Math.max(135, Math.min(305, 220 + state.cogDeltaMm * 3.2));
+        ctx.font = 'bold 19px "JetBrains Mono", monospace';
+        ctx.fillText('CoG配平', 42, 124);
+        const bubbleY = Math.max(165, Math.min(385, 274 + state.cogDeltaMm * 4.5));
         ctx.strokeStyle = '#334155';
-        ctx.beginPath(); ctx.moveTo(26, 220); ctx.lineTo(86, 220); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(36, 274); ctx.lineTo(130, 274); ctx.stroke();
         ctx.fillStyle = Math.abs(state.cogDeltaMm) < 3.5 ? '#10b981' : '#f59e0b';
-        ctx.beginPath(); ctx.arc(56, bubbleY, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '13px "JetBrains Mono", monospace';
-        ctx.fillText(`${state.pitchDeg >= 0 ? '+' : ''}${state.pitchDeg.toFixed(1)}°`, 34, 320);
+        ctx.beginPath(); ctx.arc(83, bubbleY, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 19px "JetBrains Mono", monospace';
+        ctx.fillText(`${state.pitchDeg >= 0 ? '+' : ''}${state.pitchDeg.toFixed(1)}°`, 52, 426);
 
-        // Right Bar: AX333 HostOps/frame & PI Heater Wave
-        ctx.fillStyle = '#0f1d30';
-        ctx.fillRect(386, 92, 76, 236);
-        ctx.strokeStyle = '#1e3a5f';
-        ctx.strokeRect(386, 92, 76, 236);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 14px "JetBrains Mono", monospace';
-        ctx.fillText('AX333', 401, 114);
-        const hostOps = state.running ? (21 + Math.round(Math.abs(Math.sin(nowSec * 4)) * 9)) : 1;
-        const barH = Math.min(150, (hostOps / 45) * 150);
-        ctx.fillStyle = '#0ea5e9';
-        ctx.fillRect(408, 285 - barH, 32, barH);
+        // Right Glass Widget: PI Thermal & FOC Current Bar
+        drawRoundRect(ctx, 576, 92, 122, 356, 16);
+        ctx.fillStyle = 'rgba(12, 24, 42, 0.85)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(249, 115, 22, 0.28)';
+        ctx.stroke();
+        ctx.fillStyle = '#fdba74';
+        ctx.font = 'bold 19px "JetBrains Mono", monospace';
+        ctx.fillText('FOC/电热', 594, 124);
+        const iqRatio = Math.min(1, (Math.abs(state.iqLinearA) + Math.abs(state.iqRotaryA)) / 3.0);
+        const barH = Math.round(iqRatio * 215);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(604, 152, 26, 220);
+        ctx.fillRect(644, 152, 26, 220);
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillRect(604, 372 - barH, 26, barH);
+        const thH = Math.round(heatNorm * 215);
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(644, 372 - thH, 26, thH);
         ctx.fillStyle = '#e2e8f0';
-        ctx.font = '13px "JetBrains Mono", monospace';
-        ctx.fillText(`${hostOps}/45`, 402, 316);
+        ctx.font = 'bold 17px "JetBrains Mono", monospace';
+        ctx.fillText(`${state.busCurrentA.toFixed(1)}A`, 612, 426);
+
+        // 4) Live 16-Band MAX98357A I2S Cavity Speaker Spectrum Visualizer Dock (y=466..584)
+        drawRoundRect(ctx, 22, 466, 676, 118, 16);
+        ctx.fillStyle = 'rgba(8, 19, 34, 0.90)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 17px "JetBrains Mono", monospace';
+        ctx.fillText('MAX98357A I2S 3.2W · 3020 IP67 腔体扬声器实时频谱', 38, 492);
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.fillText(state.speakerMode === 0 ? 'OFF' : '48kHz · 91dB SPL', 680, 492);
+        ctx.textAlign = 'left';
+
+        sampleSpeakerSpectrumBars(nowSec, _eqBars);
+        for (let b = 0; b < 16; b++) {
+          const val = _eqBars[b];
+          _eqPeaks[b] = Math.max(val, _eqPeaks[b] - 0.018);
+          const bx = 38 + b * 40.5;
+          const maxBh = 72;
+          const bh = Math.max(5, Math.round(val * maxBh));
+          const bGrad = ctx.createLinearGradient(0, 574, 0, 502);
+          bGrad.addColorStop(0.0, '#10b981');
+          bGrad.addColorStop(0.6, '#22d3ee');
+          bGrad.addColorStop(1.0, '#f97316');
+          ctx.fillStyle = bGrad;
+          ctx.fillRect(bx, 574 - bh, 28, bh);
+          // Peak-hold cap
+          const py = 574 - Math.round(_eqPeaks[b] * maxBh) - 3;
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(bx, py, 28, 3);
+        }
       }
 
-      // Bottom Interactive Touch Bar (3 clickable zones: [PRESET], [WET LOCK], [VENT])
+      // 5) Bottom 4-Zone Capacitive Touch Dock ([档位预设], [🔊喇叭试听], [湿手锁], [泄压急停])
       const preset = PRESET_PROFILES[state.presetIdx];
-      // Zone 1: Preset Cycle (x: 12..212, y: 410..468)
+      // Zone 1: Preset Cycle (x: 20..248, y: 602..696)
+      drawRoundRect(ctx, 20, 602, 228, 94, 16);
       ctx.fillStyle = '#ea580c';
-      ctx.fillRect(14, 412, 196, 54);
+      ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 18px "Inter", sans-serif';
-      ctx.fillText(preset.name, 30, 445);
+      ctx.font = 'bold 24px "Inter", sans-serif';
+      ctx.fillText(preset.name, 42, 658);
 
-      // Zone 2: Wet-Hand Lock (x: 220..346, y: 410..468)
+      // Zone 2: Speaker Mode & Chime Audition (x: 258..434, y: 602..696)
+      drawRoundRect(ctx, 258, 602, 176, 94, 16);
+      ctx.fillStyle = state.speakerMode > 0 ? '#0d9488' : '#1e293b';
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 23px "Inter", sans-serif';
+      ctx.fillText(state.speakerMode === 0 ? '🔇 喇叭关' : '🔊 试听音效', 282, 658);
+
+      // Zone 3: Wet-Hand Capacitive Lock (x: 444..572, y: 602..696)
+      drawRoundRect(ctx, 444, 602, 128, 94, 16);
       ctx.fillStyle = state.wetTouchLocked ? '#eab308' : '#1e293b';
-      ctx.fillRect(220, 412, 126, 54);
+      ctx.fill();
       ctx.fillStyle = state.wetTouchLocked ? '#0f172a' : '#cbd5e1';
-      ctx.font = 'bold 17px "Inter", sans-serif';
-      ctx.fillText(state.wetTouchLocked ? '湿手已锁' : '湿手防误触', 238, 445);
+      ctx.font = 'bold 22px "Inter", sans-serif';
+      ctx.fillText(state.wetTouchLocked ? '湿手已锁' : '湿手锁', 466, 658);
 
-      // Zone 3: Quick Vent (x: 354..466, y: 410..468)
+      // Zone 4: Emergency Vacuum Dump (x: 582..700, y: 602..696)
+      drawRoundRect(ctx, 582, 602, 118, 94, 16);
       ctx.fillStyle = '#e11d48';
-      ctx.fillRect(354, 412, 112, 54);
+      ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 18px "Inter", sans-serif';
-      ctx.fillText('泄压急停', 373, 445);
+      ctx.font = 'bold 23px "Inter", sans-serif';
+      ctx.fillText('急停泄压', 595, 658);
+
+      // 2.5D Curved Tempered Glass Diagonal Specular Sheen across top-left glass edge!
+      const sheen = ctx.createLinearGradient(0, 0, 290, 290);
+      sheen.addColorStop(0.0, 'rgba(255, 255, 255, 0.085)');
+      sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
+      sheen.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+      ctx.fillStyle = sheen;
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(340, 0); ctx.lineTo(0, 340); ctx.closePath();
+      ctx.fill();
 
       oledTexture.needsUpdate = true;
     }
 
     function handlePocketHudTouch(uvX, uvY) {
-      const px = uvX * 480;
-      const py = (1 - uvY) * 480;
-      // Wet-hand lock button (x: 220..346, y: 400..475) always toggleable
-      if (py >= 395 && px >= 216 && px <= 350) {
+      const px = uvX * 720;
+      const py = (1 - uvY) * 720;
+      // Zone 3: Wet-hand lock button (x: 440..575, y: 595..710) always toggleable
+      if (py >= 592 && px >= 440 && px <= 576) {
         state.wetTouchLocked = !state.wetTouchLocked;
-        document.getElementById('hudLockBadge').textContent = state.wetTouchLocked ? 'WET LOCKED' : 'TOUCH READY';
+        playSpeakerSfx('click');
+        document.getElementById('hudLockBadge').textContent = state.wetTouchLocked ? 'WET LOCKED' : '1000nit OCA';
         document.getElementById('hudLockBadge').className = state.wetTouchLocked
-          ? 'text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 mono'
-          : 'text-[9px] px-1.5 py-0.2 rounded bg-slate-800 text-emerald-300 mono';
+          ? 'hidden sm:inline text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 mono'
+          : 'hidden sm:inline text-[9px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 mono';
         return;
       }
-      // Emergency Vent button (x: 352..475) always active even when wet-locked!
-      if (py >= 395 && px > 350) {
+      // Zone 4: Emergency Vent button (x: 578..720) always active even when wet-locked!
+      if (py >= 592 && px > 576) {
         triggerEmergencyVent();
         return;
       }
       if (state.wetTouchLocked) return;
-      // Preset cycle (x: 0..215 or center tap)
+      // Zone 2: Speaker SFX Audition & Mode Cycle (x: 254..438, y: 592..710)
+      if (py >= 592 && px >= 254 && px < 440) {
+        cycleSpeakerSfxMode();
+        return;
+      }
+      // Zone 1 or Center Dial Tap: Cycle Preset Profile + Play Harmonic Preset Chime!
       state.presetIdx = (state.presetIdx + 1) % PRESET_PROFILES.length;
       applyPresetProfile(PRESET_PROFILES[state.presetIdx]);
+      playSpeakerSfx('preset');
     }
 
     pipCanvas.addEventListener('click', (e) => {
       const rect = pipCanvas.getBoundingClientRect();
       const ux = (e.clientX - rect.left) / Math.max(1, rect.width);
       const uy = 1.0 - (e.clientY - rect.top) / Math.max(1, rect.height);
-      handlePocketHudTouch(ux, uy);
+      handlePocketHudTouch(ux, uy); drawPocketJsSquareHud(performance.now() / 1000, true);
     });
 
     function applyPresetProfile(p) {
@@ -4329,7 +4682,7 @@
     // =========================================================================
     const CALLOUT_POINTS = [
       { label: '横向 7肋软胶提手 + 霍尔扳机', anchor: new THREE.Vector3(0, 86, 2.5), screenOff: [-130, -56] },
-      { label: '顶置 2.64" 480×480 方屏', anchor: new THREE.Vector3(0, 65, 55), screenOff: [95, -62] },
+      { label: '2.64" 720² AMOLED + IP67腔体喇叭', anchor: new THREE.Vector3(0, 64, 68), screenOff: [95, -62] },
       { label: '干夹层负压腔 (-28kPa 机械限压)', anchor: new THREE.Vector3(-36, 30, -40), screenOff: [-145, -72] },
       { label: '12V 15W PI 铜箔蚀刻加热套', anchor: new THREE.Vector3(-24, -12, -32), screenOff: [-105, 118] },
       { label: '2808 直线无刷 + 2GT 动齿带', anchor: new THREE.Vector3(0, 32, 86), screenOff: [92, 42] },
@@ -4496,6 +4849,211 @@
       } else {
         btn.textContent = '对比: 传统有刷金属齿轮 (63dBA)';
         btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/30 text-amber-200 border border-amber-500/50 transition';
+      }
+    }
+
+
+    // =========================================================================
+    // 8B. MAX98357A I2S 3.2W Cavity Speaker Polyphonic Web Audio Synthesizer & FFT
+    // =========================================================================
+    let spkCtx = null;
+    let spkMasterGain = null;
+    let spkAnalyser = null;
+    let spkFftData = null;
+    let spkTurbineOsc = null;
+    let spkTurbineGain = null;
+    let _spkBurstUntilSec = 0;
+    let _spkBurstStrength = 0;
+
+    function ensureSpeakerAudioGraph() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!spkCtx) {
+        spkCtx = new AC();
+        spkMasterGain = spkCtx.createGain();
+        spkMasterGain.gain.value = 0.24;
+        // Simulated 3020 Sealed Acoustic Box Bandpass Warmth Filter (cuts harsh >6kHz piezo fizz, boosts 380Hz F0 punch!)
+        const boxResonance = spkCtx.createBiquadFilter();
+        boxResonance.type = 'peaking';
+        boxResonance.frequency.value = 410;
+        boxResonance.Q.value = 1.4;
+        boxResonance.gain.value = 4.5;
+
+        const lpSmooth = spkCtx.createBiquadFilter();
+        lpSmooth.type = 'lowpass';
+        lpSmooth.frequency.value = 5400;
+
+        spkAnalyser = spkCtx.createAnalyser();
+        spkAnalyser.fftSize = 64;
+        spkFftData = new Uint8Array(spkAnalyser.frequencyBinCount);
+
+        spkMasterGain.connect(boxResonance);
+        boxResonance.connect(lpSmooth);
+        lpSmooth.connect(spkAnalyser);
+        spkAnalyser.connect(spkCtx.destination);
+
+        // Continuous subtle turbine feedback synth for Mode 2
+        spkTurbineOsc = spkCtx.createOscillator();
+        spkTurbineOsc.type = 'triangle';
+        spkTurbineOsc.frequency.value = 140;
+        spkTurbineGain = spkCtx.createGain();
+        spkTurbineGain.gain.value = 0.0001;
+        spkTurbineOsc.connect(spkTurbineGain);
+        spkTurbineGain.connect(spkMasterGain);
+        spkTurbineOsc.start();
+      }
+      if (spkCtx.state === 'suspended') spkCtx.resume();
+      return spkCtx;
+    }
+
+    function playSpeakerNote(freqHz, startOffsetSec, durSec, waveType = 'triangle', peakGain = 0.28) {
+      const ctx = ensureSpeakerAudioGraph();
+      if (!ctx) return;
+      const t0 = ctx.currentTime + startOffsetSec;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = waveType;
+      osc.frequency.setValueAtTime(freqHz, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peakGain, t0 + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0008, t0 + durSec);
+      osc.connect(g);
+      g.connect(spkMasterGain);
+      osc.start(t0);
+      osc.stop(t0 + durSec + 0.02);
+    }
+
+    function playSpeakerSfx(kind) {
+      const nowS = performance.now() / 1000;
+      if (state.speakerMode === 0 && kind !== 'force_demo') return;
+      ensureSpeakerAudioGraph();
+      if (kind === 'chime' || kind === 'force_demo') {
+        // Rich futuristic C5-E5-G5-B5-C6 I2S boot/demo arpeggio!
+        playSpeakerNote(523.25, 0.00, 0.22, 'triangle', 0.30);
+        playSpeakerNote(659.25, 0.07, 0.22, 'triangle', 0.28);
+        playSpeakerNote(783.99, 0.14, 0.24, 'sine', 0.30);
+        playSpeakerNote(1046.50, 0.21, 0.36, 'sine', 0.34);
+        _spkBurstUntilSec = nowS + 0.72;
+        _spkBurstStrength = 1.0;
+      } else if (kind === 'preset') {
+        const baseF = 480 + state.presetIdx * 75;
+        playSpeakerNote(baseF, 0.00, 0.11, 'triangle', 0.26);
+        playSpeakerNote(baseF * 1.5, 0.06, 0.18, 'sine', 0.28);
+        _spkBurstUntilSec = nowS + 0.38;
+        _spkBurstStrength = 0.82;
+      } else if (kind === 'click') {
+        playSpeakerNote(920, 0.00, 0.07, 'sine', 0.22);
+        _spkBurstUntilSec = nowS + 0.22;
+        _spkBurstStrength = 0.55;
+      } else if (kind === 'alarm') {
+        // Hardware safety interlock dual-frequency warning chime
+        playSpeakerNote(880, 0.00, 0.14, 'sawtooth', 0.24);
+        playSpeakerNote(622.25, 0.15, 0.16, 'sawtooth', 0.24);
+        playSpeakerNote(880, 0.32, 0.18, 'sawtooth', 0.24);
+        _spkBurstUntilSec = nowS + 0.65;
+        _spkBurstStrength = 0.95;
+      }
+    }
+
+    function syncSpeakerBtnUi() {
+      const btn = document.getElementById('speakerSfxBtn');
+      if (!btn) return;
+      const texts = ['🔇 喇叭音效: 静音', '🔊 喇叭音效: 科幻反馈', '🔊 喇叭音效: 涡轮随动'];
+      btn.textContent = texts[state.speakerMode];
+      btn.className = state.speakerMode === 0
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/25 hover:bg-cyan-500/40 text-cyan-200 border border-cyan-400/60 shadow shadow-cyan-500/20 transition';
+    }
+
+    function cycleSpeakerSfxMode() {
+      state.speakerMode = (state.speakerMode + 1) % 3;
+      syncSpeakerBtnUi();
+      if (state.speakerMode > 0) {
+        playSpeakerSfx('force_demo');
+      } else if (spkTurbineGain && spkCtx) {
+        spkTurbineGain.gain.setTargetAtTime(0.0001, spkCtx.currentTime, 0.04);
+      }
+    }
+
+    function getLiveSpeakerEnvelope(nowSec) {
+      if (state.speakerMode === 0) return 0.0;
+      let env = 0.0;
+      if (nowSec < _spkBurstUntilSec) {
+        env = Math.max(env, _spkBurstStrength * (0.55 + 0.45 * Math.sin(nowSec * 36.0)));
+      }
+      if (spkAnalyser && spkFftData) {
+        spkAnalyser.getByteFrequencyData(spkFftData);
+        let sum = 0;
+        for (let i = 0; i < 12; i++) sum += spkFftData[i];
+        env = Math.max(env, sum / (12 * 255));
+      }
+      if (state.running && !(state.faultUsbPlugged && !state.benchDipOverride)) {
+        const baseDrive = state.speakerMode === 2 ? 0.58 : 0.24;
+        env = Math.max(env, baseDrive * (0.5 + 0.5 * Math.sin(nowSec * 8.5 + state.triggerPct * 0.05)));
+      }
+      return Math.min(1.0, env);
+    }
+
+    function sampleSpeakerSpectrumBars(nowSec, outArr16) {
+      if (state.speakerMode === 0) {
+        for (let i = 0; i < 16; i++) outArr16[i] = 0.05;
+        return;
+      }
+      if (spkAnalyser && spkFftData && (nowSec < _spkBurstUntilSec || state.speakerMode === 2)) {
+        spkAnalyser.getByteFrequencyData(spkFftData);
+        for (let i = 0; i < 16; i++) {
+          const fftVal = spkFftData[Math.min(spkFftData.length - 1, i + 1)] / 255.0;
+          const synthFloor = state.running
+            ? (0.14 + 0.22 * Math.abs(Math.sin(nowSec * (4.5 + i * 0.6) + i)))
+            : 0.06;
+          outArr16[i] = Math.min(1.0, Math.max(fftVal, synthFloor));
+        }
+        return;
+      }
+      const act = state.running && !(state.faultUsbPlugged && !state.benchDipOverride);
+      for (let i = 0; i < 16; i++) {
+        if (!act) {
+          outArr16[i] = 0.06 + 0.03 * Math.sin(nowSec * 2 + i);
+        } else {
+          const trigBoost = 0.25 + (state.triggerPct / 100) * 0.55;
+          const w1 = Math.abs(Math.sin(nowSec * (5.2 + i * 0.42) + i * 0.7));
+          const w2 = Math.abs(Math.cos(nowSec * 3.1 - i * 0.35));
+          outArr16[i] = Math.min(0.96, 0.10 + trigBoost * (0.55 * w1 + 0.45 * w2));
+        }
+      }
+    }
+
+    function updateProductionSpeaker3D(nowSec, velNorm) {
+      // Drive Mode-2 continuous turbine pitch/gain when user selected Turbine Sync Speaker Mode
+      if (spkCtx && spkTurbineOsc && spkTurbineGain) {
+        const activeTurbine = state.speakerMode === 2 && state.running && !(state.faultUsbPlugged && !state.benchDipOverride);
+        if (activeTurbine) {
+          const rpmNorm = Math.abs(state.rotRpm) / 180.0;
+          const targetHz = 110 + (state.triggerPct * 1.4) + velNorm * 95 + rpmNorm * 110;
+          spkTurbineOsc.frequency.setTargetAtTime(targetHz, spkCtx.currentTime, 0.05);
+          spkTurbineGain.gain.setTargetAtTime(0.08 + (state.triggerPct / 100) * 0.10, spkCtx.currentTime, 0.05);
+        } else {
+          spkTurbineGain.gain.setTargetAtTime(0.0001, spkCtx.currentTime, 0.05);
+        }
+      }
+
+      const env = getLiveSpeakerEnvelope(nowSec);
+      state.speakerWaveAmp = env;
+      if (window._prodSpkCone) {
+        window._prodSpkCone.position.y = 2.8 + Math.sin(nowSec * 92.0) * 0.85 * env;
+      }
+      if (window._prodSpkWaveList && window._prodSpeakerWavesGroup) {
+        const showWaves = env > 0.05 && !state.flatLayMode && !state.soloBomId && !(state.selectedBomId && state.selectedBomId !== 'B01' && state.bomXrayGhost);
+        window._prodSpeakerWavesGroup.visible = showWaves;
+        if (showWaves) {
+          window._prodSpkWaveList.forEach((wr, idx) => {
+            const ph = ((nowSec * 1.85) + idx * 0.33) % 1.0;
+            const sc = 0.75 + ph * 2.35;
+            wr.scale.set(sc, sc, 1);
+            wr.position.y = ph * 26.0;
+            wr.material.opacity = (1.0 - ph) * 0.75 * Math.min(1.0, env * 1.35);
+          });
+        }
       }
     }
 
@@ -5330,6 +5888,7 @@
       document.getElementById('extRotaryLoadLabel').className = `mono font-semibold ${rotSlip ? 'text-rose-400' : 'text-sky-300'}`;
 
       updateMvpBench3D(nowSec);
+      updateProductionSpeaker3D(nowSec, velNorm);
       updateNvhAudio(velNorm);
     }
 
@@ -5588,6 +6147,7 @@
     });
 
     function showSafetyBanner(title, desc) {
+      playSpeakerSfx('alarm');
       document.getElementById('safetyBannerTitle').textContent = title;
       document.getElementById('safetyBannerDesc').textContent = desc;
       document.getElementById('safetyBanner').classList.remove('hidden');
@@ -5602,6 +6162,7 @@
     }
 
     document.getElementById('emergencyVentBtn').addEventListener('click', triggerEmergencyVent);
+    document.getElementById('speakerSfxBtn').addEventListener('click', cycleSpeakerSfxMode);
     document.getElementById('nvhAudioBtn').addEventListener('click', toggleNvhAudio);
 
     document.getElementById('slowMoBtn').addEventListener('click', (e) => {

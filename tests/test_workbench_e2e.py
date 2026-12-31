@@ -48,6 +48,8 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertNotIn("user_uploaded_files/", html)
         self.assertNotIn("artifacts/file_generation/", html)
         for feature in [
+            'id="speakerSfxBtn"',
+            'width="720"',
             'id="mvpBench3DBtn"',
             'id="enterMvp3DBenchBtn"',
             'id="flatLayKnollBtn"',
@@ -61,6 +63,8 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
             'data-tab="wiring"',
             'id="quickHeatTestBtn"',
             'id="quickSuctionTestBtn"',
+            "MAX98357A",
+            "ePTFE",
             "buildMvpBench3DScene",
             "MVP_BENCH_MODULES",
             "setFlatLayKnolling",
@@ -69,12 +73,14 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
             "MVP_DEVKIT_MODULES",
             "focusBomItemIn3D",
             "ghostXrayMaterial",
+            "B01.2",
             "B08.2",
             "B16.1",
             "DFMEA-01",
             "DFMEA-06",
             "H01",
-            "H11",
+            "H12",
+            "M10",
         ]:
             self.assertIn(feature, html, f"Missing required workbench UI contract: {feature}")
 
