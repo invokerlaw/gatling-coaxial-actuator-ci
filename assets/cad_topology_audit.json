@@ -7,14 +7,14 @@
   "max_bom_group_p95_aspect_ratio": 4.4625,
   "max_component_p95_area_growth_ratio": 3.1592,
   "min_local_wall_mm": 2.888,
-  "max_local_wall_mm": 4.245,
+  "max_local_wall_mm": 5.278,
   "min_armor_p05_wall_mm": 2.125,
   "knife_edge_count": 0,
   "max_adjacent_normal_bend_deg": 114.12,
   "pairwise_edge_tri_intersections": 0,
   "internal_axial_slit_rows": 0,
   "per_component_wall_medians_mm": [
-    3.92,
+    5.278,
     3.091,
     4.245,
     2.888,
@@ -26,9 +26,9 @@
   "components": [
     {
       "id": "G01_Front_Saddle_Collar",
-      "skew_p95": 0.12500218700741167,
-      "p95_aspect_ratio": 3.4626568050459308,
-      "p95_area_growth_ratio": 1.499490686719578,
+      "skew_p95": 0.12500094896227426,
+      "p95_aspect_ratio": 3.2718175399340157,
+      "p95_area_growth_ratio": 1.4891790899999129,
       "sliver_quad_count": 0
     },
     {
