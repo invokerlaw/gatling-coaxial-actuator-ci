@@ -88,6 +88,7 @@
 
     <div class="flex items-center flex-wrap gap-1.5">
       <button id="oneClickExplodeBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white border border-amber-300/60 shadow-lg shadow-orange-500/25 transition">一键BOM爆炸展开</button>
+      <button id="openBomLocatorBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-sky-500 hover:from-cyan-500 hover:to-sky-400 text-white border border-cyan-300/60 shadow-lg shadow-cyan-500/25 transition">BOM定位清单 (18总成/42子件)</button>
       <button id="toggleRunBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">暂停运行 (运行中)</button>
       <button id="emergencyVentBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/50 transition">N.O. 急停破真空</button>
       <button id="slowMoBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition mono">1.0x 实时物理</button>
@@ -216,12 +217,39 @@
       </div>
 
       <!-- Selected BOM Part Floating Badge (when inspecting/Soloing) -->
-      <div id="soloFloatingBar" class="hidden absolute top-14 left-3 z-20 bg-slate-900/95 border border-sky-500/50 rounded-xl px-3 py-2 shadow-xl flex items-center gap-3">
+      <div id="soloFloatingBar" class="hidden absolute top-14 left-3 z-20 bg-slate-900/95 border border-sky-500/50 rounded-xl px-3 py-2 shadow-xl flex items-center gap-3 pointer-events-auto">
         <div class="text-xs">
           <div id="soloPartTitle" class="font-bold text-sky-300 mono">G05 · 同轴旋筒与 15W PI 加热套</div>
           <div id="soloPartMeta" class="text-[11px] text-slate-400">点击右侧或下方退出独立三视图检视</div>
         </div>
         <button id="exitSoloBtn" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">返回整机总装</button>
+      </div>
+
+      <!-- Interactive 3D X-Ray BOM Spatial Locator Floating Card -->
+      <div id="bomLocatorHudCard" class="hidden absolute bottom-[92px] sm:bottom-[104px] left-2.5 sm:left-3 z-20 bg-slate-950/94 backdrop-blur-md border border-cyan-400/70 rounded-xl p-2.5 sm:p-3 shadow-2xl pointer-events-auto max-w-[300px] sm:max-w-[356px] space-y-1.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="bomHudBadge" class="px-1.5 py-0.5 rounded bg-cyan-500/25 border border-cyan-400/50 text-[10px] font-bold text-cyan-200 mono">B08 · G05A</span>
+              <span id="bomHudQtyMass" class="text-[10px] text-emerald-300 mono font-semibold">1套 · 92g · $24.00</span>
+            </div>
+            <div id="bomHudTitle" class="text-xs font-bold text-white mt-0.5 leading-snug">6061-T6 同轴旋筒 + 双跨距 SKF 61810-2Z</div>
+          </div>
+          <button id="closeBomHudBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold shrink-0" title="退出零件透视定位">✕</button>
+        </div>
+        <div class="px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-[10px] space-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">实时三维坐标:</span>
+            <span id="bomHudLiveXyz" class="mono font-bold text-amber-300">Z=+4.2mm · R=32.0mm</span>
+          </div>
+          <div id="bomHudLocDesc" class="text-cyan-200/95 leading-snug">安装于直线往复滑台内腔，承载旋转内筒双端支承</div>
+        </div>
+        <div id="bomHudSpecMount" class="text-[10px] text-slate-300 leading-snug">规格与防松：双距 27.5mm SKF 61810-2Z + Smalley 15N 波形簧预紧</div>
+        <div class="flex items-center gap-1.5 pt-0.5">
+          <button id="bomHudXrayToggleBtn" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-cyan-600/30 hover:bg-cyan-600/45 text-cyan-200 border border-cyan-400/40 transition">X光透视: 开</button>
+          <button id="bomHudPeekExplodeBtn" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-orange-600/30 hover:bg-orange-600/45 text-orange-200 border border-orange-400/40 transition">半爆炸拆开看</button>
+          <button id="bomHudSoloBtn" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-sky-600/30 hover:bg-sky-600/45 text-sky-200 border border-sky-400/40 transition">Solo单件</button>
+        </div>
       </div>
 
       <!-- Bottom Telemetry Readout Bar + Interactive 2.64" 480x480 PocketJS PiP Mirror -->
@@ -266,18 +294,18 @@
     <aside id="consoleDrawer" class="flex-1 min-h-0 lg:col-span-4 bg-slate-900/95 flex flex-col overflow-hidden">
       <!-- 6 Console Tabs (including DFMEA Structural & Anti-Loosening Audit) -->
       <nav class="grid grid-cols-6 border-b border-slate-800 text-[10px] sm:text-[11px] font-semibold bg-slate-950/60">
-        <button data-tab="actuation" class="tab-btn tab-active py-2.5 text-center transition">五合一驱动</button>
+        <button data-tab="actuation" class="tab-btn py-2.5 text-center text-slate-400 hover:text-slate-200 transition">五合一驱动</button>
         <button data-tab="dfmea" class="tab-btn py-2.5 text-center text-amber-400 hover:text-amber-200 transition">结构审核</button>
         <button data-tab="wiring" class="tab-btn py-2.5 text-center text-cyan-400 hover:text-cyan-200 transition">ESP32接线</button>
         <button data-tab="balance" class="tab-btn py-2.5 text-center text-slate-400 hover:text-slate-200 transition">配平与快拆</button>
         <button data-tab="safety" class="tab-btn py-2.5 text-center text-slate-400 hover:text-slate-200 transition">红线故障台</button>
-        <button data-tab="bom" class="tab-btn py-2.5 text-center text-slate-400 hover:text-slate-200 transition">18项BOM</button>
+        <button data-tab="bom" class="tab-btn tab-active py-2.5 text-center transition">18项BOM</button>
       </nav>
 
       <div class="flex-1 overflow-y-auto panel-scroll p-3.5 space-y-3.5">
 
         <!-- TAB 1: 5-in-1 Coaxial Actuation Controls -->
-        <div id="tab-actuation" class="tab-pane space-y-3">
+        <div id="tab-actuation" class="tab-pane hidden space-y-3">
           <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-orange-400">1. 食指无接触霍尔扳机 (SS49E 比例随动)</span>
@@ -519,16 +547,35 @@
           </div>
         </div>
 
-        <!-- TAB 4: 18-Item Full BOM Inspector & Click-to-Solo -->
-        <div id="tab-bom" class="tab-pane hidden space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-white">18 项完整工程 BOM (点选高亮 / Solo 三视图)</div>
-              <div class="text-[11px] text-slate-400">单套样机总成本 <span class="mono text-emerald-300 font-semibold">$316.00</span> · 整机质量 <span class="mono text-sky-300 font-semibold">1,030 g</span></div>
+        <!-- TAB 4: 18-Assembly / 42-Subpart Full 3D X-Ray BOM Spatial Locator -->
+        <div id="tab-bom" class="tab-pane space-y-2.5">
+          <div class="p-2.5 rounded-xl bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/35 border border-cyan-500/40 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-white">全机 BOM 三维透视定位清单 (点选即飞跃+X光定位)</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">18 大总成 / <span class="mono text-cyan-300 font-semibold">42 项细分零件</span> · 成本 <span class="mono text-emerald-300 font-semibold">$326.00</span> · 整机 <span class="mono text-sky-300 font-semibold">1,030 g</span></div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="clearBomFocusBtn" class="hidden px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition">退出定位</button>
+                <button id="clearBomSoloBtn" class="hidden px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-semibold">全部显示</button>
+              </div>
             </div>
-            <button id="clearBomSoloBtn" class="hidden px-2 py-1 rounded bg-sky-600 text-white text-[11px] font-semibold">全部显示</button>
+
+            <div class="flex items-center gap-1.5">
+              <input id="bomSearchInput" type="text" placeholder="搜零件 / 型号(如 61810, KSD9700, DRV8313, 花键)..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-700/90 focus:border-cyan-400 focus:outline-none text-[11px] text-slate-100 placeholder-slate-500" />
+              <button id="toggleBomXrayBtn" class="px-2 py-1.5 rounded-lg text-[10px] font-bold bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/50 shrink-0 transition" title="开启后其余外壳自动转为13%半透明X光虚影，不遮挡内部轴承与芯片">X光透视: 开</button>
+            </div>
+
+            <div id="bomCategoryBar" class="flex flex-wrap items-center gap-1 text-[10px]">
+              <button data-bom-cat="all" class="bom-cat-btn px-2 py-0.5 rounded-md font-bold bg-cyan-600 text-white border border-cyan-400/60 transition">全部 (18)</button>
+              <button data-bom-cat="armor" class="bom-cat-btn px-2 py-0.5 rounded-md font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">外甲与握把 (4)</button>
+              <button data-bom-cat="thermo" class="bom-cat-btn px-2 py-0.5 rounded-md font-semibold bg-slate-800 hover:bg-slate-700 text-orange-300 border border-slate-700 transition">电热与气动 (5)</button>
+              <button data-bom-cat="drive" class="bom-cat-btn px-2 py-0.5 rounded-md font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">传动与轴承 (5)</button>
+              <button data-bom-cat="elec" class="bom-cat-btn px-2 py-0.5 rounded-md font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">四板电路与电源 (4)</button>
+            </div>
           </div>
-          <div id="bomListContainer" class="space-y-1.5"></div>
+
+          <div id="bomListContainer" class="space-y-2"></div>
         </div>
 
       </div>
@@ -831,24 +878,285 @@
     // 3. Complete 18-Item Grounded BOM Inventory ($316.00 / 1,030 g)
     // =========================================================================
     const BOM_18_ITEMS = [
-      { id: 'B01', code: 'G04', name: 'M5Stack Stamp-P4X + 2.64" 480×480 方屏总成', spec: 'ESP32-P4NRW32X 400MHz · ST7102 MIPI-DSI · CST3530 触控', mass: 52, cost: 59.00, nodes: ['G04A_HUD_Console_Bezel', 'G04B_HUD_Orange_Bumpers', 'G04C_OLED_Screen_Surface'] },
-      { id: 'B02', code: 'G03', name: '横向 U 型 7肋 TPU 80A 软胶提手总成', spec: '前倾32°双橙色销轴叉臂 (X=±58mm) + 7肋减振握把', mass: 88, cost: 18.50, nodes: ['G03A_Clevis_Arms', 'G03B_Orange_Pivot_Bolts', 'G03C_Soft_Ribbed_Grip'] },
-      { id: 'B03', code: 'G03D', name: 'SS49E 线性霍尔扳机 (3.3V) + AS5600 侧磁拨轮', spec: 'JST-GH-3P 锁扣 · 1.65V 零场中点 · 1.5mm 盲孔磁隔墙', mass: 18, cost: 6.50, nodes: ['G03D_Orange_Hall_Trigger', 'G04D_Side_Magnetic_Dial'] },
-      { id: 'B04', code: 'G01', name: '前端双曲率软胶鞍座口环与 H7/g6 阶梯止口', spec: '+0.45mm CNC 止口配合 · 战术橙定位环 · 3秒卡口快拆', mass: 64, cost: 14.00, nodes: ['G01R_Rotary_6Tube_Crown_Full', 'G01R_Rotary_6Tube_Crown_Cut', 'G01A_Collar_Armor_Full', 'G01A_Collar_Armor_Cut', 'G01B_Collar_Orange_Trim_Full', 'G01B_Collar_Orange_Trim_Cut', 'G01C_Soft_Saddle_Cushion_Full', 'G01C_Soft_Saddle_Cushion_Cut'] },
-      { id: 'B05', code: 'G06A', name: '100% 盲端无尾孔 6波浪铂金硅胶软胆', spec: 'Smooth-On Ecoflex 00-20 · 尾端实心盲封 · 干湿彻底隔离', mass: 115, cost: 19.00, nodes: ['G06A_Blind_Wave_Liner_Full', 'G06A_Blind_Wave_Liner_Cut'] },
-      { id: 'B06', code: 'G06B', name: '前端零扭转硅胶波纹管 + PTFE 双唇动密封', spec: '仅随50mm冲程轴向伸缩 · 旋转角严格 0° 防缠绕', mass: 26, cost: 9.50, nodes: ['G06B_Front_Bellows_Seal_Full', 'G06B_Front_Bellows_Seal_Cut'] },
-      { id: 'B07', code: 'G05B', name: 'XD-H-PI-075 12V 15W PI 铜箔加热膜 + 三重温控', spec: '9.6Ω 聚酰亚胺 + 双10K NTC 3950 + KSD9700(45°C) + Bourns SD55ABB(55°C)', mass: 24, cost: 12.00, nodes: ['G05B_PI_Copper_Jacket_Full', 'G05B_PI_Copper_Jacket_Cut'] },
-      { id: 'B08', code: 'G05A', name: '6061-T6 同轴旋筒 + 6810-2RS (50×65×7) 薄壁轴承', spec: '64T 渐开线外齿圈 (R=31.6mm) + 8对极 Halbach 0.18N·m 磁限扭', mass: 92, cost: 24.00, nodes: ['G05A_Alum_Rotor_Barrel_Full', 'G05A_Alum_Rotor_Barrel_Cut', 'G07C_Outer_80T_Pulley'] },
-      { id: 'B09', code: 'G05C', name: 'SenRing H1235-0605 镀金中空导电滑环 (6路5A)', spec: '内孔12.7mm × 外径35mm · 贵金属刷丝 <0.01Ω · 0.05N·m', mass: 28, cost: 16.50, nodes: ['G05C_Gold_Slip_Ring_Rotor'] },
-      { id: 'B10', code: 'G07A', name: 'SMC KSH04-M5 滚珠旋转气动接头 + 双滚动 U 管', spec: 'OD12×36.5mm (穿滑环中孔) · -100kPa 真空额定 · Ø4mm 快插', mass: 34, cost: 17.00, nodes: ['G07A_Shuttle_Carrier', 'G07H_Dual_Blue_Air_Hoses'] },
-      { id: 'B11', code: 'G02R', name: '4×对称 316L 镜面导杆 + Igus RJ4JP-01-06 轴套', spec: '6×12×19mm iglide J4 干式免维护聚合物 · 零钢珠滚动噪', mass: 78, cost: 15.50, nodes: ['G02R_Guide_Rods_316L'] },
-      { id: 'B12', code: 'G02HL/R', name: '左右双边对称 H6 六角花键轴 + 双 16T 渐开线轮', spec: 'X=±39.50mm 啮合 64T 齿圈 (r=7.9+R=31.6, 1:4) · ΣFr=0.0N', mass: 46, cost: 16.00, nodes: ['G02HL_Hex_Shaft_Left', 'G02HR_Hex_Shaft_Right', 'G07BL_Hex_Pinion_Left', 'G07BR_Hex_Pinion_Right', 'G08HL_Rear_Hex_Sprocket_L', 'G08HR_Rear_Hex_Sprocket_R'] },
-      { id: 'B13', code: 'G07D', name: '双排6极 N52 (20N) 磁脱扣器 + Gates 2GT-6RF 同步带', spec: 'λ=12mm 极距无损滑离 + 前后 16T 带轮 + 双 A3144 霍尔限位', mass: 22, cost: 8.50, nodes: ['G07D_Mag20N_Clutch_Block', 'G02L_Linear_Timing_Belt', 'G02LF_Linear_Front_Idler', 'G08BL_Linear_Rear_Pulley'] },
-      { id: 'B14', code: 'G02A', name: '锻造碳纹机甲中框 + 左右烟熏 PC 观察窗', spec: '4.4mm 实体壁厚 + 1.5mm 丁基声学阻尼层 + 阶梯防水止口', mass: 96, cost: 22.00, nodes: ['G02A_Barrel_Armor_Full', 'G02A_Barrel_Armor_Cut', 'G02W_Smoked_Windows_Full'] },
-      { id: 'B15', code: 'G08B', name: '双后置 FOC 无刷电机 (2808 直线 + 2804 旋转)', spec: 'JST-XH-3P (22AWG) · 尾部双 AS5600 (I2C0/I2C1 独立双总线)', mass: 98, cost: 26.00, nodes: ['G08B_MotorA_Linear_2808', 'G08C_MotorB_Rotary_2804', 'G08F_Rear_Motor_Belts', 'G08CM_MotorB_Sprocket', 'G08TI_Rear_Tension_Idler'] },
-      { id: 'B16', code: 'G08P', name: '4层沉金主控驱控板 + Kamoer KVP04 + 双 0520D 阀', spec: '双DRV8313 + AOD403互锁 + XGZP6847D(0x6D) + Abluo 0.22μm PTFE滤芯', mass: 68, cost: 19.50, nodes: ['G08P_ESP32P4_Main_PCB', 'G08K_KVP04_Vacuum_Pump', 'G08T_PTFE_022um_Filter', 'G08V_Dual_0520D_Valves'] },
-      { id: 'B17', code: 'G08D', name: '3S1P Samsung 21700-50E + TI BQ7791500PWR BMS板', spec: '11.1V 55.5Wh · 6mΩ分流+10A熔断 · Amass XT30U + JST-XH-4P均衡', mass: 232, cost: 14.50, nodes: ['G08D_Belly_3S_21700_Pack', 'G08M_BQ77915_BMS_PCB'] },
-      { id: 'B18', code: 'G08E', name: 'IPX8 16-Pin Type-C + IP2368(30W) + TS3USB221 切换板', spec: 'USBLC6(5V钳位) + USB2.0 Mux 防 JTAG/快充冲突 + -28kPa 机械溢流阀', mass: 49, cost: 8.00, nodes: ['G08E_USBC_And_Relief_Valve', 'G08A_Rear_Armor_Housing_Full', 'G08A_Rear_Armor_Housing_Cut'] }
+      {
+        id: 'B01', code: 'G04', cat: 'elec', qty: '1套',
+        name: '2.64" 480×480 MIPI-DSI 方屏控制台总成',
+        spec: 'ST7102 IPS 方屏 · CST3530 电容触控 · 模压防水胶圈',
+        loc: '机身顶脊中后段 (Z = +22..+84mm, Y = +58mm · 固定于中框顶座)',
+        mount: '四角沉头 M2.5 紧固 + FPC 硅胶过孔模压灌封防水',
+        mass: 52, cost: 59.00,
+        cam: { yaw: -1.65, pitch: 0.92, dist: 250, target: [0, 48, 52], cut: false },
+        nodes: ['G04A_HUD_Console_Bezel', 'G04B_HUD_Orange_Bumpers', 'G04C_OLED_Screen_Surface'],
+        procKeys: [],
+        subparts: [
+          { sid: 'B01.1', label: '2.64" ST7102 触控方屏面板', nodes: ['G04C_OLED_Screen_Surface'], procKeys: [], loc: '顶置仰角控制台表面 (Z=+55mm, Y=+63mm)' },
+          { sid: 'B01.2', label: 'CNC 铝合金护框与防撞橙角', nodes: ['G04A_HUD_Console_Bezel', 'G04B_HUD_Orange_Bumpers'], procKeys: [], loc: '屏幕四周抗跌落包角框架 (X=±28mm, Y=+60mm)' }
+        ]
+      },
+      {
+        id: 'B02', code: 'G03', cat: 'armor', qty: '1套',
+        name: '双桁架叉臂 + 7肋 TPU 80A 横向平衡提手',
+        spec: '前倾32°镂空三角双叉臂 + ISO 7379 轴肩螺栓 + Nord-Lock NL5',
+        loc: '机身顶部重心正上方 (握把中心 Z = +2.5mm, Y = +78mm; 销轴 X = ±54.2mm)',
+        mount: '10mm 加厚耳座镶 Keensert 钢丝螺套 + Ø6/M5 轴肩栓 + NL5 楔形垫圈 + Loctite 243',
+        mass: 88, cost: 18.50,
+        cam: { yaw: -1.95, pitch: 0.38, dist: 290, target: [0, 52, 12], cut: false },
+        nodes: ['G03A_Clevis_Arms', 'G03B_Orange_Pivot_Bolts', 'G03C_Soft_Ribbed_Grip'],
+        procKeys: ['nl5Washers'],
+        subparts: [
+          { sid: 'B02.1', label: '7肋 TPU 80A 横向减振握把', nodes: ['G03C_Soft_Ribbed_Grip'], procKeys: [], loc: '顶部零力矩悬吊支点 (Z=+2.5mm, Y=+78mm)' },
+          { sid: 'B02.2', label: '前倾32°镂空双叉臂桁架', nodes: ['G03A_Clevis_Arms'], procKeys: [], loc: '跨接中框左右耳座 (X=±54mm, Z=+2..+32mm)' },
+          { sid: 'B02.3', label: 'ISO 7379 轴肩栓 + Nord-Lock NL5', nodes: ['G03B_Orange_Pivot_Bolts'], procKeys: ['nl5Washers'], loc: '左右叉臂耳轴铰接点 (X=±54.2mm, Y=+15.5mm, Z=+30mm)' }
+        ]
+      },
+      {
+        id: 'B03', code: 'G03D', cat: 'elec', qty: '2组',
+        name: 'SS49E 线性霍尔比例扳机 + AS5600 侧磁拨轮',
+        spec: '3.3V 轨供电 · 1.65V 零场中点 · 1.5mm 塑胶盲孔隔磁防水',
+        loc: '提手前下方食指位 (Z = -4mm, Y = +62mm) & 控制台左侧壁 (X = -32mm, Z = +54mm)',
+        mount: 'JST-GH-3P 带锁接插件 + 扭簧复位销轴 + 盲孔非接触磁感应',
+        mass: 18, cost: 6.50,
+        cam: { yaw: -2.02, pitch: 0.25, dist: 245, target: [-18, 52, 24], cut: false },
+        nodes: ['G03D_Orange_Hall_Trigger', 'G04D_Side_Magnetic_Dial'],
+        procKeys: [],
+        subparts: [
+          { sid: 'B03.1', label: '食指 SS49E 线性霍尔比例扳机', nodes: ['G03D_Orange_Hall_Trigger'], procKeys: [], loc: '横提手正下方食指扣动位 (Z=-4mm, Y=+62mm)' },
+          { sid: 'B03.2', label: '侧置 AS5600 无接触磁性档位拨轮', nodes: ['G04D_Side_Magnetic_Dial'], procKeys: [], loc: '顶屏座左侧拇指滚轮位 (X=-32mm, Y=+50mm, Z=+54mm)' }
+        ]
+      },
+      {
+        id: 'B04', code: 'G01', cat: 'armor', qty: '1套',
+        name: '133mm 六联旋转管簇 + 4道梅花箍盘 + H7/h6 快拆卡盘',
+        spec: '6×全长金属外管 + 4道六孔箍盘 + 24颗内六角钉 + H7/h6 止口 + 20N 钢珠防退锁',
+        loc: '机身最前端至中段外围 (Z = -132..+1.0mm, 管簇节圆 R = 51.55mm · 随转子同步旋转)',
+        mount: '真 ISO 286 H7/h6 (0–57μm) 精密止口 + Viton O圈 20% 轴向预压 + 20N 弹簧钢珠卡口',
+        mass: 64, cost: 14.00,
+        cam: { yaw: -2.28, pitch: 0.28, dist: 310, target: [0, 2, -72], cut: true },
+        nodes: ['G01R_Rotary_6Tube_Crown_Full', 'G01R_Rotary_6Tube_Crown_Cut', 'G01A_Collar_Armor_Full', 'G01A_Collar_Armor_Cut', 'G01B_Collar_Orange_Trim_Full', 'G01B_Collar_Orange_Trim_Cut', 'G01C_Soft_Saddle_Cushion_Full', 'G01C_Soft_Saddle_Cushion_Cut'],
+        procKeys: ['mechaMuzzleGroup', 'rotaryTubeAccents', 'detentBoss'],
+        subparts: [
+          { sid: 'B04.1', label: '133mm 六联旋转管簇 + 4道梅花箍盘 + 24螺栓', nodes: ['G01R_Rotary_6Tube_Crown_Full', 'G01R_Rotary_6Tube_Crown_Cut'], procKeys: ['rotaryTubeAccents'], loc: '外围旋转管簇 (Z=-132..+1mm, R=51.55mm)' },
+          { sid: 'B04.2', label: 'H7/h6 快拆外卡盘 + 20N 弹簧钢珠防退销', nodes: ['G01A_Collar_Armor_Full', 'G01A_Collar_Armor_Cut', 'G01B_Collar_Orange_Trim_Full', 'G01B_Collar_Orange_Trim_Cut'], procKeys: ['detentBoss', 'mechaMuzzleGroup'], loc: '前段卡口锁紧环 (Z=-116..-88mm, R=48..54mm)' },
+          { sid: 'B04.3', label: '前端柔性硅胶缓冲口环 (随负压同步收口)', nodes: ['G01C_Soft_Saddle_Cushion_Full', 'G01C_Soft_Saddle_Cushion_Cut'], procKeys: [], loc: '最前端中心入口 (Z=-118..-96mm, R=18..36mm)' }
+        ]
+      },
+      {
+        id: 'B05', code: 'G06A', cat: 'thermo', qty: '1件',
+        name: '100% 盲端封闭 8波浪铂金硅胶柔性腔体',
+        spec: 'Smooth-On Ecoflex 00-20 · 尾端实心盲封 · 干湿彻底物理隔离',
+        loc: '同轴旋筒最内层核心腔 (Z = -85..+18mm, R = 14..25mm · 随滑台往复+旋转+蠕动收缩)',
+        mount: '前唇 ≥110N 防脱扣环槽机械咬合压紧，3秒整匣拔出独立水洗',
+        mass: 115, cost: 19.00,
+        cam: { yaw: -2.16, pitch: 0.24, dist: 215, target: [-4, 0, -32], cut: true, deep: true },
+        nodes: ['G06A_Blind_Wave_Liner_Full', 'G06A_Blind_Wave_Liner_Cut'],
+        procKeys: [],
+        subparts: [
+          { sid: 'B05.1', label: 'Ecoflex 00-20 盲端波纹弹性内腔本体', nodes: ['G06A_Blind_Wave_Liner_Full', 'G06A_Blind_Wave_Liner_Cut'], procKeys: [], loc: '核心内腔 (Z=-85..+18mm, R=14..25mm)' }
+        ]
+      },
+      {
+        id: 'B06', code: 'G06B', cat: 'thermo', qty: '1套',
+        name: '前端零扭转伸缩波纹管 + Turcon® PTFE 泛塞动密封',
+        spec: 'Trelleborg Turcon® Variseal® 弹簧蓄能 PTFE 动密封 (阻尼仅 0.05N·m)',
+        loc: '前口环与往复旋筒交界处 (Z = -108..-85mm, R = 24..44mm · 仅轴向伸缩、0°零扭转)',
+        mount: '前端法兰静密封压紧 + 后端泛塞封抱紧硬质氧化铝筒外圆',
+        mass: 26, cost: 9.50,
+        cam: { yaw: -2.25, pitch: 0.22, dist: 195, target: [-4, 2, -92], cut: true, deep: true },
+        nodes: ['G06B_Front_Bellows_Seal_Full', 'G06B_Front_Bellows_Seal_Cut'],
+        procKeys: [],
+        subparts: [
+          { sid: 'B06.1', label: '零扭转波纹管 + Turcon® PTFE 旋转真空泛塞封', nodes: ['G06B_Front_Bellows_Seal_Full', 'G06B_Front_Bellows_Seal_Cut'], procKeys: [], loc: '前段动密封喉部 (Z=-108..-85mm)' }
+        ]
+      },
+      {
+        id: 'B07', code: 'G05B', cat: 'thermo', qty: '1套',
+        name: 'XD-H-PI-075 12V 15W 蚀刻铜箔电热膜 + R28 凹面三重温控',
+        spec: '9.6Ω 聚酰亚胺蛇形铜箔 + CNC R28 凹面铝鞍座 + KSD9700(45°C) + SD55ABB(55°C) + 双NTC',
+        loc: '贴合于 6061 铝旋筒外壁 (Z = -68..+11.5mm, R = 28.2mm · 经滑环供电同步旋转)',
+        mount: '3M 高导热背胶紧贴铝筒 + CNC R28 凹面导热鞍座消除 1.85mm 曲面气隙 + Kapton 绝缘套',
+        mass: 24, cost: 12.00,
+        cam: { yaw: -2.08, pitch: 0.26, dist: 205, target: [-4, 4, -22], cut: true, deep: true },
+        nodes: ['G05B_PI_Copper_Jacket_Full', 'G05B_PI_Copper_Jacket_Cut'],
+        procKeys: ['heaterSensorsGroup'],
+        subparts: [
+          { sid: 'B07.1', label: 'XD-H-PI-075 12V 15W 蚀刻蛇形铜箔加热膜', nodes: ['G05B_PI_Copper_Jacket_Full', 'G05B_PI_Copper_Jacket_Cut'], procKeys: [], loc: '铝旋筒外圆周包覆层 (Z=-68..+11mm, R=28.0mm)' },
+          { sid: 'B07.2', label: 'KSD9700(45°C常闭) + Bourns SD55ABB(55°C断路器)', nodes: [], procKeys: ['ksdAndTcoBreakers'], loc: '旋筒后上外壁 R28 凹面铝鞍座 (Z=-9mm, R=29.0mm)' },
+          { sid: 'B07.3', label: '前后双冗余 10K NTC 3950 玻封测温探头', nodes: [], procKeys: ['ntcThermistorPair'], loc: '旋筒前段 Z=-46mm 与后段 Z=-5mm 对称测温点 (R=28.4mm)' }
+        ]
+      },
+      {
+        id: 'B08', code: 'G05A', cat: 'drive', qty: '1套',
+        name: '6061-T6 同轴导热旋筒 + 双跨距 SKF 61810-2Z + Halbach 磁限扭',
+        spec: '64T 外齿圈(R=31.6mm) + 27.5mm 双跨距 61810-2Z + Smalley 波形簧 + 0.60N·m Halbach 磁环',
+        loc: '往复滑台中心轴线 (旋筒 Z = -74..+20mm; 前/后轴承 Z = -10.5 / +17.0mm, R = 32.0mm)',
+        mount: '双轴承跨距 27.5mm 抗悬臂倾覆(跳动≤0.075mm) + Smalley 15N 波形簧消除热膨胀抱死 + DIN 472 卡簧',
+        mass: 92, cost: 24.00,
+        cam: { yaw: -2.05, pitch: 0.26, dist: 215, target: [-2, 4, 4], cut: true, deep: false },
+        nodes: ['G05A_Alum_Rotor_Barrel_Full', 'G05A_Alum_Rotor_Barrel_Cut', 'G07C_Outer_80T_Pulley'],
+        procKeys: ['bearingRear61810', 'bearingFront61810', 'smalleyWaveSpring', 'halbachRings'],
+        subparts: [
+          { sid: 'B08.1', label: '6061-T6 铝合金旋筒 + 64T 渐开线外齿圈', nodes: ['G05A_Alum_Rotor_Barrel_Full', 'G05A_Alum_Rotor_Barrel_Cut', 'G07C_Outer_80T_Pulley'], procKeys: [], loc: '同轴旋转主筒与 64T 齿圈 (Z=-74..+12mm, R=27..31.6mm)' },
+          { sid: 'B08.2', label: '双跨距 SKF 61810-2Z 薄壁轴承 + Smalley 波形簧', nodes: [], procKeys: ['bearingRear61810', 'bearingFront61810', 'smalleyWaveSpring'], loc: '滑台前后双轴承座 (Z=-10.5mm & Z=+17.0mm, 50×65×7mm)' },
+          { sid: 'B08.3', label: '8对极 N52H Halbach 0.60N·m 永磁扭矩限制环', nodes: [], procKeys: ['halbachRings'], loc: '64T 外齿圈与铝旋筒之间气隙耦合层 (Z=+4.5mm, R=28.5..29.3mm)' }
+        ]
+      },
+      {
+        id: 'B09', code: 'G05C', cat: 'elec', qty: '1套',
+        name: 'SenRing H1235-0605 镀金中空滑环 + 浮动防转销 + 卷绕 FPC',
+        spec: 'ID12.7×OD35mm · 6路5A 贵金属刷丝 (<10mΩ) · ±0.5mm 浮动防转拨叉 + 聚酰亚胺卷绕 FPC',
+        loc: '旋转内筒尾端同轴安装 (Z = +12.5..+21.5mm, R = 16..36mm · 随滑台轴向往复)',
+        mount: '转子随铝筒同步旋转，定子采用 ±0.5mm 长圆槽浮动防转销解耦同轴度误差，引线接 R≥6mm 卷绕 FPC',
+        mass: 28, cost: 16.50,
+        cam: { yaw: -1.92, pitch: 0.30, dist: 185, target: [0, 22, 22], cut: true },
+        nodes: ['G05C_Gold_Slip_Ring_Rotor'],
+        procKeys: ['slipGoldRingsGroup', 'slipBrushFingersGroup', 'slipBrushStator', 'floatingTorquePin', 'dynSlipRibbon'],
+        subparts: [
+          { sid: 'B09.1', label: '6道镀金 V 槽滑环转子 + 12根磷青铜刷丝', nodes: ['G05C_Gold_Slip_Ring_Rotor'], procKeys: ['slipGoldRingsGroup', 'slipBrushFingersGroup'], loc: '旋筒尾部集电环 (Z=+13.7..+20.0mm, R=30.65mm)' },
+          { sid: 'B09.2', label: '定子刷架 + ±0.5mm 浮动防转销 + 卷绕 FPC 排线', nodes: [], procKeys: ['slipBrushStator', 'floatingTorquePin', 'dynSlipRibbon'], loc: '滑台顶部浮动止转座至后隔板 (Y=+36mm, Z=+17..+72mm)' }
+        ]
+      },
+      {
+        id: 'B10', code: 'G07A', cat: 'thermo', qty: '1套',
+        name: '往复滑台支架 + SMC KSH04-M5 旋转气接头 + 微型拖链双气路',
+        spec: 'OD12mm 穿滑环中孔 · -100kPa 真空额定 · 柔性短节软连接 + R≥20mm 氟塑料动态双回环管',
+        loc: '机身中后段运动核心 (滑台 Z = -12..+48mm; 动态双蓝气管 Z = +47..+72.5mm)',
+        mount: 'KSH04-M5 经短 PU 软节柔性浮动消除三轴过定位，双 Ø4mm 快插接微型拖链回环管通后隔板',
+        mass: 34, cost: 17.00,
+        cam: { yaw: -1.78, pitch: 0.34, dist: 220, target: [0, 14, 46], cut: true },
+        nodes: ['G07A_Shuttle_Carrier', 'G07H_Dual_Blue_Air_Hoses'],
+        procKeys: ['smcSwivelHardware', 'dynBlueHoses'],
+        subparts: [
+          { sid: 'B10.1', label: 'CNC 轻量化往复滑台主支架 (G07A)', nodes: ['G07A_Shuttle_Carrier'], procKeys: [], loc: '承载双轴承与双16T齿轮的移动滑台 (Z=-12..+38mm)' },
+          { sid: 'B10.2', label: 'SMC KSH04-M5 滚珠旋转真空接头 + 快插卡套', nodes: [], procKeys: ['smcSwivelHardware'], loc: '穿过滑环中孔的尾端气动旋转中心 (Z=+38..+47mm)' },
+          { sid: 'B10.3', label: '定弧长双回环微型拖链真空软管 (Ø4mm)', nodes: [], procKeys: ['dynBlueHoses'], loc: '滑台尾部至后气密隔板动态回环区 (X=±5.8mm, Z=+47..+72.5mm)' }
+        ]
+      },
+      {
+        id: 'B11', code: 'G02R', cat: 'drive', qty: '4根+4套',
+        name: '4× 对称 Ø6mm h6 硬铬导杆 + igus® RJ4JP-01-06 免维护轴承',
+        spec: '48°/132°/228°/312° 四角对称布置 (R=39.5mm) · iglide® J4 干式静音聚合物轴套',
+        loc: '贯穿中框全长四角象限 (Z = -86..+74mm, R = 39.50mm)',
+        mount: '主轨 H7 精定位 + 副轨 Viton O圈径向微浮动吸振 + 双端 DIN 471 轴用卡簧防窜动',
+        mass: 78, cost: 15.50,
+        cam: { yaw: -2.18, pitch: 0.28, dist: 270, target: [-10, 8, -4], cut: true },
+        nodes: ['G02R_Guide_Rods_316L'],
+        procKeys: ['igusBushingsAndClips'],
+        subparts: [
+          { sid: 'B11.1', label: '4× Ø6mm h6 镜面硬化直线导杆', nodes: ['G02R_Guide_Rods_316L'], procKeys: [], loc: '四角对称贯穿主框 (48°/132°/228°/312°, R=39.5mm)' },
+          { sid: 'B11.2', label: '4× igus Drylin RJ4JP-01-06 聚合物轴套 + DIN 471 卡簧', nodes: [], procKeys: ['igusBushingsAndClips'], loc: '镶装于往复滑台四角导套孔内 (随滑台0–50mm往复)' }
+        ]
+      },
+      {
+        id: 'B12', code: 'G02HL/R', cat: 'drive', qty: '2轴+2轮+4轴承',
+        name: '左右双边对称 BSJM6/H6 花键轴 + 双16T滑移轮 + 4× 686-2RS',
+        spec: 'X=±39.50mm 对称外啮合 64T 齿圈 (1:4, ΣFr=0N) · 双侧止推叉架 + 首尾 4× 686-2RS 轴承',
+        loc: '机身左右水平中轴面 (X = ±39.50mm, Y = 0mm, Z = -86..+79mm)',
+        mount: 'MISUMI BSJM6 滚珠花键(或 17-4PH 六角轴配 iglide-J 衬套) + 滑台双侧止推叉架锁死齿轮轴向 + 4× 686-2RS 端支承',
+        mass: 46, cost: 16.00,
+        cam: { yaw: -2.35, pitch: 0.22, dist: 215, target: [-24, 0, 8], cut: true },
+        nodes: ['G02HL_Hex_Shaft_Left', 'G02HR_Hex_Shaft_Right', 'G07BL_Hex_Pinion_Left', 'G07BR_Hex_Pinion_Right', 'G08HL_Rear_Hex_Sprocket_L', 'G08HR_Rear_Hex_Sprocket_R'],
+        procKeys: ['pinionThrustYokes', 'hexEndBearings686'],
+        subparts: [
+          { sid: 'B12.1', label: '左右双边对称花键长轴 + 尾部同步带从动轮', nodes: ['G02HL_Hex_Shaft_Left', 'G02HR_Hex_Shaft_Right', 'G08HL_Rear_Hex_Sprocket_L', 'G08HR_Rear_Hex_Sprocket_R'], procKeys: [], loc: '左右两侧水平轴线 (X=±39.50mm, Y=0, Z=-86..+79mm)' },
+          { sid: 'B12.2', label: '双 16T 轴向滑移齿轮 + 双侧黄铜/iglide 止推叉架', nodes: ['G07BL_Hex_Pinion_Left', 'G07BR_Hex_Pinion_Right'], procKeys: ['pinionThrustYokes'], loc: '滑台左右啮合位 (X=±39.50mm, 随滑台沿花键轴滑移并驱动64T)' },
+          { sid: 'B12.3', label: '4× 686-2RS (6×13×5mm) 花键轴首尾支撑深沟球轴承', nodes: [], procKeys: ['hexEndBearings686'], loc: '左右花键轴前端 Z=-86mm 与后端 Z=+74.2mm 轴承座' }
+        ]
+      },
+      {
+        id: 'B13', code: 'G07D', cat: 'drive', qty: '1套',
+        name: '燕尾包封 20N N52H 轴向磁脱扣器 + Gates 2GT-6RF 直线同步带',
+        spec: '120°C 耐温 N52H 燕尾槽+0.3mm 316L护套 + 8齿啮合压块 + M3偏心张紧 + 双A3144霍尔限位',
+        loc: '中框正上方直线传动通道 (X = 0mm, Y = +33..+46mm, Z = -85..+80mm)',
+        mount: '皮带端与滑台端 0.8mm 无接触气隙耦合 (>20.0N 过载无损滑离复位)，前后 0/50mm 双 A3144 霍尔零点板',
+        mass: 22, cost: 8.50,
+        cam: { yaw: -1.85, pitch: 0.34, dist: 230, target: [0, 36, 10], cut: true },
+        nodes: ['G07D_Mag20N_Clutch_Block', 'G02LF_Linear_Front_Idler', 'G08BL_Linear_Rear_Pulley'],
+        procKeys: ['linearBelt3D', 'n52CouplerBars', 'hallLimitsA3144'],
+        subparts: [
+          { sid: 'B13.1', label: '双排 6极 N52H (20.0N) 燕尾包封轴向磁耦合滑块', nodes: ['G07D_Mag20N_Clutch_Block'], procKeys: ['n52CouplerBars'], loc: '顶部同步带下弦与滑台顶面之间 (Y=+33..+36mm, Z=+16mm+行程)' },
+          { sid: 'B13.2', label: 'Gates 2GT-6RF 玻纤同步带 + 前惰轮 + 后主动轮', nodes: ['G02LF_Linear_Front_Idler', 'G08BL_Linear_Rear_Pulley'], procKeys: ['linearBelt3D'], loc: '顶部纵向闭环同步带轮系 (Y=+39.5mm, Z=-84.5..+79.0mm)' },
+          { sid: 'B13.3', label: '前后双 A3144 非接触霍尔行程限位小板 (0/50mm)', nodes: [], procKeys: ['hallLimitsA3144'], loc: '左上导轨旁前止点 Z=-15.5mm 与后止点 Z=+21.0mm (X=-26.4mm)' }
+        ]
+      },
+      {
+        id: 'B14', code: 'G02A', cat: 'armor', qty: '1套',
+        name: '12耳法兰 CNC 承力中框 + 烟熏 PC 观察窗 + 3道 Viton 静密封圈',
+        spec: '4.4mm 航空铝/碳纤复合骨架 + 1.5mm 丁基声学阻尼层 + 3× Viton FKM 舱壁密封 O圈',
+        loc: '机身中部主承力脊柱舱体 (Z = -88..+75mm, 外径 Ø108mm)',
+        mount: '前后 12 耳止口法兰螺栓锁紧 + 3道 Ø98.4×2.7mm Viton O圈构筑独立干式负压夹层',
+        mass: 96, cost: 22.00,
+        cam: { yaw: -2.30, pitch: 0.34, dist: 380, target: [0, 4, -8], cut: false },
+        nodes: ['G02A_Barrel_Armor_Full', 'G02A_Barrel_Armor_Cut', 'G02W_Smoked_Windows_Full'],
+        procKeys: ['vitonOringGroup', 'mechaBarrelLedsGroup'],
+        subparts: [
+          { sid: 'B14.1', label: 'CNC 主承力机匣中框 + 状态指示灯条', nodes: ['G02A_Barrel_Armor_Full', 'G02A_Barrel_Armor_Cut'], procKeys: ['mechaBarrelLedsGroup'], loc: '中部主骨架外甲 (Z=-88..+75mm, R=48..54mm)' },
+          { sid: 'B14.2', label: '左右双侧烟熏聚碳酸酯可视观察窗', nodes: ['G02W_Smoked_Windows_Full'], procKeys: [], loc: '中框左右透视窗 (完整外观模式下可见, Z=-55..+35mm)' },
+          { sid: 'B14.3', label: '3× Viton FKM 氟橡胶干夹层舱壁密封 O圈', nodes: [], procKeys: ['vitonOringGroup'], loc: '前/中/后三道气密隔板槽 (Z=-80.5 / +12.4 / +37.5mm, R=49.2mm)' }
+        ]
+      },
+      {
+        id: 'B15', code: 'G08B', cat: 'drive', qty: '2电机+轮带组',
+        name: '后置双无刷电机 (2808直线+2804旋转) + 双165°包角惰轮 + F685轴承',
+        spec: 'JST-XH-3P(22AWG) + 尾部双AS5600(I2C0/I2C1) + 双背压惰轮(≥165°包角) + 外置 F685-2RS 轴承',
+        loc: '后驱动鼓舱中心上下叠置 (2808 位于 Y=+16.5mm; 2804 位于 Y=-15.5mm; Z = +78..+121mm)',
+        mount: '开口夹紧同步轮毂防退扣 + 输出轴前端 F685-2RS (5×11×5mm) 外置支撑轴承卸载 45N 皮带径向拉力',
+        mass: 98, cost: 26.00,
+        cam: { yaw: -0.62, pitch: 0.24, dist: 235, target: [0, 0, 96], cut: true },
+        nodes: ['G08B_MotorA_Linear_2808', 'G08C_MotorB_Rotary_2804', 'G08CM_MotorB_Sprocket', 'G08TI_Rear_Tension_Idler'],
+        procKeys: ['rearSplitterBelt3D', 'motorStatorsGroup', 'rearWrapIdlers', 'motorOutboardF685'],
+        subparts: [
+          { sid: 'B15.1', label: '2808 直线无刷 + 2804 旋转无刷电机 (含紫铜定子绕组)', nodes: ['G08B_MotorA_Linear_2808', 'G08C_MotorB_Rotary_2804'], procKeys: ['motorStatorsGroup'], loc: '后舱上下双静置 FOC 电机 (Y=+16.5/-15.5mm, Z=+86..+120mm)' },
+          { sid: 'B15.2', label: '双边旋转分流 2GT 同步带 + 双165°背压惰轮 + 张紧轮', nodes: ['G08CM_MotorB_Sprocket', 'G08TI_Rear_Tension_Idler'], procKeys: ['rearSplitterBelt3D', 'rearWrapIdlers'], loc: 'Z=+78.5mm 横向分流传动平面 (强制包角≥165°啮合8.2齿)' },
+          { sid: 'B15.3', label: '2× 外置 F685-2RS 电机轴端卸荷支撑轴承', nodes: [], procKeys: ['motorOutboardF685'], loc: '上下电机输出轴带轮前端支撑座 (Z=+75mm, Y=+39.5/-15.5mm)' }
+        ]
+      },
+      {
+        id: 'B16', code: 'G08P', cat: 'elec', qty: '1板+1泵+2阀',
+        name: 'PCB-1 四层沉金 Stamp-P4X 双FOC主板 + KVP04 真空泵 + 双0520D阀',
+        spec: 'ESP32-P4 + 双DRV8313(10nF/50V) + AOD403互锁 + XGZP6847D(0x6D) + KVP04泵 + 0.22μm滤芯 + 5mL缓冲罐',
+        loc: '后舱顶部电子架 (PCB-1: Y=+36.4mm, Z=+76..+122mm) & 右侧气动悬挂舱 (X=+16..+27mm, Z=+62..+120mm)',
+        mount: '主板 M2.5 尼龙隔离柱防振安装；KVP04 真空泵采用 4 颗 Shore-20A 软硅胶减振销悬吊隔音 (<37dBA)',
+        mass: 68, cost: 19.50,
+        cam: { yaw: -1.18, pitch: 0.42, dist: 230, target: [10, 24, 92], cut: true },
+        nodes: ['G08P_ESP32P4_Main_PCB', 'G08K_KVP04_Vacuum_Pump', 'G08T_PTFE_022um_Filter', 'G08V_Dual_0520D_Valves'],
+        procKeys: ['pcb1Components', 'pumpCrankGroup', 'rearPneumaticManifold'],
+        subparts: [
+          { sid: 'B16.1', label: 'PCB-1: Stamp-P4X + 双DRV8313 + XGZP6847D 四层沉金主板', nodes: ['G08P_ESP32P4_Main_PCB'], procKeys: ['pcb1Components'], loc: '后舱顶层主控电路板 (X=-22..+22mm, Y=+36.4mm, Z=+76..+122mm)' },
+          { sid: 'B16.2', label: 'Kamoer KVP04 隔膜真空泵 + 偏心连杆 + 烧结青铜消音器', nodes: ['G08K_KVP04_Vacuum_Pump'], procKeys: ['pumpCrankGroup', 'pumpMountsAndMuffler'], loc: '后舱右侧柔性悬吊泵位 (X=+25mm, Y=+4..+15mm, Z=+84..+121mm)' },
+          { sid: 'B16.3', label: '双0520D常开/常闭电磁阀 + 0.22μm疏水PTFE滤芯 + 5mL缓冲罐', nodes: ['G08T_PTFE_022um_Filter', 'G08V_Dual_0520D_Valves'], procKeys: ['valvesFilterAndTank'], loc: '后舱右前气路歧管区 (X=+12..+27mm, Y=-8..+20mm, Z=+52..+94mm)' }
+        ]
+      },
+      {
+        id: 'B17', code: 'G08D', cat: 'elec', qty: '3电芯+1保护板',
+        name: '3S1P Samsung INR21700-50E 电池包 + TI BQ77915 BMS + Poron抗震仓',
+        spec: '11.1V 55.5Wh · 6mΩ分流+10A保险丝 · 33Ω被动均衡 · Amass XT30U + 互锁支架 + 15%预压Poron垫',
+        loc: '机身腹舱底部配重中心 (Y = -32mm, Z = +22mm 配平基准位 → 整机重心严锁握把正下方 ΔZ=0.0mm)',
+        mount: '3节21700卡入PC+ABS互锁支架由15%预压Poron泡棉承载，杜绝0.2mm纯镍点焊片承受3.26G振动撕裂',
+        mass: 232, cost: 14.50,
+        cam: { yaw: -1.75, pitch: -0.22, dist: 245, target: [0, -24, 68], cut: true },
+        nodes: ['G08D_Belly_3S_21700_Pack', 'G08M_BQ77915_BMS_PCB'],
+        procKeys: ['pcb2BmsComponents'],
+        subparts: [
+          { sid: 'B17.1', label: '3S1P Samsung INR21700-50E 动力锂电芯组 (232g配重核)', nodes: ['G08D_Belly_3S_21700_Pack'], procKeys: [], loc: '后下腹舱重心调节仓 (Y=-32mm, Z=+43..+100mm)' },
+          { sid: 'B17.2', label: 'PCB-2: TI BQ7791500PWR BMS 保护板 + XT30U + JST-XH-4P', nodes: ['G08M_BQ77915_BMS_PCB'], procKeys: ['pcb2BmsComponents'], loc: '电池包上方 BMS 保护板面 (Y=-18.4mm, Z=+60..+95mm)' }
+        ]
+      },
+      {
+        id: 'B18', code: 'G08E', cat: 'armor', qty: '1套',
+        name: '后涡轮尾罩 + IPX8 Type-C (IP2368+TS3USB221) + -28kPa 机械溢流阀',
+        spec: '30W 3S PD快充 + USBLC6(5V钳位) + TS3USB221 防JTAG冲突 + -28kPa弹簧溢流阀 + 顶部手动破真空柱塞',
+        loc: '机身最尾端涡轮鼓壳与左下防水接口舱 (Z = +76..+144mm; USB-C 小板 X = -35.5mm, Y = -31mm)',
+        mount: 'IPX8 防水母座径向 O圈密封；-28.0kPa 纯机械螺旋弹簧限压阀与顶部红色拇指应急泄压柱塞物理直通大气',
+        mass: 49, cost: 8.00,
+        cam: { yaw: -0.95, pitch: 0.18, dist: 275, target: [-12, -4, 106], cut: true },
+        nodes: ['G08E_USBC_And_Relief_Valve', 'G08A_Rear_Armor_Housing_Full', 'G08A_Rear_Armor_Housing_Cut'],
+        procKeys: ['pcb3UsbcComponents', 'reliefPoppetGroup', 'manualVentPlunger', 'rearTurbineTrimGroup'],
+        subparts: [
+          { sid: 'B18.1', label: 'PCB-3: IPX8 Type-C + IP2368(30W) + TS3USB221 JTAG复用板', nodes: ['G08E_USBC_And_Relief_Valve'], procKeys: ['pcb3UsbcComponents'], loc: '后舱左下方防水快充与烧录接口舱 (X=-35.5mm, Y=-31mm, Z=+88mm)' },
+          { sid: 'B18.2', label: '-28.0kPa 机械弹簧负压溢流阀 + 顶部红色应急破真空柱塞', nodes: [], procKeys: ['reliefPoppetGroup', 'manualVentPlunger'], loc: '后舱顶部安全泄压阀组 (Y=+53..+57mm, Z=+96..+114mm)' },
+          { sid: 'B18.3', label: '后置双无刷驱动鼓涡轮外甲与阳极橙尾环 (G08A)', nodes: ['G08A_Rear_Armor_Housing_Full', 'G08A_Rear_Armor_Housing_Cut'], procKeys: ['rearTurbineTrimGroup'], loc: '机身尾端圆柱散热外甲 (Z=+76..+144mm, R=51.6mm)' }
+        ]
+      }
     ];
 
     const PRESET_PROFILES = [
@@ -947,8 +1255,12 @@
       faultUsbPlugged: false,
       benchDipOverride: false,
 
-      // BOM Inspector & Audio
+      // BOM 3D Spatial Locator & Audio
       selectedBomId: null,
+      selectedSubBomId: null,
+      bomXrayGhost: true,
+      bomCatFilter: 'all',
+      bomSearchQuery: '',
       soloBomId: null,
       audioMode: 0 // 0: muted, 1: <37dBA damped FOC, 2: 63dBA un-damped gear comparison
     };
@@ -1111,9 +1423,42 @@
       matcap: zebraMatcap, side: THREE.DoubleSide
     });
     const highlightMaterial = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.45, metalness: 0.4, roughness: 0.25, side: THREE.DoubleSide
+      color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.55, metalness: 0.4, roughness: 0.22, side: THREE.DoubleSide
+    });
+    const ghostXrayMaterial = new THREE.MeshStandardMaterial({
+      color: 0x334155, emissive: 0x0f172a, emissiveIntensity: 0.18,
+      metalness: 0.25, roughness: 0.55, transparent: true, opacity: 0.13,
+      depthWrite: false, side: THREE.DoubleSide
     });
     const quadWireLineMat = new THREE.LineBasicMaterial({ color: 0x1e2430, transparent: true, opacity: 0.72 });
+    const highlightWireLineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 });
+
+    // 3D Pulsing Concentric BOM Spatial Locator Beacon (tracks live world centroid & radius of any clicked BOM part!)
+    const bomTargetBeaconGroup = new THREE.Group();
+    bomTargetBeaconGroup.visible = false;
+    const beaconRingOuterMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.92, depthTest: false });
+    const beaconRingInnerMat = new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.92, depthTest: false });
+    const beaconOuterRing = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.026, 8, 48), beaconRingOuterMat);
+    const beaconInnerRing = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.022, 8, 40), beaconRingInnerMat);
+    beaconInnerRing.rotation.x = Math.PI / 2;
+    const beaconCrossPts = new Float32Array([
+      -1.28, 0, 0, -0.78, 0, 0,   0.78, 0, 0, 1.28, 0, 0,
+      0, -1.28, 0, 0, -0.78, 0,   0, 0.78, 0, 0, 1.28, 0,
+      0, 0, -1.28, 0, 0, -0.78,   0, 0, 0.78, 0, 0, 1.28
+    ]);
+    const beaconCrossGeo = new THREE.BufferGeometry();
+    beaconCrossGeo.setAttribute('position', new THREE.BufferAttribute(beaconCrossPts, 3));
+    const beaconCrossLines = new THREE.LineSegments(
+      beaconCrossGeo,
+      new THREE.LineBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.9, depthTest: false })
+    );
+    const beaconCenterDot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 12, 10),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, depthTest: false })
+    );
+    bomTargetBeaconGroup.renderOrder = 999;
+    bomTargetBeaconGroup.add(beaconOuterRing, beaconInnerRing, beaconCrossLines, beaconCenterDot);
+    scene.add(bomTargetBeaconGroup);
 
     // Kinematic Pivot Hierarchy anchored at Transverse Handle Grip Center (0, 78.0, 2.5) for Free-Hang CoG Physics!
     const GRIP_PIVOT = new THREE.Vector3(0, 78.0, 2.5);
@@ -2408,7 +2753,8 @@
 
     let _lastHarnessSig = '';
     function update3DWireHarnesses(nowSec, forceUpdate = false) {
-      const vis = state.showHarnesses && !state.soloBomId && state.renderMode !== 'clay' && state.renderMode !== 'zebra';
+      const bomXrayHidingWires = Boolean(state.selectedBomId && state.bomXrayGhost && !state.selectedWireId);
+      const vis = state.showHarnesses && !state.soloBomId && !bomXrayHidingWires && state.renderMode !== 'clay' && state.renderMode !== 'zebra';
       harnessContainer.visible = vis;
       if (!vis) return;
 
@@ -2448,6 +2794,196 @@
     const meshRegistry = {};   // nodeName -> THREE.Mesh
     const wireRegistry = {};   // nodeName -> THREE.LineSegments
     const raycastTargets = [];
+
+    // Procedural 3D Hardware Sub-Part Dictionary (links BOM_18_ITEMS & 42 sub-parts to exact Three.js objects!)
+    const proceduralTrackedMeshes = [];
+    let _procMeshesIndexed = false;
+
+    function getProceduralBomObjectMap() {
+      const dfShuttleKids = dfmeaShuttleFixes.children; // 0..5: 4x iglide washers + 2x yoke bridges; 6: front6810; 7: waveSpring; 8: torquePin
+      const dfFrameKids = dfmeaFrameFixes.children;     // 0,1: left 686; 2: left NL5; 3,4: right 686; 5: right NL5; 6: detentBoss
+      const dfRearKids = dfmeaRearFixes.children;       // 0,1: wrapIdlers; 2,3: F685 outboard motor bearings
+      const hsKids = heaterSensorsGroup.children;       // 0,1: dual NTC 3950 beads; 2: KSD9700 45C; 3: Bourns SD55ABB 55C
+      const smKids = shuttleMicroDetails.children;      // 0..11: 4x igus liners + 8x DIN471 clips; 12,13: blue collets; 14: smcHexNut
+      const pcb1ProcOnly = grpExpMainPcb.children.filter(c => !meshRegistry[c.name]);
+      const pcb2ProcOnly = grpExpBmsAndBatt.children.filter(c => !meshRegistry[c.name]);
+      const pcb3ProcOnly = grpExpUsbcBoard.children.filter(c => !meshRegistry[c.name]);
+
+      return {
+        nl5Washers: [dfFrameKids[2], dfFrameKids[5]].filter(Boolean),
+        mechaMuzzleGroup: [mechaMuzzleGroup],
+        rotaryTubeAccents: (state.renderMode === 'cutaway' || state.renderMode === 'thermal') ? [rotaryTubeAccentsCut] : [rotaryTubeAccentsFull],
+        detentBoss: [dfFrameKids[6]].filter(Boolean),
+        heaterSensorsGroup: [heaterSensorsGroup],
+        ksdAndTcoBreakers: [hsKids[2], hsKids[3]].filter(Boolean),
+        ntcThermistorPair: [hsKids[0], hsKids[1]].filter(Boolean),
+        bearingRear61810: [bearingAssemblyGroup, bearingBallsInst],
+        bearingFront61810: [front6810Outer],
+        smalleyWaveSpring: [smalleyWaveSpring],
+        halbachRings: [halbachOuterRing, halbachInnerRing],
+        slipGoldRingsGroup: [slipGoldRingsGroup],
+        slipBrushFingersGroup: [slipBrushFingersGroup],
+        slipBrushStator: [slipBrushStator],
+        floatingTorquePin: [floatingTorquePin],
+        dynSlipRibbon: [dynSlipRibbon],
+        smcSwivelHardware: smKids.slice(12),
+        dynBlueHoses: [dynBlueHoseL, dynBlueHoseR],
+        igusBushingsAndClips: smKids.slice(0, 12),
+        pinionThrustYokes: dfShuttleKids.slice(0, 6),
+        hexEndBearings686: [dfFrameKids[0], dfFrameKids[1], dfFrameKids[3], dfFrameKids[4]].filter(Boolean),
+        linearBelt3D: [linearBelt3D.group],
+        n52CouplerBars: [beltN52Bar, shuttleN52Bar],
+        hallLimitsA3144: [hallLimitFront, hallLimitRear],
+        vitonOringGroup: [vitonOringGroup],
+        mechaBarrelLedsGroup: [mechaBarrelLedsGroup],
+        rearSplitterBelt3D: [rearSplitterBelt3D.group],
+        motorStatorsGroup: [motorStatorsGroup],
+        rearWrapIdlers: [dfRearKids[0], dfRearKids[1]].filter(Boolean),
+        motorOutboardF685: [dfRearKids[2], dfRearKids[3]].filter(Boolean),
+        pcb1Components: pcb1ProcOnly,
+        pumpCrankGroup: [pumpCrankGroup],
+        rearPneumaticManifold: [rearPneumaticGroup],
+        pumpMountsAndMuffler: [...pumpSiliconePins, bronzeMuffler],
+        valvesFilterAndTank: [ptfeOuter, ptfeCore, helmholtzTank, valveNOPlunger, valveNOLed, valveNCPlunger, valveNCLed, rearTube1, rearTube2, rearTube3],
+        pcb2BmsComponents: pcb2ProcOnly,
+        pcb3UsbcComponents: pcb3ProcOnly,
+        reliefPoppetGroup: [reliefPoppetGroup],
+        manualVentPlunger: [manualVentPlungerMesh],
+        rearTurbineTrimGroup: [rearTurbineTrimGroup]
+      };
+    }
+
+    function ensureProceduralMeshesIndexed() {
+      if (_procMeshesIndexed) return;
+      const excludedRoots = new Set([thermalFxGroup, suctionFxGroup, fbdVectorsGroup, harnessContainer]);
+      const isInsideExcluded = (obj) => {
+        let p = obj;
+        while (p) {
+          if (excludedRoots.has(p)) return true;
+          p = p.parent;
+        }
+        return false;
+      };
+      machineRoot.traverse(obj => {
+        if ((obj.isMesh || obj.isInstancedMesh) && !meshRegistry[obj.name] && obj !== dryJacketMesh && !hosePulseBeads.includes(obj) && !isInsideExcluded(obj)) {
+          if (!obj.userData.origMat) obj.userData.origMat = obj.material;
+          proceduralTrackedMeshes.push(obj);
+          // Also allow clicking major procedural parts in 3D viewport!
+          if (!raycastTargets.includes(obj)) raycastTargets.push(obj);
+        }
+      });
+      _procMeshesIndexed = true;
+    }
+
+    function resolveActiveBomSelection() {
+      const activeId = state.soloBomId || state.selectedBomId;
+      if (!activeId) return null;
+      const item = BOM_18_ITEMS.find(b => b.id === activeId);
+      if (!item) return null;
+      const subItem = (!state.soloBomId && state.selectedSubBomId && item.subparts)
+        ? item.subparts.find(s => s.sid === state.selectedSubBomId) || null
+        : null;
+      const activeNodes = subItem ? subItem.nodes : item.nodes;
+      const activeProcKeys = subItem ? subItem.procKeys : item.procKeys;
+      const procMap = getProceduralBomObjectMap();
+      const targetMeshSet = new Set();
+      for (const n of activeNodes) {
+        if (meshRegistry[n]) targetMeshSet.add(meshRegistry[n]);
+      }
+      for (const pk of (activeProcKeys || [])) {
+        const roots = procMap[pk] || [];
+        for (const r of roots) {
+          if (!r) continue;
+          r.traverse(c => {
+            if (c.isMesh || c.isInstancedMesh) targetMeshSet.add(c);
+          });
+        }
+      }
+      return {
+        item,
+        subItem,
+        activeNodes,
+        targetMeshSet,
+        badge: subItem ? `${subItem.sid} · ${item.code}` : `${item.id} · ${item.code}`,
+        title: subItem ? subItem.label : item.name,
+        locDesc: subItem ? subItem.loc : item.loc,
+        qtyMassCost: `${item.qty} · ${item.mass}g · $${item.cost.toFixed(2)}`,
+        specMount: `${item.spec} ｜ 装配防松: ${item.mount}`
+      };
+    }
+
+    const _tmpPartBox = new THREE.Box3();
+    const _tmpMeshBox = new THREE.Box3();
+    const _tmpBeaconCenter = new THREE.Vector3();
+    const _tmpBeaconSize = new THREE.Vector3();
+
+    function computeTargetMeshesWorldBounds(targetMeshSet) {
+      machineRoot.updateMatrixWorld(true);
+      _tmpPartBox.makeEmpty();
+      let count = 0;
+      for (const m of targetMeshSet) {
+        // Skip hidden _Full/_Cut counterpart so bounding box tightly hugs the active visible geometry!
+        if (!m.visible) continue;
+        if (!m.geometry) continue;
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        if (!m.geometry.boundingBox || m.geometry.boundingBox.isEmpty()) continue;
+        _tmpMeshBox.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+        _tmpPartBox.union(_tmpMeshBox);
+        count++;
+      }
+      // Fallback: if all target meshes were hidden by full/cut mode, union all target meshes regardless of visibility
+      if (count === 0) {
+        for (const m of targetMeshSet) {
+          if (!m.geometry) continue;
+          if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+          if (!m.geometry.boundingBox || m.geometry.boundingBox.isEmpty()) continue;
+          _tmpMeshBox.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+          _tmpPartBox.union(_tmpMeshBox);
+          count++;
+        }
+      }
+      if (count === 0 || _tmpPartBox.isEmpty()) return null;
+      _tmpPartBox.getCenter(_tmpBeaconCenter);
+      _tmpPartBox.getSize(_tmpBeaconSize);
+      const maxSpan = Math.max(_tmpBeaconSize.x, _tmpBeaconSize.y, _tmpBeaconSize.z);
+      return {
+        worldCenter: _tmpBeaconCenter.clone(),
+        size: _tmpBeaconSize.clone(),
+        radius: Math.max(8.0, maxSpan * 0.56)
+      };
+    }
+
+    function findBomForHitObject(hitObj) {
+      if (!hitObj) return null;
+      if (hitObj.name) {
+        const byNode = BOM_18_ITEMS.find(b => b.nodes.includes(hitObj.name));
+        if (byNode) return { bomId: byNode.id, subId: null };
+      }
+      const procMap = getProceduralBomObjectMap();
+      for (const item of BOM_18_ITEMS) {
+        for (const sub of (item.subparts || [])) {
+          for (const pk of (sub.procKeys || [])) {
+            for (const root of (procMap[pk] || [])) {
+              let p = hitObj;
+              while (p) {
+                if (p === root) return { bomId: item.id, subId: sub.sid };
+                p = p.parent;
+              }
+            }
+          }
+        }
+        for (const pk of (item.procKeys || [])) {
+          for (const root of (procMap[pk] || [])) {
+            let p = hitObj;
+            while (p) {
+              if (p === root) return { bomId: item.id, subId: null };
+              p = p.parent;
+            }
+          }
+        }
+      }
+      return null;
+    }
 
     function mountBlenderNodes(parsedNodes) {
       for (const [name, item] of Object.entries(parsedNodes)) {
@@ -2515,25 +3051,29 @@
     }
 
     function applyRenderModeVisibility() {
+      ensureProceduralMeshesIndexed();
       const isCut = state.renderMode === 'cutaway' || state.renderMode === 'thermal';
       const isClay = state.renderMode === 'clay';
       const isZebra = state.renderMode === 'zebra';
       const isThermal = state.renderMode === 'thermal';
+      const isPbrView = !isClay && !isZebra;
       document.getElementById('flirLegendBar').classList.toggle('hidden', !isThermal);
+
       const soloItem = state.soloBomId ? BOM_18_ITEMS.find(b => b.id === state.soloBomId) : null;
-      const hiItem = state.selectedBomId ? BOM_18_ITEMS.find(b => b.id === state.selectedBomId) : null;
+      const activeSel = resolveActiveBomSelection();
+      const xrayActive = Boolean(activeSel && !soloItem && state.bomXrayGhost && !isClay && !isZebra && !isThermal);
 
       for (const [name, mesh] of Object.entries(meshRegistry)) {
         const isFullVar = name.endsWith('_Full');
         const isCutVar = name.endsWith('_Cut');
+        const isTargetMesh = Boolean(activeSel && activeSel.targetMeshSet.has(mesh));
 
         let vis = true;
         if (name === 'G02L_Linear_Timing_Belt' || name === 'G08F_Rear_Motor_Belts' || name === 'G07H_Dual_Blue_Air_Hoses') {
-          vis = false; // Replaced by real 3D moving-tooth ClosedToothedBelt3D & constant-length rolling U-loop hoses!
+          vis = false;
         } else if (name === 'G02W_Smoked_Windows_Full') {
-          vis = !isCut && !isClay && !isZebra;
+          vis = (!isCut && !isClay && !isZebra) || (isTargetMesh && activeSel.subItem && activeSel.subItem.sid === 'B14.2');
         } else if (name.startsWith('G05B_PI_Copper_Jacket_') || name.startsWith('G06A_Blind_Wave_Liner_') || name.startsWith('G05A_Alum_Rotor_Barrel_')) {
-          // Match watermarked_img_8357522807096498172.jpg: intact 360° glowing copper PI heater barrel & spinning blind liner unless Deep Core Cut is toggled!
           const useInnerCut = isCut && state.deepCoreCut;
           if (isFullVar) vis = !useInnerCut;
           if (isCutVar) vis = useInnerCut;
@@ -2543,19 +3083,23 @@
         }
 
         if (soloItem) {
-          vis = vis && soloItem.nodes.includes(name);
+          vis = vis && isTargetMesh;
         }
         mesh.visible = vis;
 
-        // Material & On-Demand Pure-Quad Wireframe assignment
-        const needWire = vis && (isClay || (hiItem && hiItem.nodes.includes(name) && !soloItem));
+        // Pure-Quad Wireframe overlay on Clay mode OR on the actively located BOM part!
+        const needWire = vis && (isClay || (activeSel && isTargetMesh && !soloItem));
         if (needWire && !wireRegistry[name] && mesh.userData.buildWire) {
           const w = new THREE.LineSegments(mesh.userData.buildWire(), quadWireLineMat);
           mesh.add(w);
           wireRegistry[name] = w;
         }
         const wire = wireRegistry[name];
-        if (wire) wire.visible = Boolean(needWire);
+        if (wire) {
+          wire.visible = Boolean(needWire);
+          wire.material = isClay ? quadWireLineMat : highlightWireLineMat;
+        }
+
         if (isClay) {
           mesh.material = clayMaterial;
         } else if (isZebra) {
@@ -2567,13 +3111,15 @@
           else if (name.startsWith('G08B_') || name.startsWith('G08C_')) mesh.material = flirMats.motors;
           else if (name.startsWith('G08P_') || name.startsWith('G04C_') || name.startsWith('G08E_')) mesh.material = flirMats.pcb;
           else mesh.material = flirMats.outerCool;
+        } else if (xrayActive) {
+          // X-Ray Ghosting: selected BOM part keeps 100% rich original PBR + glowing cyan quad wireframe; non-selected parts become 13% translucent ghost silhouette!
+          mesh.material = isTargetMesh ? mesh.userData.origMat : ghostXrayMaterial;
         } else {
-          const isHi = hiItem && hiItem.nodes.includes(name) && !soloItem;
+          const isHi = Boolean(activeSel && isTargetMesh && !soloItem);
           mesh.material = isHi ? highlightMaterial : mesh.userData.origMat;
         }
       }
 
-      dryJacketMesh.visible = isCut && !soloItem && !isClay && !isZebra;
       const showAllDyn = !soloItem;
       linearBelt3D.group.visible = showAllDyn || (soloItem && soloItem.id === 'B13');
       rearSplitterBelt3D.group.visible = showAllDyn || (soloItem && soloItem.id === 'B15');
@@ -2583,7 +3129,7 @@
       slipGoldRingsGroup.visible = slipBrushFingersGroup.visible = showAllDyn || (soloItem && soloItem.id === 'B09');
       heaterSensorsGroup.visible = showAllDyn || (soloItem && soloItem.id === 'B07');
       shuttleMicroDetails.visible = showAllDyn || (soloItem && (soloItem.id === 'B10' || soloItem.id === 'B11'));
-      vitonOringGroup.visible = !isClay && !isZebra && showAllDyn;
+      vitonOringGroup.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B14'));
       halbachOuterRing.visible = halbachInnerRing.visible = showAllDyn || (soloItem && soloItem.id === 'B08');
       slipBrushStator.visible = showAllDyn || (soloItem && soloItem.id === 'B09');
       pumpCrankGroup.visible = showAllDyn || (soloItem && soloItem.id === 'B16');
@@ -2591,21 +3137,48 @@
       beltN52Bar.visible = shuttleN52Bar.visible = axialFluxLines.visible = showAllDyn || (soloItem && soloItem.id === 'B13');
       hallLimitFront.visible = hallLimitRear.visible = showAllDyn || (soloItem && soloItem.id === 'B13');
       rearPneumaticGroup.visible = showAllDyn || (soloItem && (soloItem.id === 'B16' || soloItem.id === 'B18'));
-      fbdVectorsGroup.visible = state.showForceVectors && showAllDyn && state.explodePct === 0;
-      const isPbrView = !isClay && !isZebra;
       mechaMuzzleGroup.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B04'));
       rotaryTubeAccentsFull.visible = !isCut && isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B04'));
       rotaryTubeAccentsCut.visible = isCut && isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B04'));
-      dfmeaShuttleFixes.visible = dfmeaFrameFixes.visible = dfmeaRearFixes.visible = !isClay && !isZebra && showAllDyn;
+      dfmeaShuttleFixes.visible = isPbrView && (showAllDyn || (soloItem && ['B08', 'B09', 'B12'].includes(soloItem.id)));
+      dfmeaFrameFixes.visible = isPbrView && (showAllDyn || (soloItem && ['B02', 'B04', 'B12'].includes(soloItem.id)));
+      dfmeaRearFixes.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B15'));
       mechaBarrelLedsGroup.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B14'));
-      cutTrimUpper.visible = cutTrimLower.visible = isCut && isPbrView;
+      cutTrimUpper.visible = cutTrimLower.visible = isCut && isPbrView && !xrayActive;
       rearTurbineTrimGroup.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B18'));
       motorStatorsGroup.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B15'));
-      thermalFxGroup.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B07'));
-      suctionFxGroup.visible = isCut && isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B05'));
-      vacuumParticles.visible = isCut && !soloItem && isPbrView && Math.abs(state.vacActualKpa) > 0.5;
-      hosePulseBeads.forEach(b => { b.visible = isPbrView && (showAllDyn || (soloItem && soloItem.id === 'B10')) && Math.abs(state.vacActualKpa) > 0.8; });
-      plumbLine.visible = !soloItem && (state.freeHang || Math.abs(orbit.yaw + Math.PI / 2) < 0.4);
+
+      // Apply X-Ray Ghosting or Original PBR Material to every procedural hardware sub-mesh!
+      for (const pm of proceduralTrackedMeshes) {
+        const isTargetProc = Boolean(activeSel && activeSel.targetMeshSet.has(pm));
+        if (soloItem) {
+          pm.visible = isTargetProc;
+        } else {
+          pm.visible = true;
+        }
+        if (isClay) {
+          pm.material = clayMaterial;
+        } else if (isZebra) {
+          pm.material = zebraMaterial;
+        } else if (xrayActive) {
+          pm.material = isTargetProc ? pm.userData.origMat : ghostXrayMaterial;
+        } else if (activeSel && isTargetProc && !soloItem && !isThermal) {
+          pm.material = pm.userData.origMat;
+        } else {
+          pm.material = pm.userData.origMat;
+        }
+      }
+
+      // Mute particle/vector clutter while X-Ray locating a specific BOM part so internal bearings/PCBs are razor-sharp!
+      dryJacketMesh.visible = isCut && !soloItem && !xrayActive && isPbrView;
+      fbdVectorsGroup.visible = state.showForceVectors && showAllDyn && !xrayActive && state.explodePct === 0;
+      thermalFxGroup.visible = isPbrView && !xrayActive && (showAllDyn || (soloItem && soloItem.id === 'B07'));
+      suctionFxGroup.visible = isCut && isPbrView && !xrayActive && (showAllDyn || (soloItem && soloItem.id === 'B05'));
+      vacuumParticles.visible = isCut && !soloItem && !xrayActive && isPbrView && Math.abs(state.vacActualKpa) > 0.5;
+      hosePulseBeads.forEach(b => { b.visible = isPbrView && !xrayActive && (showAllDyn || (soloItem && soloItem.id === 'B10')) && Math.abs(state.vacActualKpa) > 0.8; });
+      plumbLine.visible = !soloItem && !xrayActive && (state.freeHang || Math.abs(orbit.yaw + Math.PI / 2) < 0.4);
+      bomTargetBeaconGroup.visible = Boolean(activeSel);
+      update3DWireHarnesses(performance.now() / 1000, true);
     }
 
     // =========================================================================
@@ -2807,7 +3380,84 @@
     const calloutSvg = document.getElementById('calloutSvg');
     const calloutLabels = document.getElementById('calloutLabels');
 
-    function updateCalloutsOverlay() {
+    function updateBomBeaconAndHud(nowSec) {
+      const hudCard = document.getElementById('bomLocatorHudCard');
+      const activeSel = resolveActiveBomSelection();
+      if (!activeSel) {
+        bomTargetBeaconGroup.visible = false;
+        if (hudCard) hudCard.classList.add('hidden');
+        return null;
+      }
+      const bounds = computeTargetMeshesWorldBounds(activeSel.targetMeshSet);
+      if (!bounds) {
+        bomTargetBeaconGroup.visible = false;
+        return null;
+      }
+      // Update 3D concentric target reticle position, scale & smooth counter-rotation
+      bomTargetBeaconGroup.visible = true;
+      bomTargetBeaconGroup.position.copy(bounds.worldCenter);
+      const pulse = 1.0 + 0.06 * Math.sin((nowSec || 0) * 5.2);
+      const rScale = bounds.radius * pulse;
+      bomTargetBeaconGroup.scale.setScalar(rScale);
+      beaconOuterRing.rotation.z = (nowSec || 0) * 1.1;
+      beaconOuterRing.rotation.y = Math.sin((nowSec || 0) * 0.7) * 0.45;
+      beaconInnerRing.rotation.y = -(nowSec || 0) * 1.5;
+
+      // Convert live world center into machine coordinates (mm)
+      const localMm = bounds.worldCenter.clone();
+      machineRoot.worldToLocal(localMm);
+      const radialMm = Math.hypot(localMm.x, localMm.y);
+
+      if (hudCard) {
+        hudCard.classList.remove('hidden');
+        document.getElementById('bomHudBadge').textContent = activeSel.badge;
+        document.getElementById('bomHudQtyMass').textContent = activeSel.qtyMassCost;
+        document.getElementById('bomHudTitle').textContent = activeSel.title;
+        document.getElementById('bomHudLiveXyz').textContent =
+          `Z=${localMm.z >= 0 ? '+' : ''}${localMm.z.toFixed(1)} · X=${localMm.x >= 0 ? '+' : ''}${localMm.x.toFixed(1)} · Y=${localMm.y >= 0 ? '+' : ''}${localMm.y.toFixed(1)} (R=${radialMm.toFixed(1)}mm)`;
+        document.getElementById('bomHudLocDesc').textContent = activeSel.locDesc;
+        document.getElementById('bomHudSpecMount').textContent = activeSel.specMount;
+        const xBtn = document.getElementById('bomHudXrayToggleBtn');
+        xBtn.textContent = `X光透视: ${state.bomXrayGhost ? '开' : '关'}`;
+        const pBtn = document.getElementById('bomHudPeekExplodeBtn');
+        const expGoal = state.explodeTargetPct !== null ? state.explodeTargetPct : state.explodePct;
+        pBtn.textContent = expGoal > 25 ? '合拢回原位' : '半爆炸拆开看';
+        const sBtn = document.getElementById('bomHudSoloBtn');
+        sBtn.textContent = state.soloBomId === activeSel.item.id ? '退出Solo' : 'Solo单件';
+      }
+      return bounds.worldCenter;
+    }
+
+    function updateCalloutsOverlay(nowSec) {
+      const locatedWorldPt = updateBomBeaconAndHud(nowSec || (performance.now() / 1000));
+      if (locatedWorldPt) {
+        calloutLabels.innerHTML = '';
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const ndc = locatedWorldPt.clone().project(camera);
+        if (ndc.z >= -1 && ndc.z <= 1 && w > 240) {
+          const sx = (ndc.x * 0.5 + 0.5) * w;
+          const sy = (-ndc.y * 0.5 + 0.5) * h;
+          const hudCard = document.getElementById('bomLocatorHudCard');
+          let anchorX = Math.min(260, w * 0.45);
+          let anchorY = Math.max(120, h - 175);
+          if (hudCard && !hudCard.classList.contains('hidden')) {
+            const cRect = canvas.getBoundingClientRect();
+            const hRect = hudCard.getBoundingClientRect();
+            anchorX = (hRect.right - cRect.left) - 12;
+            anchorY = (hRect.top - cRect.top) + 22;
+          }
+          const midX = anchorX + (sx - anchorX) * 0.38;
+          calloutSvg.innerHTML =
+            `<polyline points="${anchorX.toFixed(1)},${anchorY.toFixed(1)} ${midX.toFixed(1)},${anchorY.toFixed(1)} ${sx.toFixed(1)},${sy.toFixed(1)}" fill="none" stroke="#22d3ee" stroke-width="2.0" stroke-dasharray="5,3" />` +
+            `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="6.5" fill="rgba(34,211,238,0.22)" stroke="#22d3ee" stroke-width="1.6" />` +
+            `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.8" fill="#f97316" />`;
+        } else {
+          calloutSvg.innerHTML = '';
+        }
+        return;
+      }
+
       if (!state.showCallouts || state.soloBomId || state.explodePct > 25) {
         calloutSvg.innerHTML = '';
         calloutLabels.innerHTML = '';
@@ -3764,11 +4414,14 @@
             applyPresetProfile(PRESET_PROFILES[state.presetIdx]);
             return;
           }
-          const bom = BOM_18_ITEMS.find(b => b.nodes.includes(hitName));
-          if (bom) {
-            state.selectedBomId = (state.selectedBomId === bom.id) ? null : bom.id;
-            renderBomList();
-            applyRenderModeVisibility();
+          const found = findBomForHitObject(hits[0].object);
+          if (found) {
+            const sameToggle = (state.selectedBomId === found.bomId && state.selectedSubBomId === found.subId);
+            if (sameToggle) {
+              clearBomSpatialFocus();
+            } else {
+              focusBomItemIn3D(found.bomId, found.subId, { flyCamera: false, scrollCard: true });
+            }
           }
         }
       }
@@ -3856,18 +4509,29 @@
     });
 
     // Tabs Navigation
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('tab-active');
-          b.classList.add('text-slate-400');
-        });
-        btn.classList.add('tab-active');
-        btn.classList.remove('text-slate-400');
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
-        document.getElementById('tab-' + target).classList.remove('hidden');
+    function switchConsoleTab(target) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === target;
+        b.classList.toggle('tab-active', active);
+        if (active) b.classList.remove('text-slate-400');
+        else if (!['dfmea', 'wiring'].includes(b.dataset.tab)) b.classList.add('text-slate-400');
       });
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+      const pane = document.getElementById('tab-' + target);
+      if (pane) pane.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchConsoleTab(btn.dataset.tab));
+    });
+
+    document.getElementById('openBomLocatorBtn').addEventListener('click', () => {
+      if (mobile3DExpanded) {
+        document.getElementById('mobileExpand3DBtn').click();
+      }
+      switchConsoleTab('bom');
+      const inp = document.getElementById('bomSearchInput');
+      if (inp && window.innerWidth >= 1024) inp.focus();
     });
 
     // Primary Run & Emergency Vent
@@ -4199,9 +4863,94 @@
       state.benchDipOverride = e.target.checked;
     });
 
-    // 18-Item BOM Inspector & Solo 3-View Mode
+    // 18-Assembly / 42-Subpart 3D X-Ray BOM Spatial Locator & Solo 3-View Controller
+    function syncBomHeaderButtons() {
+      const hasFocus = Boolean(state.selectedBomId || state.soloBomId);
+      const clrFocusBtn = document.getElementById('clearBomFocusBtn');
+      if (clrFocusBtn) clrFocusBtn.classList.toggle('hidden', !hasFocus);
+      const xBtn = document.getElementById('toggleBomXrayBtn');
+      if (xBtn) {
+        xBtn.textContent = `X光透视: ${state.bomXrayGhost ? '开' : '关'}`;
+        xBtn.className = state.bomXrayGhost
+          ? 'px-2 py-1.5 rounded-lg text-[10px] font-bold bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/50 shrink-0 transition'
+          : 'px-2 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 transition';
+      }
+    }
+
+    function clearBomSpatialFocus() {
+      state.selectedBomId = null;
+      state.selectedSubBomId = null;
+      state.soloBomId = null;
+      document.getElementById('soloFloatingBar').classList.add('hidden');
+      document.getElementById('clearBomSoloBtn').classList.add('hidden');
+      const hudCard = document.getElementById('bomLocatorHudCard');
+      if (hudCard) hudCard.classList.add('hidden');
+      syncBomHeaderButtons();
+      renderBomList();
+      applyRenderModeVisibility();
+      updateCalloutsOverlay();
+    }
+
+    function focusBomItemIn3D(bomId, subId = null, opts = {}) {
+      const { flyCamera = true, scrollCard = false } = opts;
+      const item = BOM_18_ITEMS.find(b => b.id === bomId);
+      if (!item) return;
+
+      state.selectedBomId = bomId;
+      state.selectedSubBomId = subId;
+      if (state.soloBomId && state.soloBomId !== bomId) {
+        state.soloBomId = null;
+        document.getElementById('soloFloatingBar').classList.add('hidden');
+        document.getElementById('clearBomSoloBtn').classList.add('hidden');
+      }
+
+      // Automatically switch render mode so internal or window-only parts are never hidden!
+      if (subId === 'B14.2') {
+        state.renderMode = 'full';
+      } else if (item.cam && item.cam.cut && (state.renderMode === 'full' || state.renderMode === 'clay' || state.renderMode === 'zebra')) {
+        state.renderMode = 'cutaway';
+      }
+      if (item.cam && item.cam.deep) {
+        state.deepCoreCut = true;
+        const deepBtn = document.getElementById('toggleDeepCoreBtn');
+        if (deepBtn) deepBtn.textContent = '内胆深剖: 开';
+      }
+      Object.entries(modeBtns).forEach(([m, btn]) => btn.classList.toggle('mode-active', m === state.renderMode));
+
+      syncBomHeaderButtons();
+      renderBomList();
+      applyRenderModeVisibility();
+
+      if (flyCamera) {
+        const activeSel = resolveActiveBomSelection();
+        const liveBounds = activeSel ? computeTargetMeshesWorldBounds(activeSel.targetMeshSet) : null;
+        if (item.cam) {
+          orbit.yawGoal = item.cam.yaw;
+          orbit.pitchGoal = item.cam.pitch;
+        }
+        if (liveBounds) {
+          orbit.targetGoal.copy(liveBounds.worldCenter);
+          const fitDist = Math.max(155, Math.min(430, liveBounds.radius * 4.4 + 95));
+          orbit.distGoal = subId ? fitDist : (item.cam ? item.cam.dist : fitDist);
+        } else if (item.cam) {
+          orbit.targetGoal.set(...item.cam.target);
+          orbit.distGoal = item.cam.dist;
+        }
+      }
+
+      if (scrollCard) {
+        const cardEl = document.querySelector(`[data-bom-card="${bomId}"]`);
+        if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      updateCalloutsOverlay();
+    }
+
     function setSoloBom(bomId) {
       state.soloBomId = bomId;
+      if (bomId) {
+        state.selectedBomId = bomId;
+        state.selectedSubBomId = null;
+      }
       const bar = document.getElementById('soloFloatingBar');
       const clrBtn = document.getElementById('clearBomSoloBtn');
       if (bomId) {
@@ -4214,13 +4963,71 @@
         bar.classList.add('hidden');
         clrBtn.classList.add('hidden');
       }
+      syncBomHeaderButtons();
       renderBomList();
       applyRenderModeVisibility();
+      if (bomId) {
+        const activeSel = resolveActiveBomSelection();
+        const liveBounds = activeSel ? computeTargetMeshesWorldBounds(activeSel.targetMeshSet) : null;
+        if (liveBounds) {
+          orbit.targetGoal.copy(liveBounds.worldCenter);
+          orbit.distGoal = Math.max(160, Math.min(420, liveBounds.radius * 4.6 + 85));
+        }
+      }
       updateCalloutsOverlay();
     }
 
     document.getElementById('exitSoloBtn').addEventListener('click', () => setSoloBom(null));
-    document.getElementById('clearBomSoloBtn').addEventListener('click', () => setSoloBom(null));
+    document.getElementById('clearBomSoloBtn').addEventListener('click', () => clearBomSpatialFocus());
+    document.getElementById('clearBomFocusBtn').addEventListener('click', () => clearBomSpatialFocus());
+    document.getElementById('closeBomHudBtn').addEventListener('click', () => clearBomSpatialFocus());
+
+    document.getElementById('toggleBomXrayBtn').addEventListener('click', () => {
+      state.bomXrayGhost = !state.bomXrayGhost;
+      syncBomHeaderButtons();
+      applyRenderModeVisibility();
+      updateCalloutsOverlay();
+    });
+
+    document.getElementById('bomHudXrayToggleBtn').addEventListener('click', () => {
+      state.bomXrayGhost = !state.bomXrayGhost;
+      syncBomHeaderButtons();
+      applyRenderModeVisibility();
+      updateCalloutsOverlay();
+    });
+
+    document.getElementById('bomHudPeekExplodeBtn').addEventListener('click', () => {
+      const cur = state.explodeTargetPct !== null ? state.explodeTargetPct : state.explodePct;
+      const nextGoal = cur > 25 ? 0 : 58;
+      state.explodeTargetPct = nextGoal;
+      syncExplodeBtnText(nextGoal);
+      setTimeout(() => {
+        if (state.selectedBomId) focusBomItemIn3D(state.selectedBomId, state.selectedSubBomId, { flyCamera: true });
+      }, 240);
+    });
+
+    document.getElementById('bomHudSoloBtn').addEventListener('click', () => {
+      if (!state.selectedBomId) return;
+      setSoloBom(state.soloBomId === state.selectedBomId ? null : state.selectedBomId);
+    });
+
+    document.getElementById('bomSearchInput').addEventListener('input', (e) => {
+      state.bomSearchQuery = (e.target.value || '').trim().toLowerCase();
+      renderBomList();
+    });
+
+    document.querySelectorAll('.bom-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bomCatFilter = btn.getAttribute('data-bom-cat') || 'all';
+        document.querySelectorAll('.bom-cat-btn').forEach(b => {
+          const on = b.getAttribute('data-bom-cat') === state.bomCatFilter;
+          b.className = on
+            ? 'bom-cat-btn px-2 py-0.5 rounded-md font-bold bg-cyan-600 text-white border border-cyan-400/60 transition'
+            : 'bom-cat-btn px-2 py-0.5 rounded-md font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition';
+        });
+        renderBomList();
+      });
+    });
 
 
 
@@ -4338,37 +5145,105 @@
       update3DWireHarnesses(performance.now() / 1000, true);
     });
 
+    const BOM_CAT_BADGE = {
+      armor: { text: '外甲/快拆', cls: 'bg-slate-800 text-slate-200 border-slate-600' },
+      thermo: { text: '电热/气动', cls: 'bg-orange-950/80 text-orange-300 border-orange-500/40' },
+      drive: { text: '传动/轴承', cls: 'bg-amber-950/80 text-amber-300 border-amber-500/40' },
+      elec: { text: '电路/电源', cls: 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40' }
+    };
+
     function renderBomList() {
       const container = document.getElementById('bomListContainer');
-      container.innerHTML = BOM_18_ITEMS.map(item => {
+      if (!container) return;
+      const q = state.bomSearchQuery;
+      const filtered = BOM_18_ITEMS.filter(item => {
+        if (state.bomCatFilter !== 'all' && item.cat !== state.bomCatFilter) return false;
+        if (!q) return true;
+        const hay = [
+          item.id, item.code, item.name, item.spec, item.loc, item.mount,
+          ...(item.subparts || []).map(s => `${s.sid} ${s.label} ${s.loc}`)
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-center text-xs text-slate-400">未找到匹配「${state.bomSearchQuery}」的 BOM 零件，请清空搜索词重试。</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
         const isSel = state.selectedBomId === item.id;
         const isSolo = state.soloBomId === item.id;
+        const catInfo = BOM_CAT_BADGE[item.cat] || BOM_CAT_BADGE.armor;
+        const subChipsHtml = (item.subparts && item.subparts.length > 0)
+          ? `<div class="flex flex-wrap gap-1 pt-1.5 mt-1 border-t border-slate-800/90">
+              ${item.subparts.map(sp => {
+                const subOn = isSel && state.selectedSubBomId === sp.sid;
+                return `<button data-bom-sub="${item.id}|${sp.sid}" class="px-2 py-0.5 rounded-md text-[10px] font-medium border transition text-left ${
+                  subOn
+                    ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-200 shadow'
+                    : 'bg-slate-900/95 hover:bg-slate-800 text-cyan-200/90 border-slate-700/90 hover:border-cyan-400/60'
+                }">⌖ ${sp.sid} ${sp.label}</button>`;
+              }).join('')}
+            </div>`
+          : '';
+
         return `
-          <div data-bom-card="${item.id}" class="p-2 rounded-lg border transition cursor-pointer ${isSolo ? 'bg-sky-950/80 border-sky-400' : (isSel ? 'bg-slate-800/90 border-orange-400' : 'bg-slate-950/65 border-slate-800 hover:border-slate-700')}">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-semibold text-slate-100 truncate"><span class="mono text-orange-400 mr-1">${item.id}</span>${item.name}</div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-[11px] mono text-emerald-300">$${item.cost.toFixed(2)}</span>
-                <button data-bom-solo="${item.id}" class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${isSolo ? 'bg-sky-500 text-white' : 'bg-slate-800 hover:bg-slate-700 text-sky-300'}">Solo</button>
+          <div data-bom-card="${item.id}" class="p-2.5 rounded-xl border transition cursor-pointer ${
+            isSolo
+              ? 'bg-sky-950/85 border-sky-400 shadow-lg shadow-sky-500/10'
+              : (isSel
+                  ? 'bg-cyan-950/65 border-cyan-400 shadow-lg shadow-cyan-500/15'
+                  : 'bg-slate-950/75 border-slate-800 hover:border-slate-600')
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.2 rounded bg-orange-500/20 border border-orange-500/40 text-[10px] font-bold text-orange-300 mono">${item.id} · ${item.code}</span>
+                  <span class="px-1.5 py-0.2 rounded border text-[9px] font-semibold ${catInfo.cls}">${catInfo.text}</span>
+                  <span class="text-[10px] text-slate-400 mono">${item.qty} · ${item.mass}g</span>
+                </div>
+                <div class="text-xs font-bold text-slate-100 mt-1 leading-snug">${item.name}</div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                <span class="text-[11px] font-bold mono text-emerald-300">$${item.cost.toFixed(2)}</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isSel && !state.selectedSubBomId ? 'bg-cyan-500 text-slate-950' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'}">${isSel ? '已定位' : '定位'}</span>
+                  <button data-bom-solo="${item.id}" class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${isSolo ? 'bg-sky-500 text-white' : 'bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700'}">Solo</button>
+                </div>
               </div>
             </div>
-            <div class="text-[10px] text-slate-400 mt-0.5 flex justify-between">
-              <span class="truncate">${item.spec}</span>
-              <span class="mono text-slate-500 ml-2 shrink-0">${item.code}</span>
-            </div>
+            <div class="mt-1 text-[10px] text-amber-200/95 leading-snug"><span class="text-slate-400">空间位置：</span>${item.loc}</div>
+            <div class="mt-0.5 text-[10px] text-slate-400 leading-snug">${item.spec}</div>
+            ${subChipsHtml}
           </div>
         `;
       }).join('');
 
       container.querySelectorAll('[data-bom-card]').forEach(card => {
         card.addEventListener('click', (e) => {
-          if (e.target.closest('[data-bom-solo]')) return;
+          if (e.target.closest('[data-bom-solo]') || e.target.closest('[data-bom-sub]')) return;
           const id = card.getAttribute('data-bom-card');
-          state.selectedBomId = (state.selectedBomId === id) ? null : id;
-          renderBomList();
-          applyRenderModeVisibility();
+          if (state.selectedBomId === id && !state.selectedSubBomId) {
+            clearBomSpatialFocus();
+          } else {
+            focusBomItemIn3D(id, null, { flyCamera: true });
+          }
         });
       });
+
+      container.querySelectorAll('[data-bom-sub]').forEach(subBtn => {
+        subBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const [bid, sid] = subBtn.getAttribute('data-bom-sub').split('|');
+          if (state.selectedBomId === bid && state.selectedSubBomId === sid) {
+            focusBomItemIn3D(bid, null, { flyCamera: true });
+          } else {
+            focusBomItemIn3D(bid, sid, { flyCamera: true });
+          }
+        });
+      });
+
       container.querySelectorAll('[data-bom-solo]').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -4424,7 +5299,7 @@
       stepPhysics(dt, nowSec);
       drawPocketJsSquareHud(nowSec);
       renderer.render(scene, camera);
-      updateCalloutsOverlay();
+      updateCalloutsOverlay(nowSec);
     }
 
     document.getElementById('quickHeatTestBtn').addEventListener('click', () => {
@@ -4467,6 +5342,7 @@
         if (deepBtn) deepBtn.textContent = '内胆深剖: 开';
         handleResize();
         renderBomList();
+        renderDfmeaAuditList();
         renderWireHarnessList();
         syncControlsFromState();
         const glbBuf = await decodeGzipBase64ToArrayBuffer(BLENDER_GLB_GZ_B64);

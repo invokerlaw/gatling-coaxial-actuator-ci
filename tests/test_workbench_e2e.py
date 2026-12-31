@@ -49,10 +49,17 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertNotIn("artifacts/file_generation/", html)
         for feature in [
             'id="oneClickExplodeBtn"',
+            'id="openBomLocatorBtn"',
+            'id="bomSearchInput"',
+            'id="bomLocatorHudCard"',
             'data-tab="dfmea"',
             'data-tab="wiring"',
             'id="quickHeatTestBtn"',
             'id="quickSuctionTestBtn"',
+            "focusBomItemIn3D",
+            "ghostXrayMaterial",
+            "B08.2",
+            "B16.1",
             "DFMEA-01",
             "DFMEA-06",
             "H01",
