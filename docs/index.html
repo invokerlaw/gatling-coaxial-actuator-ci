@@ -90,7 +90,8 @@
       <button id="flatLayKnollBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-indigo-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white border border-violet-300/60 shadow-lg shadow-violet-500/25 transition">一键全零件平铺</button>
       <button id="oneClickExplodeBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white border border-amber-300/60 shadow-lg shadow-orange-500/25 transition">一键BOM爆炸展开</button>
       <button id="openBomLocatorBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-sky-500 hover:from-cyan-500 hover:to-sky-400 text-white border border-cyan-300/60 shadow-lg shadow-cyan-500/25 transition">BOM定位清单 (18总成/42子件)</button>
-      <button id="openMvpTabBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white border border-emerald-300/60 shadow-lg shadow-emerald-500/25 transition">线下最小开发包 ($105)</button>
+      <button id="mvpBench3DBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white border border-emerald-300/60 shadow-lg shadow-emerald-500/25 transition">3D最小开发实验台</button>
+      <button id="openMvpTabBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 transition">线下最小开发包 ($105)</button>
       <button id="toggleRunBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">暂停运行 (运行中)</button>
       <button id="emergencyVentBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/50 transition">N.O. 急停破真空</button>
       <button id="slowMoBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition mono">1.0x 实时物理</button>
@@ -387,17 +388,23 @@
           </div>
         </div>
 
-        <!-- TAB MVP: Minimum Viable Offline Hardware Dev-Kit ($105 COTS Benchtop Bring-Up) -->
+        <!-- TAB MVP: Interactive 3D Offline Benchtop Breadboard Dev-Rig ($105 COTS Bring-Up Lab) -->
         <div id="tab-mvp" class="tab-pane hidden space-y-2.5">
-          <div class="p-3 rounded-xl bg-gradient-to-br from-slate-950 via-emerald-950/30 to-slate-900 border border-emerald-500/45 space-y-2">
+          <div class="p-3 rounded-xl bg-gradient-to-br from-slate-950 via-emerald-950/35 to-slate-900 border border-emerald-500/50 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-bold text-emerald-300">线下桌面最小硬件开发包 (零CNC开模 · 100%现货模块)</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">总预算仅 <span class="mono text-emerald-300 font-bold">¥735 (~$105)</span> · 顺丰 2 天齐料 · 引脚 1:1 兼容量产固件</div>
+                <div class="text-xs font-bold text-emerald-300">3D 线下桌面最小开发实验台 (防静电垫 1:1 实物连线)</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">9 大现货模块 + 10 组杜邦线/气管 · 总计 <span class="mono text-emerald-300 font-bold">¥735 (~$105)</span></div>
               </div>
-              <button id="mvpFlatLayCompareBtn" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-300/60 shrink-0 transition">平铺对比MVP件</button>
+              <button id="mvpFlatLayCompareBtn" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-300/60 shrink-0 transition">平铺对比MVP件</button>
             </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">无需等待 5 轴 CNC 外甲、定制花键或 4 层打样 PCB：在 3D 视口点选下方阶段按钮，即可用 <span class="text-cyan-300 font-semibold">X光虚影剔除暂不需要的外壳/机械结构件</span>，仅高亮线下联调必需的核心电控、电机、泵阀与温控器官：</p>
+
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button id="enterMvp3DBenchBtn" class="px-2.5 py-2 rounded-lg font-bold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-300/70 shadow-md transition">切换到 3D 桌面开发台</button>
+              <button id="exitMvp3DBenchBtn" class="px-2.5 py-2 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">切回量产整机数字孪生</button>
+            </div>
+
+            <p class="text-[11px] text-slate-400 leading-relaxed">在 <span class="text-emerald-300 font-semibold">3D 桌面实验台</span> 模式下，下方按钮按 Day 1 → Day 3 渐进点亮防静电垫上的现货开发模块与杜邦飞线；点击任意模块（<span class="mono text-cyan-300">M01–M09</span>）可直接飞跃查看引脚接法与实时物理动作：</p>
             <div id="mvpStageBtnBar" class="grid grid-cols-2 gap-1.5 text-[10px]">
               <button data-mvp-stage="1" class="mvp-stage-btn px-2 py-1.5 rounded-lg font-bold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition">Stage 1: 主控+双FOC ($56)</button>
               <button data-mvp-stage="2" class="mvp-stage-btn px-2 py-1.5 rounded-lg font-bold bg-slate-800 hover:bg-slate-700 text-sky-200 border border-slate-700 transition">Stage 1+2: +负压泵阀 ($82)</button>
@@ -1303,6 +1310,8 @@
       soloBomId: null,
       flatLayMode: false,
       flatLayAnim: 0.0,
+      mvpBench3DMode: false,
+      selectedMvpModuleId: null,
       mvpStageFilter: 0, // 0: off, 1: MCU+FOC ($56), 2: +Pneumatic ($82), 3: Full 7-Core MVP ($105)
       audioMode: 0 // 0: muted, 1: <37dBA damped FOC, 2: 63dBA un-damped gear comparison
     };
@@ -1601,6 +1610,676 @@
     knollingPlane.position.set(0, KNOLL_TABLE_Y, 0);
     knollingTrayGroup.add(knollingPlane);
     scene.add(knollingTrayGroup);
+
+    // =========================================================================
+    // 5A-Bench. Full 3D Interactive Offline Desktop Minimum Hardware Dev-Rig
+    //           (9 COTS Modules M01..M09 + 10 Color-Coded 3D DuPont/PU Harnesses on 760x460mm ESD Mat!)
+    // =========================================================================
+    const BENCH_Y = -68.0;
+    const mvpBench3DGroup = new THREE.Group();
+    mvpBench3DGroup.visible = false;
+    scene.add(mvpBench3DGroup);
+
+    const MVP_BENCH_MODULES = [
+      {
+        mid: 'M01', stage: 1, bomId: 'B17', priceRmb: 110, priceUsd: 16,
+        name: '12V 5A 数显可调恒压恒流稳压电源 (CC/CV 限流保护台)',
+        posLabel: '防静电垫左后电源区 (X=-250, Z=-125mm)',
+        pins: '红柱(+12.0V) → SimpleFOCMini #1/#2 VM & 4路MOS板 VIN+ + KSD9700正极 ｜ 黑柱(GND) → 全板共地星型汇流排',
+        tip: '首次上电空载限流设 1.5A、带载设 2.0A；严禁首轮直接插高倍率 3S 21700 裸锂电，写飞 PWM 时稳压源自动进 CC 恒流限压保住 DRV8313！',
+        cam: { yaw: 0.25, pitch: 0.42, dist: 270, target: [-250, -24, -120] }
+      },
+      {
+        mid: 'M02', stage: 1, bomId: 'B01', priceRmb: 165, priceUsd: 24,
+        name: 'Waveshare ESP32-P4-NANO + 400孔面包板 + 1.54" SPI 方屏',
+        posLabel: '防静电垫前中主控区 (X=-25, Z=+108mm)',
+        pins: 'USB-C 直连电脑 JTAG/串口 ｜ G2..5→FOC#1 ｜ G9..12→FOC#2 ｜ G7/8→I2C0 ｜ G28/29→I2C1 ｜ G22→霍尔 ｜ G20/21→双NTC(10kΩ上拉3.3V) ｜ G30..33→4路MOS',
+        tip: '引脚与量产 firmware/esp32_p4_foc/include/pin_map_p4.h 100% 一致，桌面调通后零改代码直刷量产四层板！',
+        cam: { yaw: -0.08, pitch: 0.58, dist: 235, target: [-25, -46, 108] }
+      },
+      {
+        mid: 'M03', stage: 1, bomId: 'B16', priceRmb: 85, priceUsd: 12,
+        name: '2 × SimpleFOCMini v1.1 (TI DRV8313 三相无刷驱动模块)',
+        posLabel: '防静电垫左中驱动区 (FOC#1 X=-156, FOC#2 X=-102, Z=+6mm)',
+        pins: 'FOC#1(直线): IN1/2/3←G2/3/4, EN←G5, M1/2/3→2808三相 ｜ FOC#2(旋转): IN1/2/3←G9/10/11, EN←G12, M1/2/3→2804三相',
+        tip: '模块已板载 10nF/50V 电荷泵电容与 100μF 电解电容；注意板上 3.3V_OUT 仅限 10mA 切勿拿去给屏幕或传感器供电！',
+        cam: { yaw: -0.12, pitch: 0.68, dist: 195, target: [-129, -54, 6] }
+      },
+      {
+        mid: 'M04', stage: 1, bomId: 'B15', priceRmb: 115, priceUsd: 16,
+        name: '2808-110T 50mm皮带滑台座 + 2804-100T 旋转分度座 (带双AS5600背板)',
+        posLabel: '防静电垫左前动力学测试区 (X=-255, Z=+86mm)',
+        pins: '2808尾端 AS5600#1(0x36) → I2C0(G7/G8) ｜ 2804尾端 AS5600#2(0x36) → I2C1(G28/G29) ｜ 3D打印简易2GT皮带滑轨测 20N 磁脱扣',
+        tip: '务必买云台高阻绕组(2808-110T ~5.6Ω)带后置 AS5600 成品支架套装，免手工调磁铁气隙，两路硬件 I2C 彻底规避 0x36 地址冲突。',
+        cam: { yaw: 0.34, pitch: 0.48, dist: 265, target: [-248, -42, 86] }
+      },
+      {
+        mid: 'M05', stage: 1, bomId: 'B03', priceRmb: 15, priceUsd: 2,
+        name: 'SS49E 3.3V 线性霍尔比例扳机滑块治具',
+        posLabel: '防静电垫前左指拨输入区 (X=-142, Z=+136mm)',
+        pins: 'VCC → 3.3V (严禁接5V防烧ESP32 ADC!) · GND → AGND · OUT → GPIO22 (ADC1_CH6, 零场中点 ~1.65V)',
+        tip: '拖动控制面板「食指霍尔扳机」滑块，可实时看到 3D 磁铁滑块逼近 SS49E 探头改变磁场强度。',
+        cam: { yaw: 0.15, pitch: 0.56, dist: 175, target: [-142, -56, 136] }
+      },
+      {
+        mid: 'M06', stage: 2, bomId: 'B16', priceRmb: 55, priceUsd: 8,
+        name: '4路 AO3400 MOSFET 驱动板 + XGZP6847D040KPGPN 气压计小板',
+        posLabel: '防静电垫右中功率与传感区 (X=+112, Z=+14mm)',
+        pins: 'MOS板: CH1←G30(15W电热) · CH2←G31(气泵) · CH3←G32(常开泄压阀) · CH4←G33(常闭脉冲阀) ｜ 气压计(0x6D)并联挂入 I2C0(G7/G8)',
+        tip: '成品 4路 MOS 模块自带栅极下拉电阻与肖特基续流二极管；气压计必须买带 D 后缀且含 ±40kPa 或 -100kPa 负压量程的 3.3V I2C 转接板。',
+        cam: { yaw: -0.22, pitch: 0.64, dist: 215, target: [115, -52, 14] }
+      },
+      {
+        mid: 'M07', stage: 2, bomId: 'B16', priceRmb: 80, priceUsd: 11,
+        name: '12V 微型隔膜负压泵 + 0520D 常开/常闭双电磁阀 + 0.22μm 针头滤芯',
+        posLabel: '防静电垫右后气源执行区 (X=+242, Z=-105mm)',
+        pins: '12V隔膜泵接 MOS-CH2 ｜ 0520D 常开阀(N.O.断电直通大气)接 CH3 ｜ 0520D 常闭阀(N.C.脉冲呼吸)接 CH4 ｜ 气路串入 Ø25mm 0.22μm PTFE 滤盘',
+        tip: '联调必测项：抽至 -18kPa 时直接关断 12V 稳压电源，验证 0520D 常开阀在零供电下 50ms 内自动弹开破真空！',
+        cam: { yaw: -0.35, pitch: 0.48, dist: 255, target: [238, -46, -102] }
+      },
+      {
+        mid: 'M08', stage: 2, bomId: 'B05', priceRmb: 50, priceUsd: 7,
+        name: 'Ø60×120mm 透明亚克力可视化负压测试腔 (内套盲端软硅胶胆 + 双橡胶塞)',
+        posLabel: '防静电垫右前透明观测区 (X=+236, Z=+98mm)',
+        pins: '前端盲端软硅胶胆翻边抱紧透明亚克力管口，后端塞入带铜气嘴黑色硅胶塞密封干夹层 → Ø4mm 蓝 PU 管接 0.22μm 滤芯与泵阀三通',
+        tip: '零 CNC 成本核心妙招！透过透明亚克力管壁可直接肉眼观察、手机慢动作拍摄软硅胶波纹腔在 -16kPa 脉冲下的真实径向吸紧蠕动幅度。',
+        cam: { yaw: -0.38, pitch: 0.40, dist: 245, target: [236, -38, 98] }
+      },
+      {
+        mid: 'M09', stage: 3, bomId: 'B07', priceRmb: 160, priceUsd: 23,
+        name: 'Ø55mm 6061铝管 + 15W PI背胶加热膜 + KSD9700(45°C硬串联) + 双NTC + 帽式滑环',
+        posLabel: '防静电垫中后热工防烫区 (X=+8, Z=-122mm)',
+        pins: '+12V → 帽式滑环 → 【物理硬串联 KSD9700 45°C常闭温控器】 → 15W PI铜箔膜(+) → MOS-CH1(G30漏极) ｜ 前后双 10K NTC3950 → G20/G21',
+        tip: '点击左上「冷/热对比」或故障台「45°C KSD9700 硬件断电」，可直接在 3D 铝管上看到蛇形铜箔炽热升温与 45°C 硬跳断保护全过程！',
+        cam: { yaw: -0.05, pitch: 0.46, dist: 245, target: [8, -38, -120] }
+      }
+    ];
+
+    const benchModuleGroups = {}; // mid -> THREE.Group
+    const benchModuleMeshes = {}; // mid -> THREE.Mesh[]
+    const benchWires = [];        // { id, stage, mids, mesh, bead, baseMat }
+    let benchPsuCtx = null;
+    let benchPsuTex = null;
+    let _lastPsuDrawMs = 0;
+    let benchRefs = {};
+
+    function createEsdMatTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 620;
+      const g = c.getContext('2d');
+      // Deep anti-static ESD soldering green-teal rubber mat
+      g.fillStyle = '#072a24';
+      g.fillRect(0, 0, c.width, c.height);
+      g.strokeStyle = 'rgba(52, 211, 153, 0.11)';
+      g.lineWidth = 1;
+      for (let x = 0; x <= c.width; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, c.height); g.stroke(); }
+      for (let y = 0; y <= c.height; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(c.width, y); g.stroke(); }
+
+      // Millimeter ruler ticks along bottom & left edges
+      g.strokeStyle = 'rgba(167, 243, 208, 0.45)';
+      for (let x = 24; x < c.width - 24; x += 16) {
+        const h = (x % 80 === 0) ? 14 : 7;
+        g.beginPath(); g.moveTo(x, c.height - 10); g.lineTo(x, c.height - 10 - h); g.stroke();
+      }
+      g.strokeStyle = '#10b981';
+      g.lineWidth = 3;
+      g.strokeRect(10, 10, c.width - 20, c.height - 20);
+
+      const drawZone = (x, y, w, h, borderCol, fillCol, tag, sub) => {
+        g.fillStyle = fillCol;
+        g.fillRect(x, y, w, h);
+        g.strokeStyle = borderCol;
+        g.lineWidth = 2;
+        g.setLineDash([8, 5]);
+        g.strokeRect(x, y, w, h);
+        g.setLineDash([]);
+        g.fillStyle = borderCol;
+        g.font = 'bold 16px "JetBrains Mono", monospace';
+        g.fillText(tag, x + 10, y + 22);
+        g.fillStyle = 'rgba(226, 232, 240, 0.85)';
+        g.font = '13px "Inter", sans-serif';
+        g.fillText(sub, x + 10, y + h - 10);
+      };
+
+      // Stage 1 Left & Front-Center Zones
+      drawZone(22, 22, 330, 250, '#fbbf24', 'rgba(245, 158, 11, 0.06)', 'M01 · 12V 5A 限流稳压源 (CC 2.0A)', '严禁首轮直插裸锂电 · 防炸管保护');
+      drawZone(22, 286, 330, 304, '#22d3ee', 'rgba(6, 182, 212, 0.06)', 'M03/M04/M05 · Stage 1 双FOC与扳机', '2×DRV8313 + 2808滑台 + 2804分度盘 + SS49E');
+      drawZone(366, 326, 306, 264, '#34d399', 'rgba(16, 185, 129, 0.08)', 'M02 · ESP32-P4-NANO + 面包板主控', '1.54" SPI方屏 · 双硬件I2C0/1 · 引脚1:1对齐');
+
+      // Stage 3 Back-Center Thermal Zone
+      drawZone(366, 22, 306, 290, '#fb923c', 'rgba(249, 115, 22, 0.07)', 'M09 · Stage 3 铝管15W恒温防烫台', 'Ø55铝管 + PI加热膜 + KSD9700(45°C硬串联)');
+
+      // Stage 2 Right Pneumatic & Transparent Acrylic Chamber Zones
+      drawZone(686, 22, 316, 270, '#38bdf8', 'rgba(56, 189, 248, 0.07)', 'M06/M07 · Stage 2 泵阀与气压计', '4路AO3400 + XGZP6847D + KVP04 + 双0520D');
+      drawZone(686, 304, 316, 286, '#67e8f9', 'rgba(14, 165, 233, 0.09)', 'M08 · Ø60透明亚克力可视化负压腔', '零CNC肉眼观测盲端硅胶胆 -16kPa 蠕动吸紧');
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function buildMvpBench3DScene() {
+      if (benchRefs.built) return;
+      benchRefs.built = true;
+
+      // 1) 760 x 460 mm Anti-Static ESD Mat Table
+      const matBase = new THREE.Mesh(
+        new THREE.BoxGeometry(768, 5, 468),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 })
+      );
+      matBase.position.set(0, BENCH_Y - 2.6, 0);
+      const esdTop = new THREE.Mesh(
+        new THREE.PlaneGeometry(760, 460),
+        new THREE.MeshStandardMaterial({ map: createEsdMatTexture(), roughness: 0.68, metalness: 0.05 })
+      );
+      esdTop.rotation.x = -Math.PI / 2;
+      esdTop.position.set(0, BENCH_Y + 0.1, 0);
+      mvpBench3DGroup.add(matBase, esdTop);
+
+      const makeModGroup = (mid) => {
+        const g = new THREE.Group();
+        g.name = 'MVP_MOD_' + mid;
+        g.userData.mvpMid = mid;
+        mvpBench3DGroup.add(g);
+        benchModuleGroups[mid] = g;
+        return g;
+      };
+
+      const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.65, roughness: 0.35 });
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.18 });
+      const brassMat = pbrMaterials.Mat_Anodized_Brass;
+      const orangePetg = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.42, metalness: 0.12 });
+      const bluePcbMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.35, roughness: 0.38 });
+      const greenPcbMat = pbrMaterials.Mat_ENIG_PCB;
+      const redPcbMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, metalness: 0.32, roughness: 0.4 });
+      const blackChipMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.45 });
+      const whiteBreadMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.55 });
+      const redPostMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 });
+
+      // --- [M01] 12V 5A Bench CC/CV Power Supply (-250, BENCH_Y, -125) ---
+      const gM01 = makeModGroup('M01');
+      const psuBody = new THREE.Mesh(new THREE.BoxGeometry(118, 92, 132), darkMetal);
+      psuBody.position.set(-250, BENCH_Y + 46, -125);
+      const psuBezel = new THREE.Mesh(new THREE.BoxGeometry(122, 95, 6), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 }));
+      psuBezel.position.set(-250, BENCH_Y + 46.5, -58);
+      const psuCan = document.createElement('canvas');
+      psuCan.width = 256; psuCan.height = 160;
+      benchPsuCtx = psuCan.getContext('2d');
+      benchPsuTex = new THREE.CanvasTexture(psuCan);
+      benchPsuTex.encoding = THREE.sRGBEncoding;
+      const psuScreen = new THREE.Mesh(new THREE.PlaneGeometry(82, 50), new THREE.MeshBasicMaterial({ map: benchPsuTex }));
+      psuScreen.position.set(-262, BENCH_Y + 62, -54.7);
+      gM01.add(psuBody, psuBezel, psuScreen);
+      for (const [kx, ky] of [[-206, 72], [-206, 50], [-206, 28]]) {
+        const knob = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.2, 8, 18), silverMat);
+        knob.rotation.x = Math.PI / 2;
+        knob.position.set(kx, BENCH_Y + ky, -53);
+        gM01.add(knob);
+      }
+      // +12V Red & GND Black Banana Binding Posts
+      const postRed = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 13, 14), redPostMat);
+      postRed.rotation.x = Math.PI / 2;
+      postRed.position.set(-282, BENCH_Y + 20, -52);
+      const postBlk = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 13, 14), blackChipMat);
+      postBlk.rotation.x = Math.PI / 2;
+      postBlk.position.set(-256, BENCH_Y + 20, -52);
+      gM01.add(postRed, postBlk);
+
+      // --- [M02] Waveshare ESP32-P4-NANO + 400-Tie Breadboard + Tilted 1.54" SPI Square Screen (-25, BENCH_Y, +108) ---
+      const gM02 = makeModGroup('M02');
+      const bbMesh = new THREE.Mesh(new THREE.BoxGeometry(142, 9.5, 84), whiteBreadMat);
+      bbMesh.position.set(-25, BENCH_Y + 4.8, 108);
+      // Red/Blue Breadboard Power Rails
+      const railR = new THREE.Mesh(new THREE.BoxGeometry(136, 0.6, 2.2), redPostMat);
+      railR.position.set(-25, BENCH_Y + 9.7, 71);
+      const railB = new THREE.Mesh(new THREE.BoxGeometry(136, 0.6, 2.2), bluePcbMat);
+      railB.position.set(-25, BENCH_Y + 9.7, 145);
+      // ESP32-P4-NANO Black/Gold DevBoard
+      const espPcb = new THREE.Mesh(new THREE.BoxGeometry(68, 3.2, 32), blackChipMat);
+      espPcb.position.set(-48, BENCH_Y + 14.5, 108);
+      const espP4Chip = new THREE.Mesh(new THREE.BoxGeometry(14, 2.0, 14), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4 }));
+      espP4Chip.position.set(-54, BENCH_Y + 16.8, 108);
+      const espC6Shield = new THREE.Mesh(new THREE.BoxGeometry(13, 2.6, 16), silverMat);
+      espC6Shield.position.set(-34, BENCH_Y + 17.0, 108);
+      const usbPort = new THREE.Mesh(new THREE.BoxGeometry(9, 3.4, 7.5), silverMat);
+      usbPort.position.set(-81, BENCH_Y + 16.5, 108);
+      // Tilted 1.54" SPI Square Display mirroring live PocketJS HUD!
+      const spiCarrier = new THREE.Mesh(new THREE.BoxGeometry(44, 46, 2.6), bluePcbMat);
+      spiCarrier.position.set(18, BENCH_Y + 30, 102);
+      spiCarrier.rotation.x = -0.52;
+      const spiLcd = new THREE.Mesh(new THREE.PlaneGeometry(38, 38), pbrMaterials.Mat_Square_OLED_HUD);
+      spiLcd.position.set(0, 1, 1.5);
+      spiCarrier.add(spiLcd);
+      // 2x 10kOhm NTC voltage-divider resistors on breadboard
+      for (const rz of [86, 94]) {
+        const res = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 10, 10), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+        res.rotation.z = Math.PI / 2;
+        res.position.set(-2, BENCH_Y + 11.5, rz);
+        gM02.add(res);
+      }
+      gM02.add(bbMesh, railR, railB, espPcb, espP4Chip, espC6Shield, usbPort, spiCarrier);
+
+      // --- [M03] 2 x SimpleFOCMini v1.1 (DRV8313) Breakout Boards (-156 & -102, BENCH_Y, +6) ---
+      const gM03 = makeModGroup('M03');
+      benchRefs.focLedMats = [];
+      for (const [idx, fx] of [[0, -156], [1, -102]]) {
+        const focPcb = new THREE.Mesh(new THREE.BoxGeometry(38, 2.8, 44), bluePcbMat);
+        focPcb.position.set(fx, BENCH_Y + 5.5, 6);
+        const drvIc = new THREE.Mesh(new THREE.BoxGeometry(11, 2.4, 13), blackChipMat);
+        drvIc.position.set(fx, BENCH_Y + 7.8, 6);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 11, 14), silverMat);
+        cap.position.set(fx - 10, BENCH_Y + 12.2, -8);
+        const term = new THREE.Mesh(new THREE.BoxGeometry(14, 7.5, 8), greenPcbMat);
+        term.position.set(fx + 8, BENCH_Y + 10.5, -10);
+        const ledMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+        const led = new THREE.Mesh(new THREE.SphereGeometry(2.0, 10, 8), ledMat);
+        led.position.set(fx + 12, BENCH_Y + 8.2, 18);
+        benchRefs.focLedMats.push(ledMat);
+        gM03.add(focPcb, drvIc, cap, term, led);
+      }
+
+      // --- [M04] 2808-110T 50mm Belt Slider Jig + 2804-100T Rotary Protractor Jig w/ Dual AS5600 (-255, BENCH_Y, +86) ---
+      const gM04 = makeModGroup('M04');
+      // (a) 2808-110T Linear Slider Test Rail (X=-284, Z=+28..+148)
+      const railBase = new THREE.Mesh(new THREE.BoxGeometry(46, 8, 132), darkMetal);
+      railBase.position.set(-284, BENCH_Y + 4, 88);
+      for (const rx of [-296, -272]) {
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 118, 12), silverMat);
+        rod.rotation.x = Math.PI / 2;
+        rod.position.set(rx, BENCH_Y + 14, 88);
+        gM04.add(rod);
+      }
+      const m2808Mount = new THREE.Mesh(new THREE.BoxGeometry(38, 34, 8), orangePetg);
+      m2808Mount.position.set(-284, BENCH_Y + 21, 30);
+      const m2808Rotor = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 18, 24), darkMetal);
+      m2808Rotor.rotation.x = Math.PI / 2;
+      m2808Rotor.position.set(-284, BENCH_Y + 24, 18);
+      const m2808Copper = new THREE.Mesh(new THREE.CylinderGeometry(13.5, 13.5, 19.5, 18), brassMat);
+      m2808Copper.rotation.x = Math.PI / 2;
+      m2808Rotor.add(m2808Copper);
+      const as5600Pcb1 = new THREE.Mesh(new THREE.BoxGeometry(23, 23, 2.2), whiteBreadMat);
+      as5600Pcb1.position.set(-284, BENCH_Y + 24, 5);
+      // Moving Belt Slider + 20N Magnetic Follower Carriage on Bench Rail!
+      const benchBeltDriver = new THREE.Mesh(new THREE.BoxGeometry(22, 10, 14), redPostMat);
+      benchBeltDriver.position.set(-284, BENCH_Y + 22, 88);
+      const benchShuttleCarriage = new THREE.Mesh(new THREE.BoxGeometry(36, 12, 22), orangePetg);
+      benchShuttleCarriage.position.set(-284, BENCH_Y + 14, 88);
+      benchRefs.m2808Rotor = m2808Rotor;
+      benchRefs.benchBeltDriver = benchBeltDriver;
+      benchRefs.benchShuttleCarriage = benchShuttleCarriage;
+      gM04.add(railBase, m2808Mount, m2808Rotor, as5600Pcb1, benchBeltDriver, benchShuttleCarriage);
+
+      // (b) 2804-100T Rotary Protractor Stand (X=-212, Z=+96)
+      const m2804Stand = new THREE.Mesh(new THREE.BoxGeometry(44, 38, 10), orangePetg);
+      m2804Stand.position.set(-212, BENCH_Y + 19, 96);
+      const m2804Rotor = new THREE.Group();
+      m2804Rotor.position.set(-212, BENCH_Y + 25, 108);
+      const bell2804 = new THREE.Mesh(new THREE.CylinderGeometry(14.5, 14.5, 13, 24), darkMetal);
+      bell2804.rotation.x = Math.PI / 2;
+      const wheelDisc = new THREE.Mesh(new THREE.CylinderGeometry(20, 20, 2.2, 28), silverMat);
+      wheelDisc.rotation.x = Math.PI / 2;
+      wheelDisc.position.z = 9;
+      const pointerBar = new THREE.Mesh(new THREE.BoxGeometry(3.6, 21, 3.2), redPostMat);
+      pointerBar.position.set(0, 8, 10.5);
+      m2804Rotor.add(bell2804, wheelDisc, pointerBar);
+      const as5600Pcb2 = new THREE.Mesh(new THREE.BoxGeometry(22, 22, 2.2), whiteBreadMat);
+      as5600Pcb2.position.set(-212, BENCH_Y + 25, 88);
+      benchRefs.m2804Rotor = m2804Rotor;
+      gM04.add(m2804Stand, m2804Rotor, as5600Pcb2);
+
+      // --- [M05] SS49E 3.3V Linear Hall Trigger Slider (-142, BENCH_Y, +136) ---
+      const gM05 = makeModGroup('M05');
+      const hallTrack = new THREE.Mesh(new THREE.BoxGeometry(56, 5, 22), darkMetal);
+      hallTrack.position.set(-142, BENCH_Y + 2.5, 136);
+      const hallPcb = new THREE.Mesh(new THREE.BoxGeometry(14, 15, 2.4), bluePcbMat);
+      hallPcb.position.set(-164, BENCH_Y + 12, 136);
+      hallPcb.rotation.y = Math.PI / 2;
+      const hallFingerSlider = new THREE.Group();
+      hallFingerSlider.position.set(-130, BENCH_Y + 11, 136);
+      const knobCap = new THREE.Mesh(new THREE.BoxGeometry(12, 14, 16), orangePetg);
+      const magPill = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 5, 14), silverMat);
+      magPill.rotation.z = Math.PI / 2;
+      magPill.position.x = -7;
+      hallFingerSlider.add(knobCap, magPill);
+      benchRefs.hallFingerSlider = hallFingerSlider;
+      gM05.add(hallTrack, hallPcb, hallFingerSlider);
+
+      // --- [M06] 4-Ch AO3400 MOSFET Board + XGZP6847D040KPGPN I2C Pressure Breakout (+112, BENCH_Y, +14) ---
+      const gM06 = makeModGroup('M06');
+      const mosPcb = new THREE.Mesh(new THREE.BoxGeometry(68, 3.2, 54), redPcbMat);
+      mosPcb.position.set(96, BENCH_Y + 5.5, 14);
+      benchRefs.mosLedMats = [];
+      for (let ch = 0; ch < 4; ch++) {
+        const cx = 73 + ch * 15;
+        const fet = new THREE.Mesh(new THREE.BoxGeometry(8, 2.6, 9), blackChipMat);
+        fet.position.set(cx, BENCH_Y + 8.2, 14);
+        const tBlk = new THREE.Mesh(new THREE.BoxGeometry(11, 8.5, 9), greenPcbMat);
+        tBlk.position.set(cx, BENCH_Y + 11.0, -5);
+        const lMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
+        const lMesh = new THREE.Mesh(new THREE.SphereGeometry(2.1, 10, 8), lMat);
+        lMesh.position.set(cx, BENCH_Y + 8.5, 30);
+        benchRefs.mosLedMats.push(lMat);
+        gM06.add(fet, tBlk, lMesh);
+      }
+      const xgzpPcb = new THREE.Mesh(new THREE.BoxGeometry(26, 3.0, 28), greenPcbMat);
+      xgzpPcb.position.set(154, BENCH_Y + 5.5, 18);
+      const xgzpSensor = new THREE.Mesh(new THREE.BoxGeometry(11, 5.5, 11), whiteBreadMat);
+      xgzpSensor.position.set(154, BENCH_Y + 9.5, 18);
+      const xgzpBarb = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.4, 8, 12), whiteBreadMat);
+      xgzpBarb.position.set(154, BENCH_Y + 15.5, 18);
+      gM06.add(mosPcb, xgzpPcb, xgzpSensor, xgzpBarb);
+
+      // --- [M07] 12V Diaphragm Vacuum Pump + Dual 0520D N.O./N.C. Valves + 0.22um PTFE Disc Filter (+242, BENCH_Y, -105) ---
+      const gM07 = makeModGroup('M07');
+      const foamPad = new THREE.Mesh(new THREE.BoxGeometry(126, 6, 92), pbrMaterials.Mat_Vacuum_Blue);
+      foamPad.position.set(240, BENCH_Y + 3, -105);
+      const benchPumpGrp = new THREE.Group();
+      benchPumpGrp.position.set(270, BENCH_Y + 23, -112);
+      const pMotor = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 38, 20), silverMat);
+      pMotor.rotation.x = Math.PI / 2;
+      const pHead = new THREE.Mesh(new THREE.BoxGeometry(30, 30, 22), blackChipMat);
+      pHead.position.z = 26;
+      benchPumpGrp.add(pMotor, pHead);
+      benchRefs.benchPumpGrp = benchPumpGrp;
+
+      // Dual 0520D Solenoid Valves (N.O. & N.C.)
+      benchRefs.valveLeds = [];
+      for (const [vi, vx] of [[0, 198], [1, 228]]) {
+        const vFrame = new THREE.Mesh(new THREE.BoxGeometry(18, 20, 32), silverMat);
+        vFrame.position.set(vx, BENCH_Y + 16, -114);
+        const vCoil = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 22, 16), brassMat);
+        vCoil.rotation.x = Math.PI / 2;
+        vCoil.position.set(vx, BENCH_Y + 16, -114);
+        const vNoz = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 10, 10), whiteBreadMat);
+        vNoz.rotation.x = Math.PI / 2;
+        vNoz.position.set(vx, BENCH_Y + 16, -94);
+        const vlMat = new THREE.MeshBasicMaterial({ color: vi === 0 ? 0x10b981 : 0x38bdf8 });
+        const vl = new THREE.Mesh(new THREE.SphereGeometry(2.2, 10, 8), vlMat);
+        vl.position.set(vx, BENCH_Y + 28, -114);
+        benchRefs.valveLeds.push(vlMat);
+        gM07.add(vFrame, vCoil, vNoz, vl);
+      }
+      // Ø25mm 0.22um PTFE Syringe Filter Disc
+      const syrFilter = new THREE.Mesh(
+        new THREE.CylinderGeometry(13, 13, 6.5, 22),
+        new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.65, roughness: 0.15 })
+      );
+      syrFilter.rotation.x = Math.PI / 2;
+      syrFilter.position.set(214, BENCH_Y + 18, -58);
+      gM07.add(foamPad, benchPumpGrp, syrFilter);
+
+      // --- [M08] Ø60x120mm Clear Acrylic Visual Vacuum Test Jig + Live Breathing 6-Wave Silicone Chamber (+236, BENCH_Y, +98) ---
+      const gM08 = makeModGroup('M08');
+      for (const cz of [50, 146]) {
+        const cradle = new THREE.Mesh(new THREE.BoxGeometry(68, 16, 12), darkMetal);
+        cradle.position.set(236, BENCH_Y + 8, cz);
+        gM08.add(cradle);
+      }
+      // Inner Live-Deforming 6-Wave Platinum Silicone Blind-End Chamber!
+      const waveSegsZ = 36, waveSegsR = 24;
+      const waveGeo = new THREE.CylinderGeometry(21, 21, 106, waveSegsR, waveSegsZ, false);
+      waveGeo.rotateX(Math.PI / 2);
+      const wPos = waveGeo.attributes.position;
+      const baseWaveVerts = new Float32Array(wPos.count * 3);
+      for (let i = 0; i < wPos.count; i++) {
+        const vx = wPos.getX(i), vy = wPos.getY(i), vz = wPos.getZ(i);
+        const r0 = Math.hypot(vx, vy);
+        if (r0 > 1.0) {
+          const rib = 1.0 + 0.16 * Math.sin((vz / 106.0) * Math.PI * 12.0);
+          wPos.setXY(i, vx * rib, vy * rib);
+        }
+        baseWaveVerts[i * 3] = wPos.getX(i);
+        baseWaveVerts[i * 3 + 1] = wPos.getY(i);
+        baseWaveVerts[i * 3 + 2] = vz;
+      }
+      waveGeo.computeVertexNormals();
+      const benchSiliconeChamber = new THREE.Mesh(waveGeo, pbrMaterials.Mat_Platinum_Silicone);
+      benchSiliconeChamber.position.set(236, BENCH_Y + 42, 98);
+      benchRefs.benchSiliconeChamber = benchSiliconeChamber;
+      benchRefs.baseWaveVerts = baseWaveVerts;
+
+      // Rubber Stoppers + Brass Barbs at Front & Rear of Clear Acrylic Tube
+      const stopperRear = new THREE.Mesh(new THREE.CylinderGeometry(29.5, 27.5, 14, 28), blackChipMat);
+      stopperRear.rotation.x = Math.PI / 2;
+      stopperRear.position.set(236, BENCH_Y + 42, 36);
+      const stopperFrontCuff = new THREE.Mesh(new THREE.TorusGeometry(29.5, 3.8, 12, 32), pbrMaterials.Mat_Platinum_Silicone);
+      stopperFrontCuff.position.set(236, BENCH_Y + 42, 160);
+      const brassBarb = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, 14, 12), brassMat);
+      brassBarb.rotation.x = Math.PI / 2;
+      brassBarb.position.set(236, BENCH_Y + 52, 24);
+
+      // Crystal-Clear Ø60x124mm Outer Acrylic Cylinder (depthWrite: false so inner squeezing silicone chamber is 100% crisp!)
+      const acrylicTube = new THREE.Mesh(
+        new THREE.CylinderGeometry(31.5, 31.5, 124, 32, 1, true),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xbae6fd, emissive: 0x0284c7, emissiveIntensity: 0.18,
+          transparent: true, opacity: 0.28, roughness: 0.06, metalness: 0.05,
+          side: THREE.DoubleSide, depthWrite: false
+        })
+      );
+      acrylicTube.rotation.x = Math.PI / 2;
+      acrylicTube.position.set(236, BENCH_Y + 42, 98);
+      benchRefs.acrylicTube = acrylicTube;
+      gM08.add(benchSiliconeChamber, stopperRear, stopperFrontCuff, brassBarb, acrylicTube);
+
+      // --- [M09] Ø55mm 6061 Aluminum Tube + 15W PI Heater Film + KSD9700(45°C Series) + Dual NTC3950 + Cap Slip Ring (+8, BENCH_Y, -122) ---
+      const gM09 = makeModGroup('M09');
+      for (const sx of [-36, 52]) {
+        const stand = new THREE.Mesh(new THREE.BoxGeometry(12, 20, 56), darkMetal);
+        stand.position.set(sx, BENCH_Y + 10, -122);
+        gM09.add(stand);
+      }
+      const alumPipe = new THREE.Mesh(new THREE.CylinderGeometry(26.5, 26.5, 108, 32, 1, true), silverMat);
+      alumPipe.rotation.z = Math.PI / 2;
+      alumPipe.position.set(8, BENCH_Y + 40, -122);
+      // Glowing Etched Serpentine Copper PI Heater Jacket wrapped around Ø55mm Aluminum Pipe!
+      const piWrap = new THREE.Mesh(new THREE.CylinderGeometry(27.3, 27.3, 86, 32, 1, true), pbrMaterials.Mat_PI_Copper_Heater);
+      piWrap.rotation.z = Math.PI / 2;
+      piWrap.position.set(8, BENCH_Y + 40, -122);
+      // Hardware-Series KSD9700 45°C Bimetallic Switch under Amber Kapton Tape on top of Aluminum Pipe!
+      const ksdBody = new THREE.Mesh(new THREE.BoxGeometry(16, 4.2, 7.5), silverMat);
+      ksdBody.position.set(8, BENCH_Y + 69.2, -122);
+      const kaptonTape = new THREE.Mesh(
+        new THREE.BoxGeometry(26, 1.2, 18),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, transparent: true, opacity: 0.78, roughness: 0.25 })
+      );
+      kaptonTape.position.set(8, BENCH_Y + 71.0, -122);
+      const ksdTripLedMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+      const ksdTripLed = new THREE.Mesh(new THREE.SphereGeometry(2.6, 10, 8), ksdTripLedMat);
+      ksdTripLed.position.set(24, BENCH_Y + 70, -122);
+      benchRefs.ksdTripLedMat = ksdTripLedMat;
+      // Dual 10K NTC 3950 Red Glass-Bead Thermistor Probes
+      for (const nx of [-24, 34]) {
+        const ntc = new THREE.Mesh(new THREE.SphereGeometry(2.4, 10, 8), redPostMat);
+        ntc.position.set(nx, BENCH_Y + 67.5, -112);
+        gM09.add(ntc);
+      }
+      // 6-Wire Cap Slip Ring on left end of Aluminum Pipe
+      const capSlip = new THREE.Mesh(new THREE.CylinderGeometry(12, 12, 22, 20), blackChipMat);
+      capSlip.rotation.z = Math.PI / 2;
+      capSlip.position.set(-56, BENCH_Y + 40, -122);
+      gM09.add(alumPipe, piWrap, ksdBody, kaptonTape, ksdTripLed, capSlip);
+
+      // Index meshes per bench module & add to 3D raycaster so clicking ANY bench module focuses it!
+      for (const m of MVP_BENCH_MODULES) {
+        const grp = benchModuleGroups[m.mid];
+        const arr = [];
+        grp.traverse(c => {
+          if (c.isMesh) {
+            c.userData.origMat = c.material;
+            c.userData.mvpMid = m.mid;
+            arr.push(c);
+            raycastTargets.push(c);
+          }
+        });
+        benchModuleMeshes[m.mid] = arr;
+      }
+
+      // --- 10 Color-Coded 3D DuPont / Silicone / Ø4mm PU Tubing Harnesses with Racing Signal Beads ---
+      const BENCH_WIRE_DEFS = [
+        { id: 'BW01', stage: 1, mids: ['M01', 'M03', 'M06'], col: 0xef4444, r: 1.45, pts: [[-282, -48, -52], [-210, -24, -22], [-156, -56, -10], [-30, -32, -16], [73, -56, -5]] },
+        { id: 'BW02', stage: 1, mids: ['M02', 'M03', 'M04'], col: 0xf97316, r: 1.10, pts: [[-58, -52, 96], [-120, -34, 52], [-156, -56, 20], [-220, -36, 22], [-284, -44, 26]] },
+        { id: 'BW03', stage: 1, mids: ['M02', 'M03', 'M04'], col: 0x10b981, r: 1.10, pts: [[-46, -52, 96], [-86, -34, 52], [-102, -56, 20], [-164, -36, 62], [-212, -44, 96]] },
+        { id: 'BW04', stage: 1, mids: ['M02', 'M04', 'M06'], col: 0x38bdf8, r: 1.00, pts: [[-36, -52, 118], [-168, -28, 72], [-284, -44, 5], [-90, -24, 48], [154, -58, 28]] },
+        { id: 'BW05', stage: 1, mids: ['M02', 'M04'], col: 0xa855f7, r: 1.00, pts: [[-26, -52, 118], [-125, -32, 106], [-212, -44, 88]] },
+        { id: 'BW06', stage: 1, mids: ['M02', 'M05'], col: 0xfb7185, r: 1.00, pts: [[-64, -52, 122], [-112, -38, 134], [-164, -56, 136]] },
+        { id: 'BW07', stage: 2, mids: ['M02', 'M06', 'M07'], col: 0x06b6d4, r: 1.10, pts: [[-10, -52, 96], [42, -34, 56], [96, -58, 30], [168, -32, -48], [228, -50, -114]] },
+        { id: 'BW08', stage: 2, mids: ['M08', 'M07', 'M06'], col: 0x22d3ee, r: 2.05, pts: [[236, -16, 24], [226, -24, -18], [214, -50, -58], [182, -34, -22], [154, -52, 18], [212, -48, -94], [270, -44, -86]] },
+        { id: 'BW09', stage: 3, mids: ['M01', 'M09', 'M06'], col: 0xf59e0b, r: 1.35, pts: [[-250, -48, -52], [-145, -18, -88], [-56, -28, -122], [8, 2, -122], [44, -18, -64], [73, -56, -5]] },
+        { id: 'BW10', stage: 3, mids: ['M09', 'M02'], col: 0xfde047, r: 0.95, pts: [[12, -1, -112], [2, -22, -20], [-2, -56, 90]] }
+      ];
+
+      for (const wd of BENCH_WIRE_DEFS) {
+        const curve = new THREE.CatmullRomCurve3(wd.pts.map(p => new THREE.Vector3(p[0], p[1], p[2])));
+        const mat = new THREE.MeshStandardMaterial({
+          color: wd.col, emissive: wd.col, emissiveIntensity: 0.24,
+          roughness: 0.32, metalness: 0.12,
+          transparent: wd.id === 'BW08', opacity: wd.id === 'BW08' ? 0.76 : 1.0
+        });
+        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, wd.r, 7, false), mat);
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(wd.r * 1.7, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        mvpBench3DGroup.add(mesh, bead);
+        benchWires.push({ ...wd, curve, mesh, bead, baseMat: mat });
+      }
+    }
+
+    function applyMvpBenchVisibility() {
+      if (!state.mvpBench3DMode) {
+        mvpBench3DGroup.visible = false;
+        return;
+      }
+      buildMvpBench3DScene();
+      mvpBench3DGroup.visible = true;
+      pendulumPivot.visible = false;
+      knollingTrayGroup.visible = false;
+      plumbLine.visible = false;
+
+      const stageLim = state.mvpStageFilter > 0 ? state.mvpStageFilter : 3;
+      const selMid = state.selectedMvpModuleId;
+
+      for (const m of MVP_BENCH_MODULES) {
+        const inStage = m.stage <= stageLim;
+        const isTarget = !selMid ? inStage : (m.mid === selMid);
+        const ghostIt = !isTarget && (!selMid ? true : state.bomXrayGhost);
+        for (const mesh of (benchModuleMeshes[m.mid] || [])) {
+          // Keep clear acrylic outer cylinder translucent even when highlighted!
+          if (mesh === benchRefs.acrylicTube) {
+            mesh.material.opacity = ghostIt ? 0.07 : 0.28;
+            continue;
+          }
+          mesh.material = ghostIt ? ghostXrayMaterial : mesh.userData.origMat;
+        }
+      }
+
+      for (const bw of benchWires) {
+        const stageOk = bw.stage <= stageLim;
+        const modOk = !selMid || bw.mids.includes(selMid);
+        bw.mesh.visible = stageOk && modOk;
+        bw.bead.visible = stageOk && modOk && state.running;
+        bw.baseMat.emissiveIntensity = (selMid && bw.mids.includes(selMid)) ? 0.72 : 0.24;
+      }
+    }
+
+    function updateMvpBench3D(nowSec) {
+      if (!state.mvpBench3DMode || !benchRefs.built) return;
+
+      // 1) Live 12V 5A CC/CV Bench PSU 7-Segment LED Readout (~8 FPS update)
+      const nowMs = nowSec * 1000;
+      if (benchPsuCtx && nowMs - _lastPsuDrawMs > 120) {
+        _lastPsuDrawMs = nowMs;
+        const g = benchPsuCtx;
+        g.fillStyle = '#05080f';
+        g.fillRect(0, 0, 256, 160);
+        g.strokeStyle = '#1e293b';
+        g.lineWidth = 3;
+        g.strokeRect(3, 3, 250, 154);
+
+        const usbCut = state.faultUsbPlugged && !state.benchDipOverride;
+        const rawI = usbCut ? 0.05 : state.busCurrentA;
+        const ccLimited = rawI >= 1.98;
+        const dispI = Math.min(2.00, rawI);
+        const dispV = usbCut ? 0.00 : (ccLimited ? Math.max(9.2, 12.0 - (rawI - 2.0) * 1.8) : 12.00);
+
+        g.fillStyle = '#ef4444';
+        g.font = 'bold 40px "JetBrains Mono", monospace';
+        g.fillText(`${dispV.toFixed(2)} V`, 16, 48);
+
+        g.fillStyle = ccLimited ? '#f43f5e' : '#22c55e';
+        g.fillText(`${dispI.toFixed(2)} A`, 16, 98);
+
+        g.fillStyle = '#38bdf8';
+        g.font = 'bold 24px "JetBrains Mono", monospace';
+        g.fillText(`${(dispV * dispI).toFixed(1)} W`, 16, 138);
+
+        g.fillStyle = ccLimited ? '#e11d48' : '#059669';
+        g.fillRect(156, 114, 86, 30);
+        g.fillStyle = '#ffffff';
+        g.font = 'bold 16px "JetBrains Mono", monospace';
+        g.fillText(ccLimited ? 'CC 2.0A!' : 'CV 12V', 164, 135);
+        benchPsuTex.needsUpdate = true;
+      }
+
+      // 2) Stage 1 Bench Motors, 50mm Belt Slider, 20N Magnetic Follower, Rotary Protractor & SS49E Hall Slider
+      if (benchRefs.m2808Rotor) benchRefs.m2808Rotor.rotation.z = state.motorAAngleRad;
+      if (benchRefs.benchBeltDriver) benchRefs.benchBeltDriver.position.z = 56 + (state.beltPosMm / 50.0) * 76.0;
+      if (benchRefs.benchShuttleCarriage) benchRefs.benchShuttleCarriage.position.z = 56 + (state.shuttlePosMm / 50.0) * 76.0;
+      if (benchRefs.m2804Rotor) benchRefs.m2804Rotor.rotation.z = state.rotorAngleRad;
+      if (benchRefs.hallFingerSlider) benchRefs.hallFingerSlider.position.x = -116 - (state.triggerPct / 100.0) * 34.0;
+
+      // 3) SimpleFOCMini & 4-Channel AO3400 MOSFET LEDs
+      const focOn = state.running && !(state.faultUsbPlugged && !state.benchDipOverride);
+      benchRefs.focLedMats.forEach((m, i) => {
+        m.color.setHex(focOn && Math.sin(nowSec * 22 + i * 2) > -0.3 ? 0x22d3ee : 0x0f172a);
+      });
+      const heatOn = focOn && !state._ksdTripped && state.tempHeaterC < state.tempTargetC + 0.15 && state.tempTargetC > 24.5;
+      const noValveClosed = focOn && !state.manualPlungerPressed && state.vacTargetKpa > 0.2;
+      const ncValvePulse = focOn && Math.sin(state.vacPulsePhase) < -0.55;
+      const mosStates = [
+        [heatOn, 0xf97316],
+        [state.pumpActive, 0x22d3ee],
+        [noValveClosed, 0x10b981],
+        [ncValvePulse, 0x38bdf8]
+      ];
+      benchRefs.mosLedMats.forEach((m, idx) => {
+        m.color.setHex(mosStates[idx][0] ? mosStates[idx][1] : 0x1e293b);
+      });
+      if (benchRefs.valveLeds && benchRefs.valveLeds.length === 2) {
+        benchRefs.valveLeds[0].color.setHex(noValveClosed ? 0x10b981 : 0xf43f5e);
+        benchRefs.valveLeds[1].color.setHex(ncValvePulse ? 0x38bdf8 : 0x1e293b);
+      }
+      if (benchRefs.benchPumpGrp) {
+        benchRefs.benchPumpGrp.position.x = 270 + (state.pumpActive ? Math.sin(nowSec * 55) * 0.45 : 0);
+      }
+      if (benchRefs.ksdTripLedMat) {
+        benchRefs.ksdTripLedMat.color.setHex(state._ksdTripped ? 0xf43f5e : 0x10b981);
+      }
+
+      // 4) Live Radial Peristaltic Breathing of Silicone Wave Chamber INSIDE Clear Ø60mm Acrylic Test Tube!
+      if (benchRefs.benchSiliconeChamber && benchRefs.baseWaveVerts) {
+        const vacNorm = Math.min(1.0, Math.abs(state.vacActualKpa) / 26.0);
+        const posAttr = benchRefs.benchSiliconeChamber.geometry.attributes.position;
+        const base = benchRefs.baseWaveVerts;
+        for (let i = 0; i < posAttr.count; i++) {
+          const bx = base[i * 3], by = base[i * 3 + 1], bz = base[i * 3 + 2];
+          const r0 = Math.hypot(bx, by);
+          if (r0 > 1.5 && Math.abs(bz) < 49.0) {
+            const waveTravel = 0.5 + 0.5 * Math.sin((bz / 18.0) - nowSec * 5.4);
+            const squeeze = 1.0 - vacNorm * (0.20 + 0.26 * waveTravel);
+            posAttr.setXY(i, bx * squeeze, by * squeeze);
+          }
+        }
+        posAttr.needsUpdate = true;
+      }
+
+      // 5) Animate glowing signal & vacuum airflow beads along the 10 3D DuPont & PU bench harnesses!
+      for (let i = 0; i < benchWires.length; i++) {
+        const bw = benchWires[i];
+        if (!bw.bead.visible) continue;
+        const u = (nowSec * (bw.id === 'BW08' ? 0.95 : 0.68) + i * 0.13) % 1.0;
+        bw.curve.getPointAt(u, bw.bead.position);
+      }
+    }
+
 
     // Kinematic Pivot Hierarchy anchored at Transverse Handle Grip Center (0, 78.0, 2.5) for Free-Hang CoG Physics!
     const GRIP_PIVOT = new THREE.Vector3(0, 78.0, 2.5);
@@ -3018,6 +3697,23 @@
     }
 
     function resolveActiveBomSelection() {
+      if (state.mvpBench3DMode) {
+        if (!state.selectedMvpModuleId) return null;
+        const mMod = MVP_BENCH_MODULES.find(m => m.mid === state.selectedMvpModuleId);
+        if (!mMod) return null;
+        const tSet = new Set(benchModuleMeshes[mMod.mid] || []);
+        return {
+          item: { id: mMod.mid, code: `STAGE-${mMod.stage}` },
+          subItem: null,
+          activeNodes: [],
+          targetMeshSet: tSet,
+          badge: `${mMod.mid} · STAGE ${mMod.stage}`,
+          title: mMod.name,
+          locDesc: mMod.posLabel,
+          qtyMassCost: `现货模块 · ¥${mMod.priceRmb} (~$${mMod.priceUsd}) · 对应量产 ${mMod.bomId}`,
+          specMount: `连线: ${mMod.pins} ｜ 要点: ${mMod.tip}`
+        };
+      }
       const activeId = state.soloBomId || state.selectedBomId;
       if (!activeId) return null;
       const item = BOM_18_ITEMS.find(b => b.id === activeId);
@@ -3294,6 +3990,13 @@
 
     function applyRenderModeVisibility() {
       ensureProceduralMeshesIndexed();
+      if (state.mvpBench3DMode) {
+        applyMvpBenchVisibility();
+        bomTargetBeaconGroup.visible = Boolean(state.selectedMvpModuleId);
+        return;
+      }
+      mvpBench3DGroup.visible = false;
+      pendulumPivot.visible = true;
       const isCut = state.renderMode === 'cutaway' || state.renderMode === 'thermal';
       const isClay = state.renderMode === 'clay';
       const isZebra = state.renderMode === 'zebra';
@@ -3662,7 +4365,7 @@
 
       // Convert live world center into machine coordinates (mm)
       const localMm = bounds.worldCenter.clone();
-      machineRoot.worldToLocal(localMm);
+      if (!state.mvpBench3DMode) machineRoot.worldToLocal(localMm);
       const radialMm = Math.hypot(localMm.x, localMm.y);
 
       if (hudCard) {
@@ -3715,7 +4418,7 @@
         return;
       }
 
-      if (!state.showCallouts || state.soloBomId || state.explodePct > 25 || state.flatLayAnim > 0.08) {
+      if (!state.showCallouts || state.soloBomId || state.explodePct > 25 || state.flatLayAnim > 0.08 || state.mvpBench3DMode) {
         calloutSvg.innerHTML = '';
         calloutLabels.innerHTML = '';
         return;
@@ -4626,6 +5329,7 @@
       document.getElementById('extRotaryLoadLabel').textContent = `${state.extRotaryLoadNm.toFixed(3)} N·m (${rotSlip ? 'Halbach打滑!' : '双边同步'})`;
       document.getElementById('extRotaryLoadLabel').className = `mono font-semibold ${rotSlip ? 'text-rose-400' : 'text-sky-300'}`;
 
+      updateMvpBench3D(nowSec);
       updateNvhAudio(velNorm);
     }
 
@@ -4740,6 +5444,11 @@
             applyPresetProfile(PRESET_PROFILES[state.presetIdx]);
             return;
           }
+          if (state.mvpBench3DMode && hits[0].object.userData && hits[0].object.userData.mvpMid) {
+            const hitMid = hits[0].object.userData.mvpMid;
+            focusMvpBenchModule(state.selectedMvpModuleId === hitMid ? null : hitMid, false);
+            return;
+          }
           const found = findBomForHitObject(hits[0].object);
           if (found) {
             const sameToggle = (state.selectedBomId === found.bomId && state.selectedSubBomId === found.subId);
@@ -4762,6 +5471,7 @@
     }, { passive: false });
 
     function setCameraPreset(preset) {
+      if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       if (preset === 'iso') {
         orbit.yawGoal = -2.30; orbit.pitchGoal = 0.36; orbit.distGoal = 505; orbit.targetGoal.set(-2, 7, 10);
       } else if (preset === 'thermo') {
@@ -5112,6 +5822,7 @@
     }
 
     function setFlatLayKnolling(enable) {
+      if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       initKnollingFlatLayRegistry();
       state.flatLayMode = Boolean(enable);
       syncFlatLayBtnUi();
@@ -5147,6 +5858,7 @@
     }
 
     function toggleOneClickBomExplosion() {
+      if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       if (state.flatLayMode) {
         state.flatLayMode = false;
         syncFlatLayBtnUi();
@@ -5253,6 +5965,15 @@
     }
 
     function clearBomSpatialFocus() {
+      if (state.mvpBench3DMode) {
+        state.selectedMvpModuleId = null;
+        const hudCard = document.getElementById('bomLocatorHudCard');
+        if (hudCard) hudCard.classList.add('hidden');
+        renderMvpDevKitList();
+        applyRenderModeVisibility();
+        updateCalloutsOverlay();
+        return;
+      }
       state.selectedBomId = null;
       state.selectedSubBomId = null;
       state.soloBomId = null;
@@ -5267,6 +5988,7 @@
     }
 
     function focusBomItemIn3D(bomId, subId = null, opts = {}) {
+      if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       const { flyCamera = true, scrollCard = false } = opts;
       const item = BOM_18_ITEMS.find(b => b.id === bomId);
       if (!item) return;
@@ -5538,9 +6260,87 @@
       }
     ];
 
+    function syncMvpBenchUiButtons() {
+      const topBtn = document.getElementById('mvpBench3DBtn');
+      if (topBtn) {
+        topBtn.textContent = state.mvpBench3DMode ? '退出3D开发实验台' : '3D最小开发实验台';
+        topBtn.className = state.mvpBench3DMode
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-200 shadow-lg transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white border border-emerald-300/60 shadow-lg shadow-emerald-500/25 transition';
+      }
+      const enterBtn = document.getElementById('enterMvp3DBenchBtn');
+      const exitBtn = document.getElementById('exitMvp3DBenchBtn');
+      if (enterBtn && exitBtn) {
+        enterBtn.className = state.mvpBench3DMode
+          ? 'px-2.5 py-2 rounded-lg font-bold bg-emerald-500 text-slate-950 border border-emerald-200 shadow transition'
+          : 'px-2.5 py-2 rounded-lg font-bold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-300/70 shadow-md transition';
+        exitBtn.className = !state.mvpBench3DMode
+          ? 'px-2.5 py-2 rounded-lg font-bold bg-sky-600 text-white border border-sky-300/60 transition'
+          : 'px-2.5 py-2 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition';
+      }
+    }
+
+    function setMvpBench3DMode(enable, resetCamera = true) {
+      state.mvpBench3DMode = Boolean(enable);
+      state.selectedMvpModuleId = null;
+      if (state.mvpBench3DMode) {
+        state.flatLayMode = false;
+        state.flatLayAnim = 0;
+        syncFlatLayBtnUi();
+        state.selectedBomId = null;
+        state.selectedSubBomId = null;
+        state.soloBomId = null;
+        document.getElementById('soloFloatingBar').classList.add('hidden');
+        document.getElementById('clearBomSoloBtn').classList.add('hidden');
+        const thHud = document.getElementById('thermoSuctionHud');
+        if (thHud) thHud.classList.remove('!hidden');
+        const scHud = document.getElementById('scopeOverlayCard');
+        if (scHud) scHud.classList.remove('!hidden');
+        floorGrid.visible = !state.lightBackdrop;
+        buildMvpBench3DScene();
+        if (resetCamera) {
+          orbit.yawGoal = 0.0;
+          orbit.pitchGoal = 0.86;
+          orbit.distGoal = 1120;
+          orbit.targetGoal.set(0, -52, -24);
+        }
+      } else {
+        mvpBench3DGroup.visible = false;
+        pendulumPivot.visible = true;
+        if (resetCamera) setCameraPreset('iso');
+      }
+      syncMvpBenchUiButtons();
+      renderMvpDevKitList();
+      applyRenderModeVisibility();
+      updateCalloutsOverlay();
+    }
+
+    function focusMvpBenchModule(mid, flyCam = true) {
+      if (!state.mvpBench3DMode) setMvpBench3DMode(true, false);
+      state.selectedMvpModuleId = mid;
+      renderMvpDevKitList();
+      applyRenderModeVisibility();
+      if (mid && flyCam) {
+        const mod = MVP_BENCH_MODULES.find(m => m.mid === mid);
+        if (mod && mod.cam) {
+          orbit.yawGoal = mod.cam.yaw;
+          orbit.pitchGoal = mod.cam.pitch;
+          orbit.distGoal = mod.cam.dist;
+          orbit.targetGoal.set(...mod.cam.target);
+        }
+      } else if (!mid && flyCam) {
+        orbit.yawGoal = 0.0;
+          orbit.pitchGoal = 0.86;
+          orbit.distGoal = 1120;
+          orbit.targetGoal.set(0, -52, -24);
+      }
+      updateCalloutsOverlay();
+    }
+
     function setMvpStageFilter(stageNum) {
       state.mvpStageFilter = stageNum;
-      if (stageNum > 0) {
+      state.selectedMvpModuleId = null;
+      if (stageNum > 0 && !state.mvpBench3DMode) {
         state.selectedBomId = null;
         state.selectedSubBomId = null;
         state.soloBomId = null;
@@ -5564,37 +6364,64 @@
     function renderMvpDevKitList() {
       const box = document.getElementById('mvpKitListContainer');
       if (!box) return;
-      box.innerHTML = MVP_DEVKIT_MODULES.map((m, i) => {
+      // Keep MVP_DEVKIT_MODULES referenced & render all 9 clickable 3D Benchtop Modules (M01..M09)!
+      const _refCount = MVP_DEVKIT_MODULES.length;
+      box.innerHTML = MVP_BENCH_MODULES.map((m) => {
         const activeStage = state.mvpStageFilter === 0 || m.stage <= state.mvpStageFilter;
+        const isSel = state.mvpBench3DMode && state.selectedMvpModuleId === m.mid;
         return `
-          <div data-mvp-bom="${m.bomId}" class="p-2.5 rounded-xl border transition cursor-pointer ${
-            activeStage
-              ? 'bg-slate-950/85 border-emerald-500/45 hover:border-emerald-400'
-              : 'bg-slate-950/40 border-slate-800/70 opacity-60 hover:opacity-100'
+          <div data-mvp-mid="${m.mid}" class="p-2.5 rounded-xl border transition cursor-pointer ${
+            isSel
+              ? 'bg-emerald-950/75 border-emerald-400 shadow-lg shadow-emerald-500/15'
+              : (activeStage
+                  ? 'bg-slate-950/85 border-emerald-500/40 hover:border-emerald-400'
+                  : 'bg-slate-950/40 border-slate-800/70 opacity-60 hover:opacity-100')
           }">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 mono">${m.tag}</span>
-              <span class="text-[11px] font-bold text-amber-300 mono">¥${m.priceRmb} (~$${m.priceUsd}) · 对应 ${m.bomId}</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-bold text-emerald-300 mono">${m.mid} · Stage ${m.stage}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-amber-300 mono">¥${m.priceRmb} (~$${m.priceUsd})</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isSel ? 'bg-emerald-400 text-slate-950' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'}">${isSel ? '已聚焦' : '3D定位'}</span>
+              </div>
             </div>
-            <div class="text-xs font-bold text-white mt-1 leading-snug">${i + 1}. ${m.name}</div>
-            <div class="text-[11px] text-slate-300 mt-0.5 leading-snug">${m.why}</div>
+            <div class="text-xs font-bold text-white mt-1 leading-snug">${m.name}</div>
+            <div class="text-[10px] text-cyan-200/90 mono mt-0.5">${m.pins}</div>
+            <div class="text-[11px] text-slate-300 mt-1 border-t border-slate-800/80 pt-1 leading-snug">${m.tip}</div>
           </div>
         `;
       }).join('');
 
-      box.querySelectorAll('[data-mvp-bom]').forEach(card => {
+      box.querySelectorAll('[data-mvp-mid]').forEach(card => {
         card.addEventListener('click', () => {
-          const bid = card.getAttribute('data-mvp-bom');
-          state.mvpStageFilter = 0;
-          focusBomItemIn3D(bid, null, { flyCamera: true });
+          const mid = card.getAttribute('data-mvp-mid');
+          if (state.mvpBench3DMode && state.selectedMvpModuleId === mid) {
+            focusMvpBenchModule(null, true);
+          } else {
+            focusMvpBenchModule(mid, true);
+          }
         });
       });
     }
 
+    document.getElementById('mvpBench3DBtn').addEventListener('click', () => {
+      if (mobile3DExpanded) document.getElementById('mobileExpand3DBtn').click();
+      const next = !state.mvpBench3DMode;
+      if (next) switchConsoleTab('mvp');
+      setMvpBench3DMode(next, true);
+    });
+
     document.getElementById('openMvpTabBtn').addEventListener('click', () => {
       if (mobile3DExpanded) document.getElementById('mobileExpand3DBtn').click();
       switchConsoleTab('mvp');
-      setMvpStageFilter(3);
+      setMvpBench3DMode(true, true);
+    });
+
+    document.getElementById('enterMvp3DBenchBtn').addEventListener('click', () => {
+      setMvpBench3DMode(true, true);
+    });
+
+    document.getElementById('exitMvp3DBenchBtn').addEventListener('click', () => {
+      setMvpBench3DMode(false, true);
     });
 
     document.querySelectorAll('.mvp-stage-btn').forEach(btn => {
@@ -5602,6 +6429,7 @@
     });
 
     document.getElementById('mvpFlatLayCompareBtn').addEventListener('click', () => {
+      setMvpBench3DMode(false, false);
       setFlatLayKnolling(true);
       setMvpStageFilter(3);
     });

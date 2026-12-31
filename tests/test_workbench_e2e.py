@@ -48,6 +48,8 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertNotIn("user_uploaded_files/", html)
         self.assertNotIn("artifacts/file_generation/", html)
         for feature in [
+            'id="mvpBench3DBtn"',
+            'id="enterMvp3DBenchBtn"',
             'id="flatLayKnollBtn"',
             'id="openMvpTabBtn"',
             'id="oneClickExplodeBtn"',
@@ -59,6 +61,8 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
             'data-tab="wiring"',
             'id="quickHeatTestBtn"',
             'id="quickSuctionTestBtn"',
+            "buildMvpBench3DScene",
+            "MVP_BENCH_MODULES",
             "setFlatLayKnolling",
             "AUDIT-01",
             "AUDIT-07",
