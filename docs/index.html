@@ -90,6 +90,7 @@
       <button id="flatLayKnollBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-indigo-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white border border-violet-300/60 shadow-lg shadow-violet-500/25 transition">一键全零件平铺</button>
       <button id="oneClickExplodeBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white border border-amber-300/60 shadow-lg shadow-orange-500/25 transition">一键BOM爆炸展开</button>
       <button id="openBomLocatorBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-600 to-sky-500 hover:from-cyan-500 hover:to-sky-400 text-white border border-cyan-300/60 shadow-lg shadow-cyan-500/25 transition">BOM定位清单 (18总成/42子件)</button>
+      <button id="principle3DBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-rose-600 via-orange-500 to-cyan-500 hover:from-rose-500 hover:to-cyan-400 text-white border border-amber-200/70 shadow-lg shadow-orange-500/30 transition">3D吸附+加热原理</button>
       <button id="mvpBench3DBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white border border-emerald-300/60 shadow-lg shadow-emerald-500/25 transition">3D最小开发实验台</button>
       <button id="openMvpTabBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 transition">线下最小开发包 ($105)</button>
       <button id="toggleRunBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">暂停运行 (运行中)</button>
@@ -297,7 +298,8 @@
     <!-- Right: Multi-Tab Engineering Control & Audit Console -->
     <aside id="consoleDrawer" class="flex-1 min-h-0 lg:col-span-4 bg-slate-900/95 flex flex-col overflow-hidden">
       <!-- 6 Console Tabs (including DFMEA Structural & Anti-Loosening Audit) -->
-      <nav class="grid grid-cols-4 sm:grid-cols-7 border-b border-slate-800 text-[10px] font-semibold bg-slate-950/60">
+      <nav class="grid grid-cols-4 sm:grid-cols-8 border-b border-slate-800 text-[10px] font-semibold bg-slate-950/60">
+        <button data-tab="principle" class="tab-btn py-2 text-center text-rose-300 hover:text-rose-100 transition">原理透视</button>
         <button data-tab="mvp" class="tab-btn py-2 text-center text-emerald-400 hover:text-emerald-200 transition">最小开发台</button>
         <button data-tab="dfmea" class="tab-btn py-2 text-center text-amber-400 hover:text-amber-200 transition">结构审核</button>
         <button data-tab="bom" class="tab-btn tab-active py-2 text-center transition">18项BOM</button>
@@ -623,6 +625,82 @@
           </div>
 
           <div id="bomListContainer" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 8: Interactive 3D & 2D Operating Principle Stage (Suction + Heating) -->
+        <div id="tab-principle" class="tab-pane hidden space-y-3">
+          <div class="p-3 rounded-xl bg-gradient-to-br from-rose-950/70 via-slate-950 to-cyan-950/55 border border-orange-500/45 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-200">同轴气动压差蠕动吸附 + 三层焦耳热传导原理台</span>
+              <span id="prinLiveBadge" class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 text-[10px] font-bold mono">自动循环联演</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-snug">剥离全部外甲、齿轮与电池遮挡，以 <span class="text-cyan-300 font-semibold">1.65× 放大 180° 半剖核心 + 透明推拉泵阀歧管 + 3.5× 剖开式 KSD9700 双金属温控器</span> 直观展示干湿盲封压差蠕动与三层径向均温防超温机制。</p>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button id="enterPrinciple3DBtn" class="px-2.5 py-2 rounded-lg font-bold bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white border border-amber-200/70 shadow-md transition">开启3D原理透视台</button>
+              <button id="exitPrinciple3DBtn" class="px-2.5 py-2 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">返回整机总装3D</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1 pt-0.5 text-[10px]">
+              <button data-prin-focus="both" class="prin-focus-btn px-2 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 border border-amber-100 shadow transition">双原理同屏</button>
+              <button data-prin-focus="suction" class="prin-focus-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition">专注① 气动吸附</button>
+              <button data-prin-focus="heating" class="prin-focus-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-orange-200 border border-slate-700 transition">专注② 加热防超温</button>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Phase Freeze Controls -->
+          <div class="p-2.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-cyan-300">分步定格透视（点击任一阶段定格观察气路/电路动作）</span>
+              <span id="prinTelemetryMini" class="text-[10px] mono text-amber-300">-16.0kPa · 38.5°C</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <button data-prin-phase="auto" class="prin-phase-btn col-span-2 px-2.5 py-1.5 rounded-lg font-bold bg-cyan-500 text-slate-950 border border-cyan-200 shadow transition">▶ 自动循环：呼吸压差蠕动 + 40°C 闭环恒温</button>
+              <button data-prin-phase="evac" class="prin-phase-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-slate-700 transition">① 定格：抽气减压扩腔 (-24kPa)</button>
+              <button data-prin-phase="squeeze" class="prin-phase-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-200 border border-slate-700 transition">② 定格：脉冲回充8波向心裹紧</button>
+              <button data-prin-phase="vent" class="prin-phase-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-sky-200 border border-slate-700 transition">③ 定格：断电15ms常开阀破真空</button>
+              <button data-prin-phase="cutoff" class="prin-phase-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-rose-200 border border-slate-700 transition">④ 定格：&gt;45°C双金属片物理跳断</button>
+            </div>
+            <div id="prinPhaseExplainBox" class="p-2 rounded-lg bg-slate-900/95 border border-cyan-500/30 text-[11px] text-slate-200 leading-snug">
+              当前状态：KVP04 隔膜泵与常闭脉冲阀交替调制外夹层负压，通过铝筒 24 颗均压孔驱动 8 波盲端软腔周期性扩腔吸附与向心蠕动；15W 蛇形铜箔经 6061 铝筒均温维持内壁 38.5–40.5°C。
+            </div>
+          </div>
+
+          <!-- Synchronized Live 2D Engineering Cross-Section & Circuit Canvas -->
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold text-slate-200">2D 实时联动工程剖面与串联温控电路图</span>
+              <span class="mono text-slate-400">气路 ΔP + 热阻 T1→T2→T3</span>
+            </div>
+            <canvas id="principleDiagramCanvas" width="520" height="300" class="w-full h-auto rounded-lg border border-slate-700/80 bg-slate-950 block"></canvas>
+          </div>
+
+          <!-- Principle 1: Pneumatic Cross-Wall Differential-Pressure Peristaltic Mechanism -->
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-cyan-300">原理一：气动跨壁压差蠕动吸附（干湿100%隔离）</span>
+              <span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-200 border border-cyan-500/40 text-[9px] mono">零液体进泵阀</span>
+            </div>
+            <div class="space-y-1.5 text-slate-300 leading-snug">
+              <div><span class="font-bold text-cyan-200">1. 尾端实心盲封隔离：</span>柔性波纹内胆仅前端开口，尾端为实心盲封端盖；<span class="mono text-sky-300">Ø4mm</span> 气管穿 <span class="mono text-sky-300">SenRing H1235 (12mm孔)</span> 经单通道旋转接头 <span class="mono text-sky-300">SMC KSH04-M5</span> 与 <span class="mono text-sky-300">0.22μm PTFE</span> 阻水透气滤芯，仅抽取<strong>铝筒与软腔之间的干式密封外夹层 (<span class="mono">V_jacket</span>)</strong>。</div>
+              <div><span class="font-bold text-cyan-200">2. 铝筒24孔抽气扩腔负压吸入：</span><span class="mono text-sky-300">Kamoer KVP04</span> 抽低外夹层气压至 <span class="mono text-cyan-300">-24kPa</span>，气压经 <span class="mono text-sky-300">6061</span> 铝筒壁上的 <strong>24×Ø3.0mm 径向均压孔</strong>向外吸开软腔外壁，使内腔容积瞬时增大 (<span class="mono">ΔV &gt; 0</span>)，由玻意耳定律在内腔形成负压吸附力。</div>
+              <div><span class="font-bold text-cyan-200">3. 脉冲回充与8波非对称向心蠕动：</span><span class="mono text-sky-300">0520D</span> 常闭脉冲阀按 <span class="mono text-cyan-300">1.5–3.8Hz</span> 周期回充调制夹层压力，跨壁压差 <span class="mono text-emerald-300">ΔP = P_jacket - P_in</span> 推动 8 道厚薄交替波纹肋向中心轴线依次收缩裹紧，形成轴向行波蠕动。</div>
+              <div><span class="font-bold text-cyan-200">4. 双重纯物理安全限压与秒破真空：</span>气路并联 <span class="mono text-amber-300">-28.0kPa</span> 弹簧机械泄压阀封顶；排空侧采用 <strong>0520D 常开 (N.O.) 电磁阀</strong>，任何断电或急停在 <span class="mono text-emerald-300">15ms</span> 内靠弹簧自动直通大气破除负压。</div>
+            </div>
+          </div>
+
+          <!-- Principle 2: 3-Layer Radial Joule Heating & Triple Hardware Over-Temp Cutoff -->
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-orange-500/35 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-orange-300">原理二：三层径向焦耳热传导与三重硬件防超温</span>
+              <span class="px-1.5 py-0.5 rounded bg-orange-950 text-orange-200 border border-orange-500/40 text-[9px] mono">45°C 纯物理断电</span>
+            </div>
+            <div class="space-y-1.5 text-slate-300 leading-snug">
+              <div><span class="font-bold text-amber-200">1. 滑环旋转馈电 + 蛇形铜箔焦耳热源 (T1)：</span><span class="mono text-amber-300">11.1V</span> 经 <span class="mono text-amber-300">AOD424</span> (<span class="mono">200Hz PWM</span>) 与导电滑环双路 <span class="mono">5A</span> 金刷馈入贴在铝筒外壁的 <span class="mono text-amber-300">XD-H-PI-075</span> 聚酰亚胺蚀刻铜箔 (<span class="mono">9.6Ω / 15W</span>)，产生受控焦耳热流 <span class="mono">q&prime;&prime;</span>。</div>
+              <div><span class="font-bold text-amber-200">2. 6061-T6 铝筒高导热均温层 (T2)：</span>热量径向传入壁厚 <span class="mono text-amber-300">2.0mm</span> 的 <span class="mono text-amber-300">6061-T6</span> 铝合金旋筒（导热系数 <span class="mono text-emerald-300">k = 167 W/(m·K)</span>，为硅胶的 835 倍），周向温差被迅速抹平至 <span class="mono text-emerald-300">&lt; 0.4°C</span>，彻底消除局部灼热丝斑。</div>
+              <div><span class="font-bold text-amber-200">3. PTFE导热减摩层 → 柔性硅胶内壁 (T3)：</span>铝筒内壁喷涂深金色 <span class="mono text-amber-300">PTFE</span> 导热减摩层，将热量平稳导入 <span class="mono text-amber-300">Ecoflex 00-20</span> 接触内壁并维持在 <span class="mono text-emerald-300">37.5–40.5°C</span> 目标区间。</div>
+              <div><span class="font-bold text-rose-300">4. 三重独立防超温保护链：</span>① 双 <span class="mono">10K NTC 3950</span> 实时采样运行 <span class="mono">50Hz PID</span>（温差 <span class="mono">&gt;3°C</span> 软关断）；② 嵌入 <strong>CNC R28 凹面铝导热鞍座</strong>的 <span class="mono text-rose-200">KSD9700 (45°C 常闭)</span> 双金属突跳温控开关直接串联在 <span class="mono">12V</span> 供电主干，超 <span class="mono">45°C</span> 双金属碟片物理反弓弹开硬断电；③ 串联 <span class="mono text-rose-200">Bourns SD55ABB (55°C)</span> 一次性温度保险丝终极兜底。</div>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -1314,6 +1392,9 @@
       flatLayAnim: 0.0,
       mvpBench3DMode: false,
       selectedMvpModuleId: null,
+      principle3DMode: false,
+      principleFocus: 'both', // 'both' | 'suction' | 'heating'
+      principlePhase: 'auto', // 'auto' | 'evac' | 'squeeze' | 'vent' | 'cutoff'
       mvpStageFilter: 0, // 0: off, 1: MCU+FOC ($56), 2: +Pneumatic ($82), 3: Full 7-Core MVP ($105)
       speakerMode: 1, // 1: Sci-Fi Harmonic Feedback + Alarms, 2: Turbine Sync Synth, 0: Speaker Muted
       speakerWaveAmp: 0.0,
@@ -1623,6 +1704,1180 @@
     const mvpBench3DGroup = new THREE.Group();
     mvpBench3DGroup.visible = false;
     scene.add(mvpBench3DGroup);
+
+    // =========================================================================
+    // 5B-2. Dedicated 1.65x Magnified 3D Suction & Heating Operating Principle Stage
+    // =========================================================================
+    const principle3DGroup = new THREE.Group();
+    principle3DGroup.visible = false;
+    scene.add(principle3DGroup);
+
+    const prinRefs = {
+      built: false,
+      coreGrp: null,
+      pneuGrp: null,
+      thermGrp: null,
+      linerGeom: null,
+      linerBaseMeta: null,
+      linerMesh: null,
+      piFilmMat: null,
+      aluMat: null,
+      jacketMat: null,
+      dpArrows: [],
+      heatArrows: [],
+      airBeads: [],
+      airPaths: [],
+      elecBeads: [],
+      elecPath: null,
+      pumpPiston: null,
+      pumpDiaphragm: null,
+      ncPlunger: null,
+      ncLedMat: null,
+      noPlunger: null,
+      noLedMat: null,
+      reliefPoppet: null,
+      bimetalStripGrp: null,
+      bimetalTipMesh: null,
+      cutoffSparkMat: null,
+      pwmLedMat: null,
+      livePjacketKpa: -16.0,
+      liveDeltaPKpa: -16.0,
+      liveWaveSqueeze: 0.0, // -1 = expanded outward (-24kPa evac), +1 = squeezed centripetally inward
+      liveT1C: 42.6,
+      liveT2C: 40.2,
+      liveT3C: 38.6,
+      liveBimetalOpen: false,
+      livePumpOn: true,
+      liveNcOpen: true,
+      liveNoOpen: false,
+      livePwmDuty: 0.52,
+      lastDiagDrawSec: -1
+    };
+
+    const PRINCIPLE_CALLOUT_SPECS = [
+      {
+        id: 'P1', group: 'suction',
+        anchor: new THREE.Vector3(-34, 14, 70),
+        screenOff: [-148, -66],
+        getText: () => `① 尾端实心盲封 · 干湿100%物理隔离`
+      },
+      {
+        id: 'P2', group: 'suction',
+        anchor: new THREE.Vector3(-34, 52, -24),
+        screenOff: [-156, -78],
+        getText: () => `② 铝筒24均压孔 · 夹层 ${prinRefs.livePjacketKpa.toFixed(1)}kPa 跨壁压差蠕动`
+      },
+      {
+        id: 'P3', group: 'suction',
+        anchor: new THREE.Vector3(106, 74, 8),
+        screenOff: [28, -58],
+        getText: () => `③ KVP04泵(${prinRefs.livePumpOn ? '抽气' : '待机'}) · N.O.急停阀(${prinRefs.liveNoOpen ? '直通大气!' : '带电闭锁'})`
+      },
+      {
+        id: 'P4', group: 'heating',
+        anchor: new THREE.Vector3(-34, -36, -52),
+        screenOff: [-162, 58],
+        getText: () => `④ 15W PI蛇形铜箔(9.6Ω) · T1=${prinRefs.liveT1C.toFixed(1)}°C (PWM ${Math.round(prinRefs.livePwmDuty * 100)}%)`
+      },
+      {
+        id: 'P5', group: 'heating',
+        anchor: new THREE.Vector3(-34, 2, -62),
+        screenOff: [-165, 16],
+        getText: () => `⑤ 6061铝筒均温 T2=${prinRefs.liveT2C.toFixed(1)}°C → 硅胶内壁 T3=${prinRefs.liveT3C.toFixed(1)}°C`
+      },
+      {
+        id: 'P6', group: 'heating',
+        anchor: new THREE.Vector3(98, -32, -8),
+        screenOff: [26, 56],
+        getText: () => prinRefs.liveBimetalOpen
+          ? `⑥ R28凹鞍 KSD9700(>45°C): 双金属弹片已物理跳断 (0.0A)!`
+          : `⑥ R28凹鞍 KSD9700(45°C常闭) + SD55ABB(55°C) 串联导通`
+      }
+    ];
+
+    function buildBlindWaveHalfShellGeometry() {
+      // Builds a watertight 180-degree axial half-section of the 8-wave blind-ended Ecoflex 00-20 flexible chamber
+      // Axial span Z: -108 .. +68 (front collar at -108, solid blind tail seal at +68!)
+      // Angle phi: -Math.PI*0.5 .. +Math.PI*0.5 (oriented so the cut cross-section faces +X/+Camera!)
+      const nz = 56;
+      const np = 24;
+      const zMin = -108.0;
+      const zMax = 68.0;
+      const phiStart = -Math.PI * 0.42;
+      const phiEnd = Math.PI * 0.58; // Cut plane faces towards camera (+X / -Z iso view)
+
+      const positions = [];
+      const uvs = [];
+      const meta = []; // { zNorm, phi, isInner, isBlindCap, baseR }
+      const indices = [];
+
+      function outerRadiusAt(zNorm) {
+        // Slight outer wave undulation + front seal flange + blind rear dome
+        if (zNorm < 0.06) return 40.8;
+        if (zNorm > 0.90) {
+          const t = Math.min(1, (zNorm - 0.90) / 0.10);
+          return 40.2 * Math.sqrt(Math.max(0.04, 1.0 - t * t * 0.92));
+        }
+        return 39.2 + 1.1 * Math.sin(zNorm * Math.PI * 2 * 8.0);
+      }
+
+      function innerRadiusAt(zNorm) {
+        // 8 asymmetric peristaltic wave ribs inside bore; closes to r=0 at zNorm >= 0.88 (100% blind end!)
+        if (zNorm >= 0.88) return 0.0;
+        if (zNorm < 0.06) return 24.5;
+        const wPhase = ((zNorm - 0.06) / 0.82) * Math.PI * 2 * 8.0;
+        // Asymmetric saw-wave rib profile for directional peristaltic wrapping
+        const crest = 0.5 - 0.5 * Math.cos(wPhase) + 0.16 * Math.sin(2 * wPhase);
+        return 25.5 - 8.2 * crest;
+      }
+
+      // Grid 0: Outer surface (nz+1) x (np+1)
+      const outerOffset = 0;
+      for (let iz = 0; iz <= nz; iz++) {
+        const zNorm = iz / nz;
+        const z = zMin + (zMax - zMin) * zNorm;
+        const rOut = outerRadiusAt(zNorm);
+        for (let ip = 0; ip <= np; ip++) {
+          const u = ip / np;
+          const phi = phiStart + (phiEnd - phiStart) * u;
+          positions.push(Math.cos(phi) * rOut, Math.sin(phi) * rOut, z);
+          uvs.push(u, zNorm);
+          meta.push({ zNorm, z, phi, kind: 'outer', baseR: rOut });
+        }
+      }
+
+      // Grid 1: Inner cavity surface + solid blind interior wall (nz+1) x (np+1)
+      const innerOffset = (nz + 1) * (np + 1);
+      for (let iz = 0; iz <= nz; iz++) {
+        const zNorm = iz / nz;
+        const clampedNorm = Math.min(0.88, zNorm);
+        const z = zNorm <= 0.88 ? (zMin + (zMax - zMin) * zNorm) : (zMin + (zMax - zMin) * 0.88);
+        const rIn = zNorm < 0.88 ? innerRadiusAt(clampedNorm) : (innerRadiusAt(0.879) * Math.max(0, 1.0 - (zNorm - 0.88) / 0.12));
+        for (let ip = 0; ip <= np; ip++) {
+          const u = ip / np;
+          const phi = phiStart + (phiEnd - phiStart) * u;
+          positions.push(Math.cos(phi) * rIn, Math.sin(phi) * rIn, z);
+          uvs.push(u, zNorm);
+          meta.push({ zNorm, z, phi, kind: zNorm >= 0.88 ? 'blindCap' : 'inner', baseR: rIn });
+        }
+      }
+
+      const stride = np + 1;
+      // Outer triangles
+      for (let iz = 0; iz < nz; iz++) {
+        for (let ip = 0; ip < np; ip++) {
+          const a = outerOffset + iz * stride + ip;
+          const b = a + 1;
+          const c = a + stride;
+          const d = c + 1;
+          indices.push(a, c, b, b, c, d);
+        }
+      }
+      // Inner triangles (reversed winding)
+      for (let iz = 0; iz < nz; iz++) {
+        for (let ip = 0; ip < np; ip++) {
+          const a = innerOffset + iz * stride + ip;
+          const b = a + 1;
+          const c = a + stride;
+          const d = c + 1;
+          indices.push(a, b, c, b, d, c);
+        }
+      }
+      // Stitch Cut Face A (ip = 0) between outer & inner so wall thickness + solid blind plug are 100% solid!
+      for (let iz = 0; iz < nz; iz++) {
+        const o0 = outerOffset + iz * stride;
+        const o1 = outerOffset + (iz + 1) * stride;
+        const i0 = innerOffset + iz * stride;
+        const i1 = innerOffset + (iz + 1) * stride;
+        indices.push(o0, i0, o1, o1, i0, i1);
+      }
+      // Stitch Cut Face B (ip = np)
+      for (let iz = 0; iz < nz; iz++) {
+        const o0 = outerOffset + iz * stride + np;
+        const o1 = outerOffset + (iz + 1) * stride + np;
+        const i0 = innerOffset + iz * stride + np;
+        const i1 = innerOffset + (iz + 1) * stride + np;
+        indices.push(o0, o1, i0, o1, i1, i0);
+      }
+      // Front annular lip at iz = 0
+      for (let ip = 0; ip < np; ip++) {
+        const o0 = outerOffset + ip;
+        const o1 = o0 + 1;
+        const i0 = innerOffset + ip;
+        const i1 = i0 + 1;
+        indices.push(o0, o1, i0, o1, i1, i0);
+      }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geom.setIndex(indices);
+      geom.computeVertexNormals();
+      return { geom, meta };
+    }
+
+    function buildPrinciple3DScene() {
+      if (prinRefs.built) return;
+      prinRefs.built = true;
+
+      // Dark technical reference grid deck below the magnified floating core
+      const stageBaseMat = new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 0.78, metalness: 0.18 });
+      const stagePlinth = new THREE.Mesh(new THREE.BoxGeometry(370, 6, 290), stageBaseMat);
+      stagePlinth.position.set(32, -88, 0);
+      principle3DGroup.add(stagePlinth);
+
+      // -----------------------------------------------------------------------
+      // A. 1.65x Magnified 180° Cutaway Coaxial Thermo-Pneumatic Core (X = -34, Y = 12)
+      // -----------------------------------------------------------------------
+      const coreGrp = new THREE.Group();
+      coreGrp.position.set(-34, 12, 0);
+      principle3DGroup.add(coreGrp);
+      prinRefs.coreGrp = coreGrp;
+
+      const halfStart = Math.PI * 0.42;
+      const halfLen = Math.PI * 1.02;
+
+      // 1. Outer Sealed Dry Vacuum Jacket (V_jacket, R = 68 mm)
+      const jacketMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, roughness: 0.10, metalness: 0.05,
+        transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false
+      });
+      prinRefs.jacketMat = jacketMat;
+      const jacketShell = new THREE.Mesh(
+        new THREE.CylinderGeometry(68, 68, 196, 40, 1, true, halfStart, halfLen),
+        jacketMat
+      );
+      jacketShell.rotation.x = Math.PI / 2;
+      jacketShell.position.z = -14;
+      coreGrp.add(jacketShell);
+
+      // Front & Rear Dry-Jacket End Bulkheads + Turcon Variseal Dynamic Lip Rings
+      const bulkheadMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.78, side: THREE.DoubleSide });
+      const varisealMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28, metalness: 0.45 });
+      for (const zEnd of [-110, 82]) {
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(68.5, 68.5, 7, 36, 1, false, halfStart, halfLen), bulkheadMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.z = zEnd;
+        coreGrp.add(ring);
+        const vSeal = new THREE.Mesh(new THREE.TorusGeometry(48.5, 2.6, 12, 36, halfLen), varisealMat);
+        vSeal.rotation.z = halfStart + Math.PI * 0.5;
+        vSeal.position.z = zEnd;
+        coreGrp.add(vSeal);
+      }
+
+      // 2. Layer 1: XD-H-PI-075 12V 15W (9.6 Ohm) Etched Serpentine Copper Heater Film (R = 48.2 mm)
+      const piFilmMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        map: piHeaterTex.baseTex,
+        emissive: new THREE.Color(0xff5500),
+        emissiveMap: piHeaterTex.emisTex,
+        emissiveIntensity: 1.45,
+        roughness: 0.32,
+        metalness: 0.62,
+        side: THREE.DoubleSide
+      });
+      prinRefs.piFilmMat = piFilmMat;
+      const piFilmMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(48.4, 48.4, 152, 40, 1, true, halfStart, halfLen),
+        piFilmMat
+      );
+      piFilmMesh.rotation.x = Math.PI / 2;
+      piFilmMesh.position.z = -20;
+      coreGrp.add(piFilmMesh);
+
+      // 3. Layer 2: Perforated 6061-T6 High-Conductivity Aluminum Spreader Barrel (R = 42.5..47.6 mm)
+      // Built as 7 machined CNC half-rings + axial bridges so 24 radial pressure-equalization ports are physically OPEN!
+      const aluMat = new THREE.MeshStandardMaterial({
+        color: 0xdbeafe, roughness: 0.24, metalness: 0.86, side: THREE.DoubleSide
+      });
+      prinRefs.aluMat = aluMat;
+      const ptfeInnerMat = new THREE.MeshStandardMaterial({
+        color: 0xb45309, roughness: 0.22, metalness: 0.38, side: THREE.DoubleSide
+      });
+
+      const ringZs = [-96, -70, -44, -18, 8, 34, 60];
+      for (const rz of ringZs) {
+        const bandOut = new THREE.Mesh(new THREE.CylinderGeometry(47.4, 47.4, 15.5, 36, 1, true, halfStart, halfLen), aluMat);
+        bandOut.rotation.x = Math.PI / 2;
+        bandOut.position.z = rz;
+        coreGrp.add(bandOut);
+        const bandIn = new THREE.Mesh(new THREE.CylinderGeometry(42.2, 42.2, 15.5, 36, 1, true, halfStart, halfLen), ptfeInnerMat);
+        bandIn.rotation.x = Math.PI / 2;
+        bandIn.position.z = rz;
+        coreGrp.add(bandIn);
+      }
+
+      // Bright machined cross-section cut faces of the 6061-T6 barrel wall (showing the 6 radial ports along the cut edge!)
+      const cutFaceMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.18, metalness: 0.90 });
+      const portRimMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.55, roughness: 0.3 });
+      for (const edgeAng of [halfStart + Math.PI * 0.5, halfStart + halfLen + Math.PI * 0.5]) {
+        const ux = Math.cos(edgeAng);
+        const uy = Math.sin(edgeAng);
+        for (const rz of ringZs) {
+          const seg = new THREE.Mesh(new THREE.BoxGeometry(5.4, 3.2, 15.5), cutFaceMat);
+          seg.position.set(ux * 44.8, uy * 44.8, rz);
+          seg.rotation.z = edgeAng;
+          coreGrp.add(seg);
+        }
+      }
+
+      // Radial Port Bezels + 12 Dynamic 3D Radial Delta-P Force Arrows passing right through the 6061 equalization holes!
+      const portZs = [-83, -57, -31, -5, 21, 47];
+      const portAngles = [halfStart + halfLen * 0.12, halfStart + halfLen * 0.50, halfStart + halfLen * 0.88];
+      for (let iz = 0; iz < portZs.length; iz++) {
+        for (let ia = 0; ia < portAngles.length; ia++) {
+          const ang = portAngles[ia] + Math.PI * 0.5;
+          const px = Math.cos(ang) * 45.0;
+          const py = Math.sin(ang) * 45.0;
+          const eyelet = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.85, 8, 18), portRimMat);
+          eyelet.position.set(px, py, portZs[iz]);
+          eyelet.lookAt(px * 2, py * 2, portZs[iz]);
+          coreGrp.add(eyelet);
+
+          if (ia === 0 || ia === 2) {
+            const arrGrp = new THREE.Group();
+            const arrMat = new THREE.MeshStandardMaterial({
+              color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 0.9, roughness: 0.2
+            });
+            const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 15, 10), arrMat);
+            shaft.position.y = -2.0;
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(3.2, 7.5, 12), arrMat);
+            cone.position.y = 8.5;
+            arrGrp.add(shaft, cone);
+            arrGrp.position.set(Math.cos(ang) * 49.0, Math.sin(ang) * 49.0, portZs[iz]);
+            coreGrp.add(arrGrp);
+            prinRefs.dpArrows.push({ grp: arrGrp, mat: arrMat, ang, z: portZs[iz], idx: iz });
+          }
+        }
+      }
+
+      // 4. Layer 3: 180° Cut-Open 8-Wave Blind-Ended Ecoflex 00-20 Flexible Chamber
+      const builtLiner = buildBlindWaveHalfShellGeometry();
+      prinRefs.linerGeom = builtLiner.geom;
+      prinRefs.linerBaseMeta = builtLiner.meta;
+      const linerMat = new THREE.MeshPhysicalMaterial({
+        color: 0xfda4af,
+        emissive: new THREE.Color(0x9f1239),
+        emissiveIntensity: 0.22,
+        roughness: 0.36,
+        metalness: 0.02,
+        clearcoat: 0.35,
+        side: THREE.DoubleSide
+      });
+      const linerMesh = new THREE.Mesh(builtLiner.geom, linerMat);
+      coreGrp.add(linerMesh);
+      prinRefs.linerMesh = linerMesh;
+
+      // Highlight ring around the Solid Blind End-Cap (Z = +64) to make wet/dry isolation 100% unmistakable!
+      const blindBadgeRing = new THREE.Mesh(
+        new THREE.CylinderGeometry(40.6, 40.6, 6, 32, 1, false, halfStart, halfLen),
+        new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.45, roughness: 0.3 })
+      );
+      blindBadgeRing.rotation.x = Math.PI / 2;
+      blindBadgeRing.position.z = 65;
+      coreGrp.add(blindBadgeRing);
+
+      // 10 Dynamic 3D Radial Inward Heat-Flux Arrows (q'' from PI Copper T1 -> 6061 Aluminum T2 -> Silicone Wall T3)
+      const heatZs = [-76, -46, -16, 14, 42];
+      for (let i = 0; i < heatZs.length; i++) {
+        for (const hAng of [halfStart + Math.PI * 0.5 + 0.16, halfStart + halfLen + Math.PI * 0.5 - 0.16]) {
+          const hGrp = new THREE.Group();
+          const hMat = new THREE.MeshStandardMaterial({
+            color: 0xfb923c, emissive: 0xf97316, emissiveIntensity: 1.15, roughness: 0.22
+          });
+          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 13, 10), hMat);
+          shaft.position.y = -2.0;
+          const head = new THREE.Mesh(new THREE.ConeGeometry(2.8, 6.5, 12), hMat);
+          head.position.y = 7.2;
+          hGrp.add(shaft, head);
+          coreGrp.add(hGrp);
+          prinRefs.heatArrows.push({ grp: hGrp, mat: hMat, ang: hAng, z: heatZs[i], phaseOff: i * 0.65 });
+        }
+      }
+
+      // 5. Rear SenRing H1235 Slip Ring (12mm Through-Bore) + Single Coaxial Ø4mm Air Tube + SMC KSH04-M5 + 0.22um PTFE Filter
+      const slipBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(28, 28, 26, 32, 1, false, halfStart, halfLen),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.72, side: THREE.DoubleSide })
+      );
+      slipBody.rotation.x = Math.PI / 2;
+      slipBody.position.z = 104;
+      coreGrp.add(slipBody);
+      for (let k = 0; k < 4; k++) {
+        const goldRing = new THREE.Mesh(
+          new THREE.TorusGeometry(19, 1.3, 10, 28, halfLen),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.92 })
+        );
+        goldRing.rotation.z = halfStart + Math.PI * 0.5;
+        goldRing.position.z = 95 + k * 6;
+        coreGrp.add(goldRing);
+      }
+      // Single Ø4mm Fluoropolymer Air Tube passing cleanly through the 12mm slip-ring center bore into V_jacket!
+      const coaxAirTubePath = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 56, 74),
+        new THREE.Vector3(0, 28, 80),
+        new THREE.Vector3(0, 0, 88),
+        new THREE.Vector3(0, 0, 128)
+      ]);
+      const coaxTubeMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, roughness: 0.15, transparent: true, opacity: 0.62
+      });
+      coreGrp.add(new THREE.Mesh(new THREE.TubeGeometry(coaxAirTubePath, 28, 3.4, 12, false), coaxTubeMat));
+
+      // SMC KSH04-M5 Brass/Nickel Rotary Fitting + 0.22um Hydrophobic PTFE Disc Filter at Z = +130
+      const kshFitting = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.5, 8.5, 14, 20),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.90 })
+      );
+      kshFitting.rotation.x = Math.PI / 2;
+      kshFitting.position.z = 131;
+      coreGrp.add(kshFitting);
+
+      const ptfeFilter = new THREE.Mesh(
+        new THREE.CylinderGeometry(14, 14, 7, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.25, transparent: true, opacity: 0.85 })
+      );
+      ptfeFilter.rotation.x = Math.PI / 2;
+      ptfeFilter.position.z = 143;
+      coreGrp.add(ptfeFilter);
+
+      // -----------------------------------------------------------------------
+      // B. Transparent 3D Push-Pull Pneumatic Pump & Valve Manifold (X = +106, Y = +48, Z = +10)
+      // -----------------------------------------------------------------------
+      const pneuGrp = new THREE.Group();
+      pneuGrp.position.set(106, 48, 10);
+      principle3DGroup.add(pneuGrp);
+      prinRefs.pneuGrp = pneuGrp;
+
+      // Clear Acrylic Manifold Block
+      const manifoldBox = new THREE.Mesh(
+        new THREE.BoxGeometry(112, 42, 74),
+        new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, roughness: 0.12, transparent: true, opacity: 0.22, depthWrite: false })
+      );
+      pneuGrp.add(manifoldBox);
+
+      // 1. Kamoer KVP04 Diaphragm Vacuum Pump (Cut-Open Cylinder + Moving Piston & Flexing Diaphragm!)
+      const pumpMotor = new THREE.Mesh(
+        new THREE.CylinderGeometry(15, 15, 28, 24),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.78 })
+      );
+      pumpMotor.position.set(-32, -2, -16);
+      pneuGrp.add(pumpMotor);
+
+      const pumpChamber = new THREE.Mesh(
+        new THREE.CylinderGeometry(15, 15, 18, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.12, transparent: true, opacity: 0.34 })
+      );
+      pumpChamber.position.set(-32, 21, -16);
+      pneuGrp.add(pumpChamber);
+
+      const pumpPiston = new THREE.Mesh(
+        new THREE.CylinderGeometry(10.5, 10.5, 8, 20),
+        new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xc2410c, emissiveIntensity: 0.4, roughness: 0.3, metalness: 0.5 })
+      );
+      pumpPiston.position.set(-32, 18, -16);
+      pneuGrp.add(pumpPiston);
+      prinRefs.pumpPiston = pumpPiston;
+
+      const pumpDiaphragm = new THREE.Mesh(
+        new THREE.CylinderGeometry(13.8, 13.8, 2.5, 20),
+        new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.5, roughness: 0.4 })
+      );
+      pumpDiaphragm.position.set(-32, 24, -16);
+      pneuGrp.add(pumpDiaphragm);
+      prinRefs.pumpDiaphragm = pumpDiaphragm;
+
+      // 2. 0520D N.C. (Normally Closed) Pulse Solenoid Valve
+      const valveShellMat = new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, roughness: 0.2, transparent: true, opacity: 0.36 });
+      const ncBody = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 28, 20), valveShellMat);
+      ncBody.position.set(2, 4, -14);
+      pneuGrp.add(ncBody);
+      const ncLedMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 1.0 });
+      prinRefs.ncLedMat = ncLedMat;
+      const ncPlunger = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 14, 16), ncLedMat);
+      ncPlunger.position.set(2, 6, -14);
+      pneuGrp.add(ncPlunger);
+      prinRefs.ncPlunger = ncPlunger;
+
+      // 3. 0520D N.O. (Normally Open) 15ms Fail-Safe Vent Solenoid Valve + Atmosphere Chimney
+      const noBody = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 28, 20), valveShellMat);
+      noBody.position.set(34, 4, -14);
+      pneuGrp.add(noBody);
+      const noLedMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.7 });
+      prinRefs.noLedMat = noLedMat;
+      const noPlunger = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 14, 16), noLedMat);
+      noPlunger.position.set(34, 2, -14);
+      pneuGrp.add(noPlunger);
+      prinRefs.noPlunger = noPlunger;
+      const ventChimney = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.2, 5.2, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.6 })
+      );
+      ventChimney.position.set(34, 25, -14);
+      pneuGrp.add(ventChimney);
+
+      // 4. -28.0 kPa Mechanical Spring Relief Poppet + XGZP6847D040KPGPN I2C Sensor PCB
+      const reliefPoppet = new THREE.Mesh(
+        new THREE.ConeGeometry(6, 11, 16),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.75 })
+      );
+      reliefPoppet.position.set(18, 6, 18);
+      pneuGrp.add(reliefPoppet);
+      prinRefs.reliefPoppet = reliefPoppet;
+
+      const xgzpPcb = new THREE.Mesh(
+        new THREE.BoxGeometry(24, 4, 18),
+        new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.4, metalness: 0.3 })
+      );
+      xgzpPcb.position.set(-18, -8, 18);
+      const xgzpChip = new THREE.Mesh(
+        new THREE.BoxGeometry(9, 4.5, 9),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.4 })
+      );
+      xgzpChip.position.set(-18, -4.5, 18);
+      pneuGrp.add(xgzpPcb, xgzpChip);
+
+      // Main Pneumatic Supply Hose connecting Core 0.22um Filter (-34, 12, 145) -> Manifold (+106, 48, 10)
+      const mainAirCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-34, 66, 70),
+        new THREE.Vector3(-34, 12, 92),
+        new THREE.Vector3(-34, 12, 144),
+        new THREE.Vector3(24, 28, 126),
+        new THREE.Vector3(82, 46, 56),
+        new THREE.Vector3(108, 52, -4)
+      ]);
+      const ventAirCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(108, 52, -4),
+        new THREE.Vector3(140, 54, -4),
+        new THREE.Vector3(140, 82, -4)
+      ]);
+      principle3DGroup.add(new THREE.Mesh(new THREE.TubeGeometry(mainAirCurve, 44, 3.2, 12, false), coaxTubeMat));
+      principle3DGroup.add(new THREE.Mesh(new THREE.TubeGeometry(ventAirCurve, 16, 3.0, 12, false), coaxTubeMat));
+      prinRefs.airPaths = [mainAirCurve, ventAirCurve];
+
+      const airBeadGeo = new THREE.SphereGeometry(2.6, 10, 10);
+      for (let i = 0; i < 24; i++) {
+        const bMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 1.25 });
+        const bead = new THREE.Mesh(airBeadGeo, bMat);
+        principle3DGroup.add(bead);
+        prinRefs.airBeads.push({ mesh: bead, mat: bMat, u: i / 24 });
+      }
+
+      // -----------------------------------------------------------------------
+      // C. 3.5x Magnified Cut-Open KSD9700 (45°C) Bimetallic Snap Switch & PWM Heater Loop (X = +102, Y = -46, Z = -8)
+      // -----------------------------------------------------------------------
+      const thermGrp = new THREE.Group();
+      thermGrp.position.set(102, -46, -8);
+      principle3DGroup.add(thermGrp);
+      prinRefs.thermGrp = thermGrp;
+
+      // 1. CNC R28 Concave Aluminum Thermal Saddle + Cut-Open KSD9700 Housing
+      const saddleMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(66, 12, 42),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.88 })
+      );
+      saddleMesh.position.set(0, -16, 0);
+      thermGrp.add(saddleMesh);
+
+      const ksdShell = new THREE.Mesh(
+        new THREE.BoxGeometry(62, 26, 36),
+        new THREE.MeshPhysicalMaterial({ color: 0xfef3c7, roughness: 0.15, transparent: true, opacity: 0.24, depthWrite: false })
+      );
+      ksdShell.position.set(0, 3, 0);
+      thermGrp.add(ksdShell);
+
+      // Left Anchor Post + Fixed Right Silver Contact Post inside KSD9700
+      const brassPostMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.90 });
+      const silverContactMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x38bdf8, emissiveIntensity: 0.25, roughness: 0.15, metalness: 0.95 });
+      const leftAnchor = new THREE.Mesh(new THREE.BoxGeometry(7, 16, 12), brassPostMat);
+      leftAnchor.position.set(-22, -2, 0);
+      const rightFixedPost = new THREE.Mesh(new THREE.BoxGeometry(7, 10, 12), brassPostMat);
+      rightFixedPost.position.set(20, -5, 0);
+      const fixedSilverPad = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 3.0, 16), silverContactMat);
+      fixedSilverPad.position.set(20, 1.2, 0);
+      thermGrp.add(leftAnchor, rightFixedPost, fixedSilverPad);
+
+      // Movable Brass/Invar Bimetallic Snap Strip pivoted at (-20, +3, 0)!
+      const bimetalStripGrp = new THREE.Group();
+      bimetalStripGrp.position.set(-20, 3.2, 0);
+      thermGrp.add(bimetalStripGrp);
+      prinRefs.bimetalStripGrp = bimetalStripGrp;
+
+      // Top Invar layer (low expansion) + Bottom Brass layer (high expansion -> bends UP when T > 45°C!)
+      const invarBlade = new THREE.Mesh(
+        new THREE.BoxGeometry(42, 1.8, 11),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.9 })
+      );
+      invarBlade.position.set(20, 1.0, 0);
+      const brassBlade = new THREE.Mesh(
+        new THREE.BoxGeometry(42, 1.8, 11),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.35, roughness: 0.25, metalness: 0.9 })
+      );
+      brassBlade.position.set(20, -0.8, 0);
+      const movableSilverTip = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 2.8, 16), silverContactMat);
+      movableSilverTip.position.set(40, -2.2, 0);
+      bimetalStripGrp.add(invarBlade, brassBlade, movableSilverTip);
+      prinRefs.bimetalTipMesh = movableSilverTip;
+
+      // Red "OPEN CIRCUIT >45°C" Cutoff Indicator Ring right at the contact gap
+      const cutoffSparkMat = new THREE.MeshStandardMaterial({
+        color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 1.4, transparent: true, opacity: 0.0
+      });
+      prinRefs.cutoffSparkMat = cutoffSparkMat;
+      const cutoffRing = new THREE.Mesh(new THREE.TorusGeometry(8.5, 1.4, 10, 24), cutoffSparkMat);
+      cutoffRing.position.set(20, 5, 0);
+      thermGrp.add(cutoffRing);
+
+      // 2. AOD424 200Hz PWM MOSFET Driver Mini-Board + Bourns SD55ABB (55°C) Series Thermal Fuse
+      const pwmPcb = new THREE.Mesh(
+        new THREE.BoxGeometry(42, 5, 28),
+        new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.4, metalness: 0.3 })
+      );
+      pwmPcb.position.set(-54, -14, 0);
+      const mosfetIc = new THREE.Mesh(
+        new THREE.BoxGeometry(14, 5, 14),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.5 })
+      );
+      mosfetIc.position.set(-54, -9.5, 0);
+      const pwmLedMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xf97316, emissiveIntensity: 1.2 });
+      prinRefs.pwmLedMat = pwmLedMat;
+      const pwmLed = new THREE.Mesh(new THREE.SphereGeometry(2.8, 12, 12), pwmLedMat);
+      pwmLed.position.set(-42, -9, 8);
+      thermGrp.add(pwmPcb, mosfetIc, pwmLed);
+
+      // Bourns SD55ABB (55°C) Axial Ceramic Thermal Fuse
+      const tcoBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(5.2, 5.2, 22, 18),
+        new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.3, metalness: 0.25 })
+      );
+      tcoBody.rotation.z = Math.PI / 2;
+      tcoBody.position.set(52, 2, 0);
+      thermGrp.add(tcoBody);
+
+      // Series 12V Heater Power Bus Cable (AOD424 PWM -> KSD9700 -> SD55ABB -> SenRing Slip Ring -> 9.6 Ohm PI Copper Foil)
+      const elecCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(48, -56, -8),
+        new THREE.Vector3(80, -44, -8),
+        new THREE.Vector3(122, -44, -8),
+        new THREE.Vector3(154, -44, -8),
+        new THREE.Vector3(92, -18, 72),
+        new THREE.Vector3(-24, -12, 98),
+        new THREE.Vector3(-34, -36, 20),
+        new THREE.Vector3(-34, -36, -68)
+      ]);
+      prinRefs.elecPath = elecCurve;
+      const wireJacketMat = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, roughness: 0.25, transparent: true, opacity: 0.42 });
+      principle3DGroup.add(new THREE.Mesh(new THREE.TubeGeometry(elecCurve, 48, 2.1, 10, false), wireJacketMat));
+
+      const elecBeadGeo = new THREE.SphereGeometry(2.3, 10, 10);
+      for (let i = 0; i < 20; i++) {
+        const eMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf97316, emissiveIntensity: 1.4 });
+        const eb = new THREE.Mesh(elecBeadGeo, eMat);
+        principle3DGroup.add(eb);
+        prinRefs.elecBeads.push({ mesh: eb, mat: eMat, u: i / 20 });
+      }
+    }
+
+    function applyPrinciple3DVisibility() {
+      if (!state.principle3DMode) {
+        principle3DGroup.visible = false;
+        return;
+      }
+      buildPrinciple3DScene();
+      principle3DGroup.visible = true;
+      pendulumPivot.visible = false;
+      mvpBench3DGroup.visible = false;
+      knollingTrayGroup.visible = false;
+
+      const showSuction = state.principleFocus !== 'heating';
+      const showHeating = state.principleFocus !== 'suction';
+      if (prinRefs.pneuGrp) prinRefs.pneuGrp.visible = showSuction;
+      if (prinRefs.thermGrp) prinRefs.thermGrp.visible = showHeating;
+      prinRefs.dpArrows.forEach(a => { a.grp.visible = showSuction; });
+      prinRefs.airBeads.forEach(b => { b.mesh.visible = showSuction; });
+      prinRefs.heatArrows.forEach(a => { a.grp.visible = showHeating; });
+      prinRefs.elecBeads.forEach(b => { b.mesh.visible = showHeating; });
+    }
+
+    function updatePrinciple3D(nowSec) {
+      if (!prinRefs.built && (state.principle3DMode || !document.getElementById('tab-principle').classList.contains('hidden'))) {
+        buildPrinciple3DScene();
+      }
+      const paneOpen = !document.getElementById('tab-principle').classList.contains('hidden');
+      if (!state.principle3DMode && !paneOpen) return;
+
+      // Determine active physical quantities for each interactive phase (auto vs step-frozen!)
+      let pJacket = -16.0;
+      let squeeze = 0.0; // -1 = expanded outward toward perforated barrel (-24kPa evac), +1 = centripetal peristaltic squeeze
+      let pumpOn = true;
+      let ncOpen = true;
+      let noOpen = false;
+      let bimetalOpen = Boolean(state.faultOverheat);
+      let t3 = Math.max(25.0, state.tempActualC);
+      let t2 = Math.max(t3 + 1.2, state.tempHeaterC);
+      let t1 = t2 + 2.4;
+      let pwmDuty = 0.54;
+
+      if (state.principlePhase === 'auto') {
+        const cyc = nowSec * 2.3;
+        const wave = Math.sin(cyc);
+        if (state.emergencyVentActive) {
+          pJacket = 0.0;
+          squeeze = 0.0;
+          pumpOn = false;
+          ncOpen = false;
+          noOpen = true;
+        } else {
+          // Coupled peristaltic cycle: evacuate (-24.5 kPa) -> pulse recharge (-7.5 kPa) driving 8-wave radial motion
+          pJacket = -16.0 + 8.5 * wave;
+          squeeze = wave; // negative -> expand bore outward; positive -> pulse squeeze inward
+          pumpOn = wave < 0.35;
+          ncOpen = Math.sin(cyc * 2.0) > -0.2;
+          noOpen = false;
+        }
+        if (t3 < 35.5 && !bimetalOpen) {
+          t3 = 38.6 + 0.35 * Math.sin(nowSec * 1.1);
+          t2 = 40.3 + 0.40 * Math.sin(nowSec * 1.1);
+          t1 = 42.8 + 0.65 * Math.sin(nowSec * 2.2);
+        }
+        pwmDuty = bimetalOpen ? 0.0 : (0.48 + 0.14 * Math.sin(nowSec * 3.0));
+      } else if (state.principlePhase === 'evac') {
+        pJacket = -24.2;
+        squeeze = -0.95; // Wave walls pulled radially outward toward perforated 6061 tube -> internal cavity expands!
+        pumpOn = true;
+        ncOpen = true;
+        noOpen = false;
+        bimetalOpen = false;
+        t1 = 42.5; t2 = 40.1; t3 = 38.5; pwmDuty = 0.52;
+      } else if (state.principlePhase === 'squeeze') {
+        pJacket = -4.2;
+        squeeze = 0.96; // Cross-wall pulse Delta-P drives 8 wave ribs centripetally inward!
+        pumpOn = false;
+        ncOpen = true;
+        noOpen = false;
+        bimetalOpen = false;
+        t1 = 42.8; t2 = 40.3; t3 = 38.7; pwmDuty = 0.55;
+      } else if (state.principlePhase === 'vent') {
+        pJacket = 0.0;
+        squeeze = 0.0;
+        pumpOn = false;
+        ncOpen = false;
+        noOpen = true; // N.O. spring-return valve wide open in 15 ms!
+        bimetalOpen = false;
+        t1 = 39.6; t2 = 38.9; t3 = 38.2; pwmDuty = 0.30;
+      } else if (state.principlePhase === 'cutoff') {
+        pJacket = -15.5;
+        squeeze = 0.35 * Math.sin(nowSec * 2.0);
+        pumpOn = true;
+        ncOpen = true;
+        noOpen = false;
+        bimetalOpen = true; // >45°C KSD9700 bimetallic snap disc physically open!
+        t1 = 46.8; t2 = 45.6; t3 = 42.1; pwmDuty = 0.0;
+      }
+
+      prinRefs.livePjacketKpa = pJacket;
+      prinRefs.liveWaveSqueeze = squeeze;
+      prinRefs.livePumpOn = pumpOn;
+      prinRefs.liveNcOpen = ncOpen;
+      prinRefs.liveNoOpen = noOpen;
+      prinRefs.liveBimetalOpen = bimetalOpen;
+      prinRefs.liveT1C = t1;
+      prinRefs.liveT2C = t2;
+      prinRefs.liveT3C = t3;
+      prinRefs.livePwmDuty = pwmDuty;
+
+      const miniEl = document.getElementById('prinTelemetryMini');
+      if (miniEl) {
+        miniEl.textContent = `${pJacket.toFixed(1)}kPa · T3=${t3.toFixed(1)}°C${bimetalOpen ? ' [45°C跳断]' : ''}`;
+      }
+
+      if (state.principle3DMode && prinRefs.built) {
+        // 1. Deform 180° 8-Wave Blind-Ended Ecoflex Chamber in real time!
+        const posAttr = prinRefs.linerGeom.attributes.position;
+        const arr = posAttr.array;
+        const meta = prinRefs.linerBaseMeta;
+        const travelPhase = nowSec * 4.2;
+        for (let i = 0; i < meta.length; i++) {
+          const m = meta[i];
+          let r = m.baseR;
+          if (m.kind === 'inner' && m.zNorm >= 0.06 && m.zNorm < 0.88) {
+            const axialEnv = Math.sin(((m.zNorm - 0.06) / 0.82) * Math.PI);
+            const peristalticWave = 0.65 + 0.35 * Math.sin(m.zNorm * Math.PI * 2 * 3.0 - travelPhase);
+            // squeeze < 0 (evac -24kPa): inner radius expands outward (+5.6 mm); squeeze > 0: squeezes centripetally inward (-7.8 mm)!
+            const dr = squeeze < 0
+              ? (-squeeze * 5.6 * axialEnv)
+              : (-squeeze * 7.8 * axialEnv * peristalticWave);
+            r = Math.max(5.5, Math.min(39.0, m.baseR + dr));
+          } else if (m.kind === 'outer' && m.zNorm >= 0.06 && m.zNorm < 0.88) {
+            const axialEnv = Math.sin(((m.zNorm - 0.06) / 0.82) * Math.PI);
+            const drOut = squeeze < 0 ? (-squeeze * 2.1 * axialEnv) : (-squeeze * 3.2 * axialEnv);
+            r = m.baseR + drOut;
+          }
+          arr[i * 3] = Math.cos(m.phi) * r;
+          arr[i * 3 + 1] = Math.sin(m.phi) * r;
+        }
+        posAttr.needsUpdate = true;
+        prinRefs.linerGeom.computeVertexNormals();
+
+        // 2. Animate 12 Radial Delta-P Arrows through the 6061 Aluminum Equalization Ports
+        const showSuc = state.principleFocus !== 'heating';
+        for (const a of prinRefs.dpArrows) {
+          a.grp.visible = showSuc;
+          if (!showSuc) continue;
+          const pulse = 0.88 + 0.20 * Math.sin(nowSec * 7.0 + a.idx);
+          if (noOpen) {
+            // Rapid atmospheric equalization inward
+            a.mat.color.setHex(0x34d399);
+            a.mat.emissive.setHex(0x10b981);
+            a.grp.rotation.z = a.ang + Math.PI * 0.5; // point radially inward
+            const rad = 52.0 - ((nowSec * 24 + a.idx * 3) % 8);
+            a.grp.position.set(Math.cos(a.ang) * rad, Math.sin(a.ang) * rad, a.z);
+            a.grp.scale.setScalar(0.95);
+          } else if (squeeze < -0.05) {
+            // Evacuation (-24 kPa): arrows pull radially OUTWARD from wave wall through ports into V_jacket!
+            a.mat.color.setHex(0x22d3ee);
+            a.mat.emissive.setHex(0x06b6d4);
+            a.grp.rotation.z = a.ang - Math.PI * 0.5; // point radially outward
+            const rad = 44.0 + ((-squeeze) * 7.0 * pulse);
+            a.grp.position.set(Math.cos(a.ang) * rad, Math.sin(a.ang) * rad, a.z);
+            a.grp.scale.setScalar(0.85 + 0.35 * Math.abs(squeeze));
+          } else {
+            // Peristaltic Squeeze: cross-wall Delta-P pushes radially INWARD through ports onto 8 wave ribs!
+            a.mat.color.setHex(0x2dd4bf);
+            a.mat.emissive.setHex(0x14b8a6);
+            a.grp.rotation.z = a.ang + Math.PI * 0.5; // point radially inward
+            const rad = 52.0 - (Math.max(0.2, squeeze) * 7.5 * pulse);
+            a.grp.position.set(Math.cos(a.ang) * rad, Math.sin(a.ang) * rad, a.z);
+            a.grp.scale.setScalar(0.85 + 0.35 * Math.max(0.25, squeeze));
+          }
+        }
+
+        // 3. Animate KVP04 Pump Piston, N.C. / N.O. Valve Plungers & 24 Air-Packet Spheres
+        if (prinRefs.pumpPiston && prinRefs.pumpDiaphragm) {
+          const stroke = pumpOn ? Math.sin(nowSec * 26.0) * 3.2 : 0;
+          prinRefs.pumpPiston.position.y = 18.0 + stroke;
+          prinRefs.pumpDiaphragm.scale.y = 1.0 + (pumpOn ? Math.sin(nowSec * 26.0) * 0.38 : 0);
+        }
+        if (prinRefs.ncPlunger) {
+          prinRefs.ncPlunger.position.y = ncOpen ? 9.0 : 2.5;
+          prinRefs.ncLedMat.color.setHex(ncOpen ? 0x10b981 : 0x64748b);
+          prinRefs.ncLedMat.emissive.setHex(ncOpen ? 0x10b981 : 0x1e293b);
+        }
+        if (prinRefs.noPlunger) {
+          prinRefs.noPlunger.position.y = noOpen ? 10.5 : 2.0;
+          prinRefs.noLedMat.color.setHex(noOpen ? 0x34d399 : 0xf59e0b);
+          prinRefs.noLedMat.emissive.setHex(noOpen ? 0x10b981 : 0xb45309);
+        }
+
+        const airDir = (noOpen || squeeze > 0.25) ? -1.0 : 1.0; // +1 = evacuate out to pump; -1 = recharge/vent back into jacket
+        const airSpeed = noOpen ? 0.85 : (pumpOn ? 0.42 : 0.26);
+        for (let i = 0; i < prinRefs.airBeads.length; i++) {
+          const b = prinRefs.airBeads[i];
+          if (!showSuc) { b.mesh.visible = false; continue; }
+          b.mesh.visible = true;
+          b.u = (b.u + airDir * airSpeed * 0.014 + 10.0) % 1.0;
+          const useVentBranch = noOpen && (i % 3 === 0);
+          const curve = useVentBranch ? prinRefs.airPaths[1] : prinRefs.airPaths[0];
+          curve.getPointAt(b.u, b.mesh.position);
+          b.mat.color.setHex(noOpen ? 0x34d399 : 0x22d3ee);
+          b.mat.emissive.setHex(noOpen ? 0x10b981 : 0x06b6d4);
+        }
+
+        // 4. Animate Layer 1->2->3 Joule Heating Glow, Inward Heat-Flux Arrows & Cut-Open KSD9700 Bimetallic Snap Strip!
+        const showHeat = state.principleFocus !== 'suction';
+        if (prinRefs.piFilmMat) {
+          prinRefs.piFilmMat.emissiveIntensity = bimetalOpen ? 0.06 : (0.55 + pwmDuty * 1.85);
+        }
+        if (prinRefs.pwmLedMat) {
+          prinRefs.pwmLedMat.emissiveIntensity = bimetalOpen ? 0.05 : (0.4 + pwmDuty * 1.6);
+        }
+        if (prinRefs.bimetalStripGrp) {
+          // Physical bimetallic snap angle: 0 rad (firmly closed on silver pad) vs +0.34 rad (snapped wide open >45°C!)
+          const targetBend = bimetalOpen ? 0.34 : 0.0;
+          prinRefs.bimetalStripGrp.rotation.z += (targetBend - prinRefs.bimetalStripGrp.rotation.z) * 0.22;
+        }
+        if (prinRefs.cutoffSparkMat) {
+          prinRefs.cutoffSparkMat.opacity = bimetalOpen ? (0.65 + 0.35 * Math.sin(nowSec * 12.0)) : 0.0;
+        }
+
+        for (const hArr of prinRefs.heatArrows) {
+          hArr.grp.visible = showHeat && !bimetalOpen;
+          if (!hArr.grp.visible) continue;
+          const travel = ((nowSec * 1.6 + hArr.phaseOff) % 1.0);
+          const rad = 52.0 - travel * 16.5; // Travels inward: PI Copper (48.4) -> 6061 Aluminum (45) -> Silicone Wall (35.5)
+          hArr.grp.position.set(Math.cos(hArr.ang) * rad, Math.sin(hArr.ang) * rad, hArr.z);
+          hArr.grp.rotation.z = hArr.ang + Math.PI * 0.5;
+          hArr.grp.scale.setScalar(0.75 + 0.35 * Math.sin(travel * Math.PI));
+        }
+
+        for (const eb of prinRefs.elecBeads) {
+          eb.mesh.visible = showHeat && !bimetalOpen && pwmDuty > 0.05;
+          if (!eb.mesh.visible) continue;
+          eb.u = (eb.u + (0.22 + pwmDuty * 0.45) * 0.015) % 1.0;
+          prinRefs.elecPath.getPointAt(eb.u, eb.mesh.position);
+        }
+      }
+
+      // Throttle 2D Vector Principle Schematic redraw to ~24 FPS so CPU usage stays feather-light
+      if (paneOpen && (nowSec - prinRefs.lastDiagDrawSec > 0.042)) {
+        prinRefs.lastDiagDrawSec = nowSec;
+        drawPrinciple2DSchematic(nowSec);
+      }
+    }
+
+    function drawPrinciple2DSchematic(nowSec) {
+      const c = document.getElementById('principleDiagramCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width;
+      const H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Background
+      ctx.fillStyle = '#040812';
+      ctx.fillRect(0, 0, W, H);
+
+      const sq = prinRefs.liveWaveSqueeze;
+      const pKpa = prinRefs.livePjacketKpa;
+      const noOpen = prinRefs.liveNoOpen;
+      const ncOpen = prinRefs.liveNcOpen;
+      const pumpOn = prinRefs.livePumpOn;
+      const biOpen = prinRefs.liveBimetalOpen;
+      const t1 = prinRefs.liveT1C;
+      const t2 = prinRefs.liveT2C;
+      const t3 = prinRefs.liveT3C;
+
+      // -----------------------------------------------------------------------
+      // TOP PANEL (y: 6..154): Pneumatic Cross-Wall Differential-Pressure Peristaltic Loop
+      // -----------------------------------------------------------------------
+      ctx.strokeStyle = 'rgba(34,211,238,0.28)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(6, 6, W - 12, 146);
+      ctx.fillStyle = '#67e8f9';
+      ctx.font = 'bold 11px Inter, system-ui, sans-serif';
+      ctx.fillText('① 气动跨壁压差蠕动截面 (盲端干湿物理隔离 + 24均压孔)', 14, 22);
+      ctx.fillStyle = noOpen ? '#34d399' : '#22d3ee';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillText(`P_jacket = ${pKpa.toFixed(1)} kPa`, W - 148, 22);
+
+      // Coaxial Half-Section Box (Left x: 20..268, y: 34..136, center axis y = 85)
+      const cx0 = 24, cx1 = 248, cyMid = 86;
+      // Outer Dry Jacket V_jacket
+      ctx.fillStyle = 'rgba(14, 116, 144, 0.20)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(cx0, cyMid - 46, cx1 - cx0, 92);
+      ctx.strokeRect(cx0, cyMid - 46, cx1 - cx0, 92);
+
+      // Layer 1 (PI Copper Foil) + Layer 2 (Perforated 6061 Aluminum Tube with visible Radial Equalization Holes!)
+      const glowAlpha = biOpen ? 0.15 : (0.45 + prinRefs.livePwmDuty * 0.5);
+      for (const sgn of [-1, 1]) {
+        const yAlu = sgn < 0 ? (cyMid - 31) : (cyMid + 25);
+        const yPi = sgn < 0 ? (cyMid - 34) : (cyMid + 31);
+        ctx.fillStyle = `rgba(249, 115, 22, ${glowAlpha.toFixed(2)})`;
+        ctx.fillRect(cx0 + 10, yPi, cx1 - cx0 - 22, 3);
+        // Segmented 6061-T6 bar leaving 6 open radial pressure-equalization ports!
+        ctx.fillStyle = '#cbd5e1';
+        for (let seg = 0; seg < 7; seg++) {
+          const sx = cx0 + 10 + seg * 30;
+          ctx.fillRect(sx, yAlu, 22, 6);
+        }
+      }
+
+      // Layer 3: Blind-Ended 8-Wave Ecoflex Chamber (Open left mouth at cx0, SOLID BLIND SEAL at cx1 - 14!)
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.34)';
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      // Top inner wave profile
+      ctx.moveTo(cx0, cyMid - 17);
+      for (let i = 0; i <= 48; i++) {
+        const u = i / 48;
+        const x = cx0 + u * (cx1 - cx0 - 18);
+        const env = Math.sin(u * Math.PI);
+        const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2 * 6 - nowSec * 4.0);
+        const baseOff = 18.0 - 5.0 * wave;
+        const dynOff = sq < 0 ? (-sq * 5.2 * env) : (-sq * 6.8 * env * (0.6 + 0.4 * wave));
+        const y = cyMid - Math.max(4.5, Math.min(23.5, baseOff + dynOff));
+        ctx.lineTo(x, y);
+      }
+      // Solid Blind End-Cap at right (100% wet/dry seal!)
+      ctx.lineTo(cx1 - 12, cyMid - 18);
+      ctx.lineTo(cx1 - 12, cyMid + 18);
+      // Bottom inner wave profile back to mouth
+      for (let i = 48; i >= 0; i--) {
+        const u = i / 48;
+        const x = cx0 + u * (cx1 - cx0 - 18);
+        const env = Math.sin(u * Math.PI);
+        const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2 * 6 - nowSec * 4.0);
+        const baseOff = 18.0 - 5.0 * wave;
+        const dynOff = sq < 0 ? (-sq * 5.2 * env) : (-sq * 6.8 * env * (0.6 + 0.4 * wave));
+        const y = cyMid + Math.max(4.5, Math.min(23.5, baseOff + dynOff));
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Highlight label on Solid Blind End
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillRect(cx1 - 15, cyMid - 23, 6, 46);
+      ctx.fillStyle = '#fecdd3';
+      ctx.font = 'bold 9px Inter, sans-serif';
+      ctx.fillText('盲封端', cx1 - 38, cyMid + 3);
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillText('干式负压外夹层 V_jacket', cx0 + 14, cyMid - 36);
+
+      // Radial Delta-P Arrows through the 6 open aluminum equalization ports
+      ctx.strokeStyle = noOpen ? '#34d399' : (sq < 0 ? '#22d3ee' : '#2dd4bf');
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.lineWidth = 1.6;
+      for (let p = 0; p < 6; p++) {
+        const px = cx0 + 35 + p * 30;
+        const outward = !noOpen && sq < -0.05;
+        // Top port arrow
+        const yStart = outward ? (cyMid - 22) : (cyMid - 40);
+        const yEnd = outward ? (cyMid - 40) : (cyMid - 20);
+        ctx.beginPath(); ctx.moveTo(px, yStart); ctx.lineTo(px, yEnd); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(px, yEnd);
+        ctx.lineTo(px - 3, yEnd + (outward ? 4 : -4));
+        ctx.lineTo(px + 3, yEnd + (outward ? 4 : -4));
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Rear Rotary Union + PTFE Filter + Manifold Nodes (Right side x: 256..506)
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(cx1, cyMid - 36);
+      ctx.lineTo(286, cyMid - 36);
+      ctx.lineTo(286, 62);
+      ctx.lineTo(445, 62);
+      ctx.stroke();
+
+      // Animated Air Dots along pneumatic line
+      ctx.fillStyle = noOpen ? '#34d399' : '#22d3ee';
+      for (let d = 0; d < 6; d++) {
+        const dir = noOpen ? -1 : 1;
+        const u = ((d / 6) + dir * nowSec * 0.7 + 10) % 1.0;
+        const ax = 286 + u * 155;
+        ctx.beginPath(); ctx.arc(ax, 62, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const drawNodeBox = (x, y, w, h, title, sub, borderCol, bgCol) => {
+        ctx.fillStyle = bgCol;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.4;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 9.5px "JetBrains Mono", Inter, sans-serif';
+        ctx.fillText(title, x + 5, y + 13);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '9px Inter, sans-serif';
+        ctx.fillText(sub, x + 5, y + 25);
+      };
+
+      drawNodeBox(262, 76, 68, 32, 'KSH04+滤芯', '0.22μm阻水', '#38bdf8', 'rgba(15,23,42,0.92)');
+      drawNodeBox(338, 44, 68, 32, '0520D N.C.', ncOpen ? '脉冲阀: 导通' : '脉冲阀: 关断', ncOpen ? '#10b981' : '#64748b', 'rgba(6,78,59,0.35)');
+      drawNodeBox(416, 44, 88, 32, 'KVP04 隔膜泵', pumpOn ? '12V 抽真空中' : '闭环保压待机', pumpOn ? '#22d3ee' : '#475569', 'rgba(8,51,68,0.55)');
+      drawNodeBox(338, 106, 84, 34, '0520D N.O.阀', noOpen ? '断电15ms直通大气!' : '带电吸合闭锁', noOpen ? '#34d399' : '#f59e0b', noOpen ? 'rgba(6,95,70,0.65)' : 'rgba(69,26,3,0.45)');
+      drawNodeBox(430, 106, 74, 34, '-28kPa限压', '弹簧阀+0x6D', '#fbbf24', 'rgba(30,41,59,0.85)');
+
+      // Branch down to N.O. Valve & -28kPa Relief
+      ctx.strokeStyle = noOpen ? '#34d399' : '#64748b';
+      ctx.beginPath(); ctx.moveTo(380, 76); ctx.lineTo(380, 106); ctx.stroke();
+
+      // -----------------------------------------------------------------------
+      // BOTTOM PANEL (y: 158..294): 3-Layer Joule Heating + Series KSD9700 45°C Bimetallic Cutoff
+      // -----------------------------------------------------------------------
+      ctx.strokeStyle = 'rgba(249,115,22,0.32)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(6, 158, W - 12, 136);
+      ctx.fillStyle = '#fdba74';
+      ctx.font = 'bold 11px Inter, system-ui, sans-serif';
+      ctx.fillText('② 三层径向热传导 (T1→T2→T3) 与 KSD9700 (45°C) 双金属串联硬跳断电路', 14, 175);
+
+      // Left: 3-Layer Radial Temperature Stack Bar (x: 18..224, y: 186..282)
+      const layers = [
+        { name: 'Layer 1 · PI蚀刻铜箔 (9.6Ω/15W)', temp: t1, col: biOpen ? '#64748b' : '#f97316', y: 188 },
+        { name: 'Layer 2 · 6061铝均温筒 (k=167)', temp: t2, col: '#f59e0b', y: 220 },
+        { name: 'Layer 3 · PTFE+硅胶内壁 (目标38.5°C)', temp: t3, col: '#10b981', y: 252 }
+      ];
+      for (const L of layers) {
+        ctx.fillStyle = 'rgba(15,23,42,0.9)';
+        ctx.fillRect(16, L.y, 214, 24);
+        const wBar = Math.max(16, Math.min(210, ((L.temp - 20) / 30) * 210));
+        ctx.fillStyle = L.col;
+        ctx.globalAlpha = 0.34;
+        ctx.fillRect(18, L.y + 2, wBar, 20);
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = L.col;
+        ctx.strokeRect(16, L.y, 214, 24);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 9.5px Inter, sans-serif';
+        ctx.fillText(L.name, 22, L.y + 15);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 10px "JetBrains Mono", monospace';
+        ctx.fillText(`${L.temp.toFixed(1)}°C`, 184, L.y + 15);
+      }
+
+      // Right: Series Electrical Protection Loop Schematic (x: 244..504, y: 188..282)
+      const wireCol = biOpen ? '#ef4444' : '#fb923c';
+      ctx.strokeStyle = wireCol;
+      ctx.lineWidth = 2.2;
+      // Top series wire: 11.1V+ -> AOD424 PWM -> KSD9700 Bimetal Switch -> SD55ABB 55°C Fuse -> SlipRing/Heater
+      ctx.beginPath();
+      ctx.moveTo(248, 210);
+      ctx.lineTo(318, 210);
+      ctx.stroke();
+
+      drawNodeBox(246, 194, 66, 32, 'AOD424 PWM', biOpen ? '0% 断流' : `200Hz ${Math.round(prinRefs.livePwmDuty * 100)}%`, '#fb923c', 'rgba(67,20,7,0.5)');
+
+      // KSD9700 45°C Bimetallic Snap Switch Graphic (x: 320..414, y: 186..234)
+      ctx.fillStyle = biOpen ? 'rgba(127,29,29,0.45)' : 'rgba(30,41,59,0.85)';
+      ctx.strokeStyle = biOpen ? '#f43f5e' : '#fbbf24';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(320, 186, 94, 46);
+      ctx.strokeRect(320, 186, 94, 46);
+      ctx.fillStyle = biOpen ? '#fda4af' : '#fde68a';
+      ctx.font = 'bold 9.5px "JetBrains Mono", sans-serif';
+      ctx.fillText('KSD9700 (45°C)', 326, 199);
+
+      // Fixed terminals & animated bimetallic blade inside KSD9700 box
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.arc(334, 216, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(396, 216, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = biOpen ? '#f43f5e' : '#34d399';
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      ctx.moveTo(334, 216);
+      if (biOpen) {
+        ctx.quadraticCurveTo(365, 198, 393, 201); // Curved UPward open bimetallic blade!
+      } else {
+        ctx.lineTo(396, 216); // Closed series contact
+      }
+      ctx.stroke();
+      ctx.fillStyle = biOpen ? '#fecdd3' : '#6ee7b7';
+      ctx.font = 'bold 9px Inter, sans-serif';
+      ctx.fillText(biOpen ? '双金属反弓跳断!' : '常闭触点导通', 328, 228);
+
+      // Continue series wire -> SD55ABB 55°C TCO -> Slip Ring + 9.6 Ohm PI Foil -> GND return
+      ctx.strokeStyle = wireCol;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(414, 210);
+      ctx.lineTo(496, 210);
+      ctx.lineTo(496, 266);
+      ctx.lineTo(248, 266);
+      ctx.lineTo(248, 226);
+      ctx.stroke();
+
+      drawNodeBox(424, 194, 78, 32, 'SD55ABB 55°C', '终极温度熔断', '#f43f5e', 'rgba(76,5,25,0.45)');
+      drawNodeBox(278, 248, 204, 30, 'SenRing滑环 → 9.6Ω蛇形铜箔 + 双10K NTC', biOpen ? '主干电流 I = 0.00 A (纯硬件切断)' : `主干电流 I = ${(11.1 / 9.6 * prinRefs.livePwmDuty).toFixed(2)} A · PID闭环`, biOpen ? '#ef4444' : '#10b981', 'rgba(15,23,42,0.92)');
+    }
+
 
     const MVP_BENCH_MODULES = [
       {
@@ -4192,6 +5447,12 @@
 
     function applyRenderModeVisibility() {
       ensureProceduralMeshesIndexed();
+      if (state.principle3DMode) {
+        applyPrinciple3DVisibility();
+        bomTargetBeaconGroup.visible = false;
+        return;
+      }
+      principle3DGroup.visible = false;
       if (state.mvpBench3DMode) {
         applyMvpBenchVisibility();
         bomTargetBeaconGroup.visible = Boolean(state.selectedMvpModuleId);
@@ -4742,6 +6003,41 @@
     }
 
     function updateCalloutsOverlay(nowSec) {
+      if (state.principle3DMode && prinRefs.built) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (w < 460) {
+          calloutSvg.innerHTML = '';
+          calloutLabels.innerHTML = '';
+          return;
+        }
+        let linesHtml = '';
+        let labelsHtml = '';
+        for (const pc of PRINCIPLE_CALLOUT_SPECS) {
+          if (state.principleFocus === 'suction' && pc.group !== 'suction') continue;
+          if (state.principleFocus === 'heating' && pc.group !== 'heating') continue;
+          const wp = pc.anchor.clone();
+          principle3DGroup.localToWorld(wp);
+          const ndc = wp.project(camera);
+          if (ndc.z > 1 || ndc.z < -1) continue;
+          const sx = (ndc.x * 0.5 + 0.5) * w;
+          const sy = (-ndc.y * 0.5 + 0.5) * h;
+          const lx = Math.max(20, Math.min(w - 226, sx + pc.screenOff[0]));
+          const ly = Math.max(66, Math.min(h - 86, sy + pc.screenOff[1]));
+          const isSuc = pc.group === 'suction';
+          const strokeCol = isSuc ? '#22d3ee' : (prinRefs.liveBimetalOpen && pc.id === 'P6' ? '#f43f5e' : '#fb923c');
+          const anchorX = pc.screenOff[0] < 0 ? (lx + 214) : lx;
+          const elbowX = sx + (anchorX - sx) * 0.45;
+          linesHtml += `<polyline points="${sx.toFixed(1)},${sy.toFixed(1)} ${elbowX.toFixed(1)},${ly.toFixed(1)} ${anchorX.toFixed(1)},${ly.toFixed(1)}" fill="none" stroke="${strokeCol}" stroke-width="1.7" />`;
+          linesHtml += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3.8" fill="${strokeCol}" stroke="#0f172a" stroke-width="1.1" />`;
+          const borderCls = isSuc ? 'border-cyan-400/70 text-cyan-100' : (prinRefs.liveBimetalOpen && pc.id === 'P6' ? 'border-rose-400 text-rose-100 bg-rose-950/90' : 'border-orange-400/75 text-amber-100');
+          labelsHtml += `<div style="position:absolute;left:${lx.toFixed(0)}px;top:${(ly - 12).toFixed(0)}px;width:214px;" class="px-2 py-1 rounded-lg bg-slate-950/92 border ${borderCls} text-[10px] font-semibold shadow-lg leading-tight">${pc.getText()}</div>`;
+        }
+        calloutSvg.innerHTML = linesHtml;
+        calloutLabels.innerHTML = labelsHtml;
+        return;
+      }
+
       const locatedWorldPt = updateBomBeaconAndHud(nowSec || (performance.now() / 1000));
       if (locatedWorldPt) {
         calloutLabels.innerHTML = '';
@@ -5888,6 +7184,7 @@
       document.getElementById('extRotaryLoadLabel').className = `mono font-semibold ${rotSlip ? 'text-rose-400' : 'text-sky-300'}`;
 
       updateMvpBench3D(nowSec);
+      updatePrinciple3D(nowSec);
       updateProductionSpeaker3D(nowSec, velNorm);
       updateNvhAudio(velNorm);
     }
@@ -6030,6 +7327,7 @@
     }, { passive: false });
 
     function setCameraPreset(preset) {
+      if (state.principle3DMode) setPrinciple3DMode(false, false);
       if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       if (preset === 'iso') {
         orbit.yawGoal = -2.30; orbit.pitchGoal = 0.36; orbit.distGoal = 505; orbit.targetGoal.set(-2, 7, 10);
@@ -6109,7 +7407,7 @@
         const active = b.dataset.tab === target;
         b.classList.toggle('tab-active', active);
         if (active) b.classList.remove('text-slate-400');
-        else if (!['dfmea', 'wiring', 'mvp'].includes(b.dataset.tab)) b.classList.add('text-slate-400');
+        else if (!['principle', 'dfmea', 'wiring', 'mvp'].includes(b.dataset.tab)) b.classList.add('text-slate-400');
       });
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
       const pane = document.getElementById('tab-' + target);
@@ -6383,6 +7681,7 @@
     }
 
     function setFlatLayKnolling(enable) {
+      if (state.principle3DMode) setPrinciple3DMode(false, false);
       if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       initKnollingFlatLayRegistry();
       state.flatLayMode = Boolean(enable);
@@ -6419,6 +7718,7 @@
     }
 
     function toggleOneClickBomExplosion() {
+      if (state.principle3DMode) setPrinciple3DMode(false, false);
       if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       if (state.flatLayMode) {
         state.flatLayMode = false;
@@ -6549,6 +7849,7 @@
     }
 
     function focusBomItemIn3D(bomId, subId = null, opts = {}) {
+      if (state.principle3DMode) setPrinciple3DMode(false, false);
       if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
       const { flyCamera = true, scrollCard = false } = opts;
       const item = BOM_18_ITEMS.find(b => b.id === bomId);
@@ -6842,6 +8143,7 @@
     }
 
     function setMvpBench3DMode(enable, resetCamera = true) {
+      if (enable && state.principle3DMode) setPrinciple3DMode(false, false);
       state.mvpBench3DMode = Boolean(enable);
       state.selectedMvpModuleId = null;
       if (state.mvpBench3DMode) {
@@ -6994,6 +8296,145 @@
       setFlatLayKnolling(true);
       setMvpStageFilter(3);
     });
+
+    const PRIN_PHASE_DESCRIPTIONS = {
+      auto: '当前状态（自动循环联演）：KVP04 隔膜泵与 0520D 常闭脉冲阀周期调制干式外夹层气压 (-7.5 ~ -24.5 kPa)，经铝筒 24 颗径向均压孔驱动 8 波盲端软腔交替扩腔吸附与向心蠕动；15W 蛇形铜箔经 6061 铝筒均温使内壁稳定于 38.5–40.5°C。',
+      evac: '定格① 抽气减压扩腔 (-24.2 kPa)：KVP04 泵开启、常闭阀导通、常开阀带电闭锁，抽走外夹层空气；24 颗均压孔向外吸开盲端波纹软壁，使内腔容积增大 (ΔV > 0)，由玻意耳定律在盲端腔内产生纯净负压吸入效应，液体零接触泵阀。',
+      squeeze: '定格② 脉冲回充向心裹紧：脉冲气流回充提升外夹层压力，跨壁正压差 ΔP = P_jacket - P_in 经 24 颗径向均压孔推压软腔外壁，驱使 8 道厚薄非对称波纹肋向中心轴线强力裹紧并形成轴向蠕动波。',
+      vent: '定格③ 断电 15ms 常开阀自动破真空：模拟断电或按下急停，0520D 常开 (N.O.) 电磁阀失电靠内部弹簧在 15ms 内直通大气，外夹层瞬间归零 (0.0 kPa)，波纹软腔即刻回弹松开，杜绝负压卡滞。',
+      cutoff: '定格④ >45°C 双金属片物理硬跳断：模拟软件失控升温超 45.0°C，R28 凹面铝鞍座内的 KSD9700 双金属感温碟片受热反弓突跳弹开银触点，纯硬件切断 12V 加热主干电流至 0.00A（另有 55°C 熔断器终极兜底）。'
+    };
+
+    function syncPrincipleUiButtons() {
+      const topBtn = document.getElementById('principle3DBtn');
+      if (topBtn) {
+        topBtn.textContent = state.principle3DMode ? '退出3D原理透视台' : '3D吸附+加热原理';
+        topBtn.className = state.principle3DMode
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-100 shadow-lg transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-rose-600 via-orange-500 to-cyan-500 hover:from-rose-500 hover:to-cyan-400 text-white border border-amber-200/70 shadow-lg shadow-orange-500/30 transition';
+      }
+      const enterBtn = document.getElementById('enterPrinciple3DBtn');
+      const exitBtn = document.getElementById('exitPrinciple3DBtn');
+      if (enterBtn && exitBtn) {
+        enterBtn.className = state.principle3DMode
+          ? 'px-2.5 py-2 rounded-lg font-bold bg-amber-400 text-slate-950 border border-amber-100 shadow transition'
+          : 'px-2.5 py-2 rounded-lg font-bold bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white border border-amber-200/70 shadow-md transition';
+        exitBtn.className = !state.principle3DMode
+          ? 'px-2.5 py-2 rounded-lg font-bold bg-sky-600 text-white border border-sky-300/60 transition'
+          : 'px-2.5 py-2 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition';
+      }
+      document.querySelectorAll('.prin-focus-btn').forEach(b => {
+        const on = b.getAttribute('data-prin-focus') === state.principleFocus;
+        b.className = on
+          ? 'prin-focus-btn px-2 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 border border-amber-100 shadow transition'
+          : 'prin-focus-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition';
+      });
+      document.querySelectorAll('.prin-phase-btn').forEach(b => {
+        const ph = b.getAttribute('data-prin-phase');
+        const on = ph === state.principlePhase;
+        const spanCls = ph === 'auto' ? 'col-span-2 ' : '';
+        b.className = on
+          ? `${spanCls}prin-phase-btn px-2.5 py-1.5 rounded-lg font-bold bg-cyan-400 text-slate-950 border border-cyan-100 shadow transition`
+          : `${spanCls}prin-phase-btn px-2 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition`;
+      });
+      const badge = document.getElementById('prinLiveBadge');
+      if (badge) {
+        const mapTxt = { auto: '自动循环联演', evac: '定格① 抽气扩腔', squeeze: '定格② 脉冲裹紧', vent: '定格③ N.O.破真空', cutoff: '定格④ 45°C硬跳断' };
+        badge.textContent = mapTxt[state.principlePhase] || '自动循环联演';
+      }
+      const descEl = document.getElementById('prinPhaseExplainBox');
+      if (descEl) {
+        descEl.textContent = PRIN_PHASE_DESCRIPTIONS[state.principlePhase] || PRIN_PHASE_DESCRIPTIONS.auto;
+      }
+    }
+
+    function flyPrincipleCameraForFocus(focusMode) {
+      if (focusMode === 'suction') {
+        orbit.yawGoal = -0.46;
+        orbit.pitchGoal = 0.24;
+        orbit.distGoal = 370;
+        orbit.targetGoal.set(22, 24, 14);
+      } else if (focusMode === 'heating') {
+        orbit.yawGoal = -0.48;
+        orbit.pitchGoal = 0.18;
+        orbit.distGoal = 355;
+        orbit.targetGoal.set(22, -16, -8);
+      } else {
+        orbit.yawGoal = -0.52;
+        orbit.pitchGoal = 0.23;
+        orbit.distGoal = 435;
+        orbit.targetGoal.set(26, 6, 8);
+      }
+    }
+
+    function setPrinciple3DMode(enable, resetCamera = true) {
+      state.principle3DMode = Boolean(enable);
+      if (state.principle3DMode) {
+        if (state.mvpBench3DMode) setMvpBench3DMode(false, false);
+        state.flatLayMode = false;
+        state.flatLayAnim = 0;
+        syncFlatLayBtnUi();
+        state.selectedBomId = null;
+        state.selectedSubBomId = null;
+        state.soloBomId = null;
+        document.getElementById('soloFloatingBar').classList.add('hidden');
+        document.getElementById('clearBomSoloBtn').classList.add('hidden');
+        const hudCard = document.getElementById('bomLocatorHudCard');
+        if (hudCard) hudCard.classList.add('hidden');
+        buildPrinciple3DScene();
+        if (resetCamera) flyPrincipleCameraForFocus(state.principleFocus);
+      } else {
+        principle3DGroup.visible = false;
+        pendulumPivot.visible = true;
+        if (resetCamera) setCameraPreset('iso');
+      }
+      syncPrincipleUiButtons();
+      applyRenderModeVisibility();
+      updatePrinciple3D(performance.now() / 1000);
+      updateCalloutsOverlay();
+    }
+
+    document.getElementById('principle3DBtn').addEventListener('click', () => {
+      if (mobile3DExpanded) document.getElementById('mobileExpand3DBtn').click();
+      const next = !state.principle3DMode;
+      if (next) switchConsoleTab('principle');
+      setPrinciple3DMode(next, true);
+    });
+
+    document.getElementById('enterPrinciple3DBtn').addEventListener('click', () => {
+      setPrinciple3DMode(true, true);
+    });
+
+    document.getElementById('exitPrinciple3DBtn').addEventListener('click', () => {
+      setPrinciple3DMode(false, true);
+    });
+
+    document.querySelectorAll('.prin-focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.principleFocus = btn.getAttribute('data-prin-focus') || 'both';
+        if (!state.principle3DMode) setPrinciple3DMode(true, false);
+        flyPrincipleCameraForFocus(state.principleFocus);
+        syncPrincipleUiButtons();
+        applyRenderModeVisibility();
+        updatePrinciple3D(performance.now() / 1000);
+        updateCalloutsOverlay();
+      });
+    });
+
+    document.querySelectorAll('.prin-phase-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.principlePhase = btn.getAttribute('data-prin-phase') || 'auto';
+        if (!state.principle3DMode) setPrinciple3DMode(true, true);
+        if (typeof playSpeakerUiFeedback === 'function') {
+          playSpeakerUiFeedback(state.principlePhase === 'cutoff' ? 'alarm' : 'preset');
+        }
+        syncPrincipleUiButtons();
+        updatePrinciple3D(performance.now() / 1000);
+        drawPrinciple2DSchematic(performance.now() / 1000);
+        updateCalloutsOverlay();
+      });
+    });
+
 
     function renderDfmeaAuditList() {
       const ratEl = document.getElementById('dfmRationalityList');
@@ -7290,6 +8731,8 @@
         renderDfmeaAuditList();
         renderMvpDevKitList();
         renderWireHarnessList();
+        syncPrincipleUiButtons();
+        drawPrinciple2DSchematic(0);
         syncControlsFromState();
         const glbBuf = await decodeGzipBase64ToArrayBuffer(BLENDER_GLB_GZ_B64);
         rawDecompressedGlbBuffer = glbBuf;

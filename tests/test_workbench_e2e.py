@@ -38,8 +38,8 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertEqual(audit["quad_ratio_pct"], 100.0)
         self.assertEqual(audit["pairwise_edge_tri_intersections"], 0)
         self.assertEqual(audit["knife_edge_count"], 0)
-        self.assertLessEqual( (ROOT / "assets/boards/01_bom_exploded_clay_wireframe.jpg").stat().st_size, 500 * 1024 )
-        self.assertLessEqual( (ROOT / "assets/boards/03_assembled_clay_zebra_and_opencv.jpg").stat().st_size, 500 * 1024 )
+        self.assertLessEqual((ROOT / "assets/boards/01_bom_exploded_clay_wireframe.jpg").stat().st_size, 500 * 1024)
+        self.assertLessEqual((ROOT / "assets/boards/03_assembled_clay_zebra_and_opencv.jpg").stat().st_size, 500 * 1024)
 
     def test_standalone_3d_workbench_html_integrity(self):
         html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
@@ -48,6 +48,17 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertNotIn("user_uploaded_files/", html)
         self.assertNotIn("artifacts/file_generation/", html)
         for feature in [
+            'id="principle3DBtn"',
+            'id="enterPrinciple3DBtn"',
+            'id="principleDiagramCanvas"',
+            'data-tab="principle"',
+            'data-prin-phase="evac"',
+            'data-prin-phase="squeeze"',
+            'data-prin-phase="vent"',
+            'data-prin-phase="cutoff"',
+            "buildPrinciple3DScene",
+            "drawPrinciple2DSchematic",
+            "PRINCIPLE_CALLOUT_SPECS",
             'id="speakerSfxBtn"',
             'width="720"',
             'id="mvpBench3DBtn"',
