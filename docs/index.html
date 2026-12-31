@@ -733,7 +733,7 @@
           <!-- Sub-Deck C: Mechanical Structure Lightweighting Optimizer (1,248g -> 816g / 716g) -->
           <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-emerald-300">机械结构轻量化减重实验室 (1248g → 816g / 716g)</span>
+              <span class="text-xs font-bold text-emerald-300">机械结构轻量化减重实验室 (1248g → 788g / 688g · 静态外护笼)</span>
               <button id="toggleLightweightHeatmapBtn" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/50 transition">3D减重热力图: 关</button>
             </div>
 
@@ -1189,18 +1189,18 @@
       },
       {
         id: 'B04', code: 'G01', cat: 'armor', qty: '1套',
-        name: '133mm 六联旋转管簇 + 4道梅花箍盘 + H7/h6 快拆卡盘',
-        spec: '6×全长金属外管 + 4道六孔箍盘 + 24颗内六角钉 + H7/h6 止口 + 20N 钢珠防退锁',
-        loc: '机身最前端至中段外围 (Z = -132..+1.0mm, 管簇节圆 R = 51.55mm · 随转子同步旋转)',
-        mount: '真 ISO 286 H7/h6 (0–57μm) 精密止口 + Viton O圈 20% 轴向预压 + 20N 弹簧钢珠卡口',
+        name: '124mm 静态承力六联加特林外骨骼护笼 + R14全包覆亲肤硅胶前缓冲罩',
+        spec: '6×静态承力金属/3K碳纤造型外管 + 4道六孔箍盘 + H7/h6 快拆卡盘 + Ø113.6mm R14铂金硅胶缓冲罩 (零外露旋转件)',
+        loc: '机身前端至中段外围 (Z = -150.2..+1.0mm, 管簇节圆 R = 51.55mm · 100% 静止抗扭外骨骼，仅内层旋筒旋转)',
+        mount: '外层6管与前后隔板刚性锁固兼作抗扭空间桁架 + ISO 286 H7/h6 快拆止口 + 20N 弹簧钢珠防退销',
         mass: 64, cost: 14.00,
         cam: { yaw: -2.28, pitch: 0.28, dist: 310, target: [0, 2, -72], cut: true },
         nodes: ['G01R_Rotary_6Tube_Crown_Full', 'G01R_Rotary_6Tube_Crown_Cut', 'G01A_Collar_Armor_Full', 'G01A_Collar_Armor_Cut', 'G01B_Collar_Orange_Trim_Full', 'G01B_Collar_Orange_Trim_Cut', 'G01C_Soft_Saddle_Cushion_Full', 'G01C_Soft_Saddle_Cushion_Cut'],
         procKeys: ['mechaMuzzleGroup', 'rotaryTubeAccents', 'detentBoss'],
         subparts: [
-          { sid: 'B04.1', label: '133mm 六联旋转管簇 + 4道梅花箍盘 + 24螺栓', nodes: ['G01R_Rotary_6Tube_Crown_Full', 'G01R_Rotary_6Tube_Crown_Cut'], procKeys: ['rotaryTubeAccents'], loc: '外围旋转管簇 (Z=-132..+1mm, R=51.55mm)' },
-          { sid: 'B04.2', label: 'H7/h6 快拆外卡盘 + 20N 弹簧钢珠防退销', nodes: ['G01A_Collar_Armor_Full', 'G01A_Collar_Armor_Cut', 'G01B_Collar_Orange_Trim_Full', 'G01B_Collar_Orange_Trim_Cut'], procKeys: ['detentBoss', 'mechaMuzzleGroup'], loc: '前段卡口锁紧环 (Z=-116..-88mm, R=48..54mm)' },
-          { sid: 'B04.3', label: '前端柔性硅胶缓冲口环 (随负压同步收口)', nodes: ['G01C_Soft_Saddle_Cushion_Full', 'G01C_Soft_Saddle_Cushion_Cut'], procKeys: [], loc: '最前端中心入口 (Z=-118..-96mm, R=18..36mm)' }
+          { sid: 'B04.1', label: '124mm 静态承力六联加特林造型管簇 + 4道梅花箍盘 (固定承力不旋转)', nodes: ['G01R_Rotary_6Tube_Crown_Full', 'G01R_Rotary_6Tube_Crown_Cut'], procKeys: ['rotaryTubeAccents'], loc: '外围静态外骨骼护笼 (Z=-124.2..+1mm, R=51.55mm)' },
+          { sid: 'B04.2', label: '全尺寸静态防撞前隔板 + H7/h6 快拆卡盘 + 20N 防退销', nodes: ['G01A_Collar_Armor_Full', 'G01A_Collar_Armor_Cut', 'G01B_Collar_Orange_Trim_Full', 'G01B_Collar_Orange_Trim_Cut'], procKeys: ['detentBoss', 'mechaMuzzleGroup'], loc: '前段静态防护隔板与锁紧环 (Z=-131.6..-88mm, R=48..55.5mm)' },
+          { sid: 'B04.3', label: 'Ø113.6mm R14全包覆亲肤硅胶前缓冲罩 (随负压同步收口)', nodes: ['G01C_Soft_Saddle_Cushion_Full', 'G01C_Soft_Saddle_Cushion_Cut'], procKeys: [], loc: '最前端全包覆亲肤软缓冲层 (Z=-150.2..-132.3mm, R=18..56.8mm)' }
         ]
       },
       {
@@ -1705,9 +1705,9 @@
       Mat_Gatling_Titanium: new THREE.MeshStandardMaterial({
         color: 0x4b5563, metalness: 0.92, roughness: 0.19, envMapIntensity: 1.45, side: THREE.DoubleSide
       }),
-      Mat_SkinSafe_Silicone_Dome: new THREE.MeshPhysicalMaterial({
+      Mat_SkinSafe_Silicone_Dome: new THREE.MeshStandardMaterial({
         color: 0xd8e2ec, emissive: 0x0f172a, emissiveIntensity: 0.08,
-        metalness: 0.0, roughness: 0.34, clearcoat: 0.16, clearcoatRoughness: 0.42, side: THREE.DoubleSide
+        metalness: 0.0, roughness: 0.32, side: THREE.DoubleSide
       }),
       Mat_21700_Cell: new THREE.MeshStandardMaterial({
         color: 0x0ea5e9, metalness: 0.52, roughness: 0.30, side: THREE.DoubleSide
@@ -5653,9 +5653,9 @@
       },
       {
         id: 'LW-06', bomIds: ['B04'], targetBom: 'B04', isMovingShuttle: false,
-        title: '前端150mm加特林六联管簇：金属厚管(64g) → 0.5mm壁厚3K碳纤编织空心管簇+碳纤梅花箍盘',
-        origG: 64.0, saveG: 42.0, cordedExtraSaveG: 0.0, shuttleSaveG: 0.0,
-        how: '保留霸气 150mm 五道梅花箍六联加特林粗管比例，将6根外装饰旋转管换为 Ø11×0.5mm 哑光3K碳纤维管(6根共9.2g)，减重 42g 并彻底消除手腕压头力矩！'
+        title: '前端六联加特林护笼静止化：砍掉外层旋转轴承/外磁从动环(-28g) + 0.5mm 3K碳纤空心管簇(-42g)',
+        origG: 92.0, saveG: 70.0, cordedExtraSaveG: 0.0, shuttleSaveG: 0.0,
+        how: '保留经典六联加特林造型但定型为100%静态承力外骨骼：直接省去外置旋转大轴承、外磁从动环与外防尘动密封(-28g / -$11.50)，再换 Ø11×0.5mm 3K碳纤管(-42g)，立减 70g 且降低 39% 旋转驱动惯量！'
       },
       {
         id: 'LW-07', bomIds: ['B12'], targetBom: 'B12', isMovingShuttle: false,
@@ -5699,10 +5699,10 @@
           savedShuttleG += m.shuttleSaveG;
         }
       }
-      const totalMassG = Math.max(680.0, 1248.0 - savedTotalG);
+      const totalMassG = Math.max(660.0, 1248.0 - savedTotalG);
       const shuttleMassG = Math.max(150.0, 285.0 - savedShuttleG);
       const battMassG = state.lwEnabled['LW-01'] ? (state.pdCordedUltraLight ? 38.0 : 138.0) : 232.0;
-      const frontNoseDeltaG = state.lwEnabled['LW-06'] ? -42.0 : 0.0;
+      const frontNoseDeltaG = state.lwEnabled['LW-06'] ? -70.0 : 0.0;
       const rotorInertiaScale = shuttleMassG / 285.0;
       return {
         totalMassG,
@@ -6870,7 +6870,7 @@
       const F_MAG_BREAK_N = 20.0;
       const POLE_PITCH_MM = 12.0;
 
-      const J_GEAR64 = state.lwEnabled['LW-07'] ? 0.00012 : 0.00018;
+      const J_GEAR64 = state.lwEnabled['LW-07'] ? 0.00008 : 0.00011; // Static outer 6-tube exoskeleton removes R=51.55mm outer cage inertia (-39%..-55.6%)
       const J_ROTOR = 0.00024 * liveMass.rotorInertiaScale;
       let peakSubStepAccMS2 = 0;
       let peakSubStepIqA = 0;
@@ -6982,7 +6982,7 @@
         state.pulleyAngleRad = state.gear64AngleRad;
         state.hexShaftAngleRad = -4.0 * state.gear64AngleRad;
 
-        const extraStallTorque = state.faultTorque ? 0.85 : (0.166 + state.extRotaryLoadNm);
+        const extraStallTorque = state.faultTorque ? 0.85 : (0.118 + state.extRotaryLoadNm); // Eliminated outer cage rotary bearing & dust seal drag (0.166 -> 0.118 N·m)
         const tauResist = extraStallTorque * Math.tanh(state.rotorOmega * 1.8 + 0.4 * Math.sign(dTheta)) + 0.0018 * state.rotorOmega;
         state.rotorOmega += ((state.magTorqueNm - tauResist) / J_ROTOR) * h;
         state.rotorAngleRad += state.rotorOmega * h;
@@ -7151,7 +7151,7 @@
 
       const gear64Mesh = meshRegistry['G07C_Outer_80T_Pulley'];
       if (gear64Mesh) gear64Mesh.rotation.z = state.gear64AngleRad;
-      grpRotary6TubeCage.rotation.z = (state.renderMode === 'cutaway' || state.renderMode === 'thermal') ? 0 : state.gear64AngleRad;
+      grpRotary6TubeCage.rotation.z = 0; // V16: Outer 6-barrel Gatling cage is a 100% stationary structural exoskeleton; only internal coaxial core rotates!
       halbachOuterRing.rotation.z = state.gear64AngleRad;
 
       // Planetary 6810-2RS Ball Bearing Epicyclic Orbit (0.435x rotor speed!)
@@ -8429,10 +8429,10 @@
         action: '采购单必须写明完整料号【XGZP6847D040KPGPN (-40~+40kPa 正负压 I2C 3.3V)】或【XGZP6847D100KPGN (-100~0kPa 负压 I2C 3.3V)】。'
       },
       {
-        code: 'AUDIT-07 · 安全防护', bomId: 'B04', severity: '外露旋转管簇防卷入',
-        title: '133mm 外露六联旋转管簇在 180 RPM 下贴近衣物/毛发需防夹手限扭',
-        finding: '外露六联金属管簇旋转视觉冲击力极强，但若与电机硬连接，误触手指或织物存在卷入刮擦隐患。',
-        action: '将六联外管簇挂载于 0.60N·m Halbach 磁限扭从动侧（单指轻按即无损打滑停转），并在量产版可选透明聚碳酸酯外护套。'
+        code: 'AUDIT-07 · 架构精简', bomId: 'B04', severity: '外层静止化 · 零外露旋转',
+        title: '保留六联加特林硬派造型，省去外层管簇旋转机构（100% 静态承力外骨骼）',
+        finding: '外层六联管簇(节圆 R=51.55mm)旋转对内部工作腔无任何功能增益，反而增加外置旋转大轴承/外磁从动环/防尘动密封死重(+28g)、高转动惯量及外露夹手风险。',
+        action: '定型为【外层6管+4道梅花箍盘100%固定静止，兼作机身抗扭外骨骼护笼，前端全包覆 R14 亲肤硅胶缓冲罩】；仅内层同轴加热铝筒与8波盲端硅胶腔旋转，立省外旋转机构 28g 与 $11.50！'
       }
     ];
 
@@ -9116,8 +9116,11 @@
           : 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/50 transition';
       }
 
+      const allLwBtn = document.getElementById('applyAllLightweightBtn');
+      if (allLwBtn) allLwBtn.textContent = '一键全套减重 (-460g)';
       const pdBtn = document.getElementById('togglePdCordedModeBtn');
       if (pdBtn) {
+        pdBtn.textContent = 'PD插线无电池版 (688g)';
         pdBtn.className = state.pdCordedUltraLight
           ? 'px-2 py-2 rounded-lg font-bold bg-cyan-400 text-slate-950 border border-cyan-100 shadow transition'
           : 'px-2 py-2 rounded-lg font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/50 transition';

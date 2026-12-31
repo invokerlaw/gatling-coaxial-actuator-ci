@@ -54,6 +54,8 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
             'id="exportBionicHeaderBtn"',
             'data-tab="bionic"',
             "LIGHTWEIGHT_MEASURES",
+            "grpRotary6TubeCage.rotation.z = 0;",
+            "静态承力六联加特林外骨骼护笼",
             "evalBionicLinearUnit",
             "Mat_Gatling_Titanium",
             'id="principle3DBtn"',
