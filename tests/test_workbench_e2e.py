@@ -48,6 +48,14 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertNotIn("user_uploaded_files/", html)
         self.assertNotIn("artifacts/file_generation/", html)
         for feature in [
+            'id="bionicTunerBtn"',
+            'id="bionicEnvelopeCanvas"',
+            'id="applyAllLightweightBtn"',
+            'id="exportBionicHeaderBtn"',
+            'data-tab="bionic"',
+            "LIGHTWEIGHT_MEASURES",
+            "evalBionicLinearUnit",
+            "Mat_Gatling_Titanium",
             'id="principle3DBtn"',
             'id="enterPrinciple3DBtn"',
             'id="principleDiagramCanvas"',
