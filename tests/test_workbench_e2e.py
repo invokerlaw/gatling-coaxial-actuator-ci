@@ -48,14 +48,21 @@ class PublicWorkbenchAndCiGateTests(unittest.TestCase):
         self.assertNotIn("user_uploaded_files/", html)
         self.assertNotIn("artifacts/file_generation/", html)
         for feature in [
+            'id="flatLayKnollBtn"',
+            'id="openMvpTabBtn"',
             'id="oneClickExplodeBtn"',
             'id="openBomLocatorBtn"',
             'id="bomSearchInput"',
             'id="bomLocatorHudCard"',
+            'data-tab="mvp"',
             'data-tab="dfmea"',
             'data-tab="wiring"',
             'id="quickHeatTestBtn"',
             'id="quickSuctionTestBtn"',
+            "setFlatLayKnolling",
+            "AUDIT-01",
+            "AUDIT-07",
+            "MVP_DEVKIT_MODULES",
             "focusBomItemIn3D",
             "ghostXrayMaterial",
             "B08.2",
