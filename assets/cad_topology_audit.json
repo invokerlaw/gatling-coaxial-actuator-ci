@@ -5,8 +5,8 @@
   "p95_skewness": 0.3792,
   "max_component_p95_aspect_ratio": 4.4625,
   "max_bom_group_p95_aspect_ratio": 4.4625,
-  "max_component_p95_area_growth_ratio": 3.1592,
-  "min_local_wall_mm": 2.888,
+  "max_component_p95_area_growth_ratio": 2.668,
+  "min_local_wall_mm": 2.584,
   "max_local_wall_mm": 5.278,
   "min_armor_p05_wall_mm": 2.125,
   "knife_edge_count": 0,
@@ -16,12 +16,12 @@
   "per_component_wall_medians_mm": [
     5.278,
     3.091,
-    4.245,
-    2.888,
+    4.236,
+    2.584,
     3.457,
     3.583,
     3.206,
-    4.148
+    4.338
   ],
   "components": [
     {
@@ -33,23 +33,23 @@
     },
     {
       "id": "G02_Armored_Barrel_Frame",
-      "skew_p95": 0.06315851421329358,
+      "skew_p95": 0.13259708587991428,
       "p95_aspect_ratio": 4.462470803890173,
-      "p95_area_growth_ratio": 1.3838274636922119,
+      "p95_area_growth_ratio": 1.5143347583566662,
       "sliver_quad_count": 0
     },
     {
       "id": "G03_Transverse_Soft_Handle",
-      "skew_p95": 0.11111280705818495,
-      "p95_aspect_ratio": 3.6391564076015435,
-      "p95_area_growth_ratio": 1.5345457654228247,
+      "skew_p95": 0.11111263366921156,
+      "p95_aspect_ratio": 3.450132999320993,
+      "p95_area_growth_ratio": 1.4450772232523863,
       "sliver_quad_count": 0
     },
     {
       "id": "G04_Top_Square_HUD",
-      "skew_p95": 0.042166513082820406,
-      "p95_aspect_ratio": 3.333433078826663,
-      "p95_area_growth_ratio": 3.1592466790310856,
+      "skew_p95": 0.044520743296946504,
+      "p95_aspect_ratio": 3.027944361671966,
+      "p95_area_growth_ratio": 2.667952364044046,
       "sliver_quad_count": 0
     },
     {
@@ -75,9 +75,9 @@
     },
     {
       "id": "G08_Rear_Drive_Pod",
-      "skew_p95": 0.1428571146972922,
-      "p95_aspect_ratio": 2.8159638295143283,
-      "p95_area_growth_ratio": 1.5041157536879717,
+      "skew_p95": 0.14285724897589805,
+      "p95_aspect_ratio": 3.047848621553691,
+      "p95_area_growth_ratio": 1.6837732201678528,
       "sliver_quad_count": 0
     }
   ],
